@@ -452,6 +452,334 @@ img{max-width:100%;display:block}
 .quiz-result-text{font-size:12.5px;line-height:1.5;color:var(--muted);margin-bottom:12px}
 .quiz-result-actions{display:flex;flex-direction:column;gap:8px}
 
+  /* ====== РЕШЕНИЯ: инициализация анимаций ====== */
+  function initSolutionsAnimations(){
+    initAnimMarquee();
+    initAnimTyping();
+    initAnimTerminal();
+    initAnimSvgLine();
+    initAnimTimeline();
+    initAnimBeforeAfter();
+    initAnimCounter();
+    initAnimTimer();
+    initAnimConfetti();
+    initAnimParallax();
+    initAnimProgress();
+    initAnim3D();
+  }
+
+  function initAnimMarquee(){
+    var track = document.getElementById('anim-marquee-track');
+    var toggle = document.getElementById('anim-marquee-toggle');
+    if (!track || !toggle) return;
+    document.querySelectorAll('[data-marquee]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var mode = btn.getAttribute('data-marquee');
+        track.classList.remove('slow','fast','paused');
+        if (mode === 'slow') track.classList.add('slow');
+        else if (mode === 'fast') track.classList.add('fast');
+        else if (mode === 'pause') {
+          // обрабатывается отдельной кнопкой
+        }
+        // снимаем паузу при смене скорости
+        toggle.textContent = 'Пауза';
+      });
+    });
+    toggle.addEventListener('click', function(){
+      var paused = track.classList.toggle('paused');
+      toggle.textContent = paused ? 'Пуск' : 'Пауза';
+    });
+  }
+
+  function initAnimTyping(){
+    var host = document.getElementById('anim-type-text');
+    var restart = document.getElementById('anim-type-restart');
+    if (!host) return;
+
+    function play(){
+      var chars = ANIM_TYPING_TEXT.split('');
+      host.innerHTML = chars.map(function(ch, i){
+        var safe = ch === ' ' ? '&nbsp;' : escHtml(ch);
+        return '<span style="animation-delay:' + (i * 0.035).toFixed(3) + 's">' + safe + '</span>';
+      }).join('');
+    }
+
+    play();
+    if (restart) restart.addEventListener('click', play);
+  }
+
+  function initAnimTerminal(){
+    var host = document.getElementById('anim-terminal');
+    var restart = document.getElementById('anim-terminal-restart');
+    if (!host) return;
+
+    var lines = [
+      '> init mini_app',
+      '> connect telegram-web-app',
+      '> deploy worker + d1',
+      '> ✓ готово'
+    ];
+    var running = false;
+
+    function start(){
+      if (running) return;
+      running = true;
+      host.innerHTML = '';
+
+      var li = 0, ci = 0, lineEl = null;
+
+      function tick(){
+        if (li >= lines.length) {
+          running = false;
+          return;
+        }
+        if (ci === 0) {
+          lineEl = document.createElement('div');
+          lineEl.className = 'anim-terminal-line';
+          host.appendChild(lineEl);
+        }
+        lineEl.textContent = lines[li].slice(0, ci + 1);
+        var oldCursor = host.querySelector('.anim-terminal-cursor');
+        if (oldCursor) oldCursor.remove();
+        if (li < lines.length) {
+          var cursor = document.createElement('span');
+          cursor.className = 'anim-terminal-cursor';
+          lineEl.appendChild(cursor);
+        }
+        ci++;
+        if (ci >= lines[li].length) {
+          li++;
+          ci = 0;
+          setTimeout(tick, 350);
+        } else {
+          setTimeout(tick, 40);
+        }
+      }
+      tick();
+    }
+
+    if (restart) restart.addEventListener('click', function(){
+      if (running) return;
+      start();
+    });
+
+    start();
+  }
+
+  function initAnimSvgLine(){
+    var svg = document.getElementById('anim-svg-line');
+    var btn = document.getElementById('anim-svg-draw');
+    if (!svg || !btn) return;
+    btn.addEventListener('click', function(){
+      svg.classList.remove('play');
+      // форсируем reflow для перезапуска анимации
+      void svg.getBoundingClientRect();
+      svg.classList.add('play');
+    });
+  }
+
+  function initAnimTimeline(){
+    var root = document.getElementById('anim-timeline');
+    if (!root) return;
+    var steps = root.querySelectorAll('.anim-timeline-step');
+    if (!steps.length) return;
+
+    var idx = 0;
+    var interval = null;
+    var manual = false;
+
+    function update(){
+      steps.forEach(function(s, i){
+        s.classList.toggle('active', i === idx);
+        s.classList.toggle('done', i < idx);
+      });
+    }
+
+    function start(){
+      if (interval) clearInterval(interval);
+      interval = setInterval(function(){
+        if (manual) return;
+        idx = (idx + 1) % steps.length;
+        update();
+      }, 1400);
+    }
+
+    steps.forEach(function(s, i){
+      s.addEventListener('click', function(){
+        manual = true;
+        idx = i;
+        update();
+        if (interval) { clearInterval(interval); interval = null; }
+      });
+    });
+
+    update();
+    start();
+  }
+
+  function initAnimBeforeAfter(){
+    var range = document.getElementById('anim-ba-range');
+    var after = document.getElementById('anim-ba-after');
+    var divider = document.getElementById('anim-ba-divider');
+    if (!range || !after || !divider) return;
+
+    function apply(v){
+      after.style.clipPath = 'inset(0 0 0 ' + v + '%)';
+      divider.style.left = v + '%';
+    }
+    range.addEventListener('input', function(){ apply(range.value); });
+    apply(range.value);
+  }
+
+  function initAnimCounter(){
+    var el = document.getElementById('anim-counter-val');
+    var btn = document.getElementById('anim-counter-start');
+    if (!el || !btn) return;
+
+    function run(){
+      var startTs = performance.now();
+      var duration = 1800;
+      var target = 1250;
+      function tick(now){
+        var t = Math.min(1, (now - startTs) / duration);
+        var eased = 1 - Math.pow(1 - t, 3);
+        var val = Math.round(eased * target);
+        el.textContent = val.toLocaleString('ru-RU');
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    btn.addEventListener('click', run);
+    run();
+  }
+
+  function initAnimTimer(){
+    var cells = document.querySelectorAll('#anim-timer .anim-timer-val');
+    if (!cells.length) return;
+    var target = Date.now() + 30 * 86400000;
+    function pad(n){ return (n < 10 ? '0' : '') + n; }
+    function tick(){
+      var diff = target - Date.now();
+      if (diff < 0) diff = 0;
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor((diff % 86400000) / 3600000);
+      var m = Math.floor((diff % 3600000) / 60000);
+      var s = Math.floor((diff % 60000) / 1000);
+      cells[0].textContent = pad(d);
+      cells[1].textContent = pad(h);
+      cells[2].textContent = pad(m);
+      cells[3].textContent = pad(s);
+      if (document.body.contains(cells[0])) {
+        setTimeout(tick, 1000);
+      }
+    }
+    tick();
+  }
+
+  function initAnimConfetti(){
+    var btn = document.getElementById('anim-confetti-launch');
+    if (!btn) return;
+    btn.addEventListener('click', function(){
+      if (typeof demoConfetti === 'function') demoConfetti();
+    });
+  }
+
+  function initAnimParallax(){
+    var box = document.getElementById('anim-parallax');
+    if (!box) return;
+    var layers = box.querySelectorAll('.anim-parallax-layer');
+
+    function setOffset(x, y){
+      layers.forEach(function(layer){
+        var depth = parseFloat(layer.getAttribute('data-depth')) * 8;
+        layer.style.transform = 'translate(' + (x * depth) + 'px,' + (y * depth) + 'px)';
+      });
+    }
+
+    function onMove(e){
+      var rect = box.getBoundingClientRect();
+      var cx, cy;
+      if (e.touches && e.touches[0]) {
+        cx = e.touches[0].clientX; cy = e.touches[0].clientY;
+      } else {
+        cx = e.clientX; cy = e.clientY;
+      }
+      var x = ((cx - rect.left) / rect.width - 0.5) * 2;
+      var y = ((cy - rect.top) / rect.height - 0.5) * 2;
+      x = Math.max(-1, Math.min(1, x));
+      y = Math.max(-1, Math.min(1, y));
+      setOffset(x, y);
+    }
+
+    function reset(){ setOffset(0, 0); }
+
+    box.addEventListener('touchmove', function(e){ onMove(e); }, { passive: true });
+    box.addEventListener('touchend', reset, { passive: true });
+    box.addEventListener('touchcancel', reset, { passive: true });
+    box.addEventListener('mousemove', onMove);
+    box.addEventListener('mouseleave', reset);
+  }
+
+  function initAnimProgress(){
+    var bar = document.getElementById('anim-progress-bar');
+    var lbl = document.getElementById('anim-progress-label');
+    var btn = document.getElementById('anim-progress-start');
+    if (!bar || !lbl || !btn) return;
+
+    function run(){
+      bar.style.width = '0%';
+      lbl.textContent = '0%';
+      void bar.offsetWidth;
+      bar.style.width = '100%';
+      var startTs = performance.now();
+      var duration = 3000;
+      function tick(now){
+        var t = Math.min(1, (now - startTs) / duration);
+        lbl.textContent = Math.round(t * 100) + '%';
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    btn.addEventListener('click', run);
+  }
+
+  function initAnim3D(){
+    var box = document.getElementById('anim-3d');
+    var card = document.getElementById('anim-3d-card');
+    if (!box || !card) return;
+
+    function setTilt(x, y){
+      var ry = x * 18;
+      var rx = -y * 18;
+      card.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+    }
+
+    function onMove(e){
+      var rect = box.getBoundingClientRect();
+      var cx, cy;
+      if (e.touches && e.touches[0]) {
+        cx = e.touches[0].clientX; cy = e.touches[0].clientY;
+      } else {
+        cx = e.clientX; cy = e.clientY;
+      }
+      var x = ((cx - rect.left) / rect.width - 0.5) * 2;
+      var y = ((cy - rect.top) / rect.height - 0.5) * 2;
+      x = Math.max(-1, Math.min(1, x));
+      y = Math.max(-1, Math.min(1, y));
+      setTilt(x, y);
+    }
+
+    function reset(){ card.style.transform = ''; }
+
+    box.addEventListener('touchmove', function(e){ onMove(e); }, { passive: true });
+    box.addEventListener('touchend', reset, { passive: true });
+    box.addEventListener('touchcancel', reset, { passive: true });
+    box.addEventListener('mousemove', onMove);
+    box.addEventListener('mouseleave', reset);
+  }  
+    
 /* ===== Демо-лендинг ===== */
 .demo-landing{
   position:fixed;inset:0;z-index:150;display:none;
@@ -796,6 +1124,117 @@ img{max-width:100%;display:block}
 .bento-demo-item > *{position:relative;z-index:2}
 .bento-demo-title{font-family:var(--font-head);font-size:14px;font-weight:800;line-height:1.15}
 .bento-demo-text{font-size:10.5px;color:rgba(255,255,255,.82);line-height:1.35;margin-top:3px}  
+
+/* ===== Анимации: демо-блоки ===== */
+.anim-demo-grid{display:flex;flex-direction:column;gap:12px}
+.anim-card{padding:16px}
+.anim-card.dark{background:linear-gradient(145deg,#0B0F1A 0%,#121826 100%);color:#F5F7FB;border:1px solid rgba(255,255,255,.12);box-shadow:var(--shadow-dark);position:relative;overflow:hidden}
+.anim-card.dark::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(280px 200px at 90% 0%,rgba(0,122,255,.3),transparent 60%)}
+.anim-card.dark > *{position:relative;z-index:1}
+.anim-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.anim-title{font-family:var(--font-head);font-size:15px;font-weight:800;line-height:1.2}
+.anim-tag{font-family:var(--font-mono);font-size:9px;font-weight:700;color:var(--blue);letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:rgba(0,122,255,.1);border:1px solid rgba(0,122,255,.18);white-space:nowrap}
+.anim-card.dark .anim-tag{color:#8FB6E8;background:rgba(0,122,255,.18);border-color:rgba(0,122,255,.35)}
+.anim-desc{font-size:11.5px;color:var(--muted);line-height:1.45;margin-bottom:10px}
+.anim-card.dark .anim-desc{color:#9FB0C8}
+.anim-btn-row{display:flex;gap:6px;margin-top:10px}
+.anim-btn-row .btn{flex:1;padding:9px 10px;font-size:11.5px}
+
+/* Бегущая строка */
+.anim-marquee{overflow:hidden;border-radius:12px;background:rgba(11,15,26,.04);padding:10px 0}
+.anim-marquee-track{display:flex;gap:8px;width:max-content;padding:0 8px;animation:animMarquee 18s linear infinite}
+.anim-marquee-track.paused{animation-play-state:paused}
+.anim-marquee-track.slow{animation-duration:36s}
+.anim-marquee-track.fast{animation-duration:9s}
+.anim-marquee-item{font-family:var(--font-mono);font-size:10.5px;font-weight:700;padding:8px 12px;border-radius:999px;background:#fff;border:1px solid rgba(11,15,26,.06);color:var(--ink-2);white-space:nowrap;box-shadow:0 4px 12px rgba(11,15,26,.04)}
+@keyframes animMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Текст по буквам */
+.anim-type-text{font-family:var(--font-head);font-size:19px;font-weight:800;line-height:1.3;letter-spacing:-.02em;min-height:62px}
+.anim-type-text span{display:inline-block;opacity:0;transform:translateY(10px);animation:animTypeIn .35s cubic-bezier(.22,.8,.25,1) forwards}
+@keyframes animTypeIn{to{opacity:1;transform:none}}
+
+/* Терминал */
+.anim-terminal{background:#05070c;border-radius:14px;padding:14px;font-family:var(--font-mono);font-size:11.5px;line-height:1.6;color:#A8C4F0;min-height:120px;border:1px solid rgba(255,255,255,.08);overflow:hidden}
+.anim-terminal-line{white-space:pre-wrap}
+.anim-terminal-cursor{display:inline-block;width:7px;height:13px;background:#5AC8FA;margin-left:2px;vertical-align:middle;animation:animCursorBlink 1s steps(1) infinite}
+@keyframes animCursorBlink{0%,50%{opacity:1}51%,100%{opacity:0}}
+
+/* SVG-линия */
+.anim-svg-line{width:100%;height:84px;display:block}
+.anim-svg-line path{fill:none;stroke:#007AFF;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset 2s cubic-bezier(.22,.8,.25,1)}
+.anim-svg-line.play path{stroke-dashoffset:0}
+
+/* Горизонтальный таймлайн */
+.anim-timeline{display:flex;align-items:flex-start;padding:12px 0 4px;position:relative}
+.anim-timeline-step{flex:1;text-align:center;position:relative;cursor:pointer;padding:0 2px}
+.anim-timeline-step::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:rgba(11,15,26,.1);z-index:0}
+.anim-timeline-step:first-child::before{left:50%}
+.anim-timeline-step:last-child::before{right:50%}
+.anim-timeline-dot{width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid rgba(11,15,26,.15);margin:0 auto;position:relative;z-index:1;display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;font-weight:700;color:var(--muted);transition:all .35s cubic-bezier(.22,.8,.25,1)}
+.anim-timeline-step.done .anim-timeline-dot{background:#007AFF;border-color:#007AFF;color:#fff}
+.anim-timeline-step.active .anim-timeline-dot{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(0,122,255,.35);transform:scale(1.18)}
+.anim-timeline-label{font-family:var(--font-mono);font-size:9.5px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-top:8px;line-height:1.25}
+.anim-timeline-step.active .anim-timeline-label{color:var(--blue)}
+
+/* До / После */
+.anim-ba{position:relative;border-radius:14px;overflow:hidden;height:170px;border:1px solid rgba(11,15,26,.08);box-shadow:0 8px 22px rgba(11,15,26,.1)}
+.anim-ba-layer{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-family:var(--font-head);font-size:15px;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.anim-ba-before{background:linear-gradient(135deg,#6B7280 0%,#374151 100%)}
+.anim-ba-after{background:linear-gradient(135deg,#007AFF 0%,#5AC8FA 100%);clip-path:inset(0 0 0 50%)}
+.anim-ba-divider{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#fff;transform:translateX(-50%);z-index:2;pointer-events:none;box-shadow:0 0 14px rgba(0,0,0,.35)}
+.anim-ba-divider::after{content:"⇄";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#0B0F1A;font-size:14px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.anim-ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:3}
+
+/* Счётчик */
+.anim-counter{font-family:var(--font-head);font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center;padding:16px 0 4px}
+.anim-counter-suffix{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;text-align:center}
+
+/* Таймеры (свои классы, не конфликтуют с демо-лендингом) */
+.anim-timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.anim-timer-cell{padding:14px 6px;border-radius:16px;text-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.anim-timer-val{font-family:var(--font-mono);font-size:22px;font-weight:700;color:#fff;line-height:1;letter-spacing:-.02em}
+.anim-timer-lbl{font-family:var(--font-mono);font-size:9px;font-weight:700;color:#8FB6E8;letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
+
+/* Параллакс */
+.anim-parallax{position:relative;border-radius:16px;overflow:hidden;height:180px;background:linear-gradient(180deg,#0B0F1A,#1B2638);border:1px solid rgba(255,255,255,.12);touch-action:none;user-select:none;cursor:grab}
+.anim-parallax-layer{position:absolute;inset:-20px;transition:transform .2s cubic-bezier(.22,.8,.25,1);will-change:transform;pointer-events:none}
+.anim-parallax-layer > i{position:absolute;border-radius:50%;display:block}
+.anim-parallax-hint{position:absolute;left:12px;bottom:10px;z-index:5;font-family:var(--font-mono);font-size:9px;font-weight:700;color:#8FB6E8;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+
+/* Прогресс-бар */
+.anim-progress{height:10px;border-radius:99px;background:rgba(11,15,26,.08);overflow:hidden;position:relative}
+.anim-progress-bar{height:100%;width:0;background:var(--grad);border-radius:99px;transition:width 3s cubic-bezier(.22,.8,.25,1);box-shadow:0 0 12px rgba(0,122,255,.4)}
+.anim-progress-label{font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--blue);text-align:right;margin-top:6px}
+
+/* Floating-карточки */
+.anim-floating{position:relative;height:150px;overflow:hidden}
+.anim-floating-item{position:absolute;padding:10px 14px;border-radius:12px;background:var(--grad);color:#fff;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 10px 24px rgba(0,122,255,.35);animation:animFloat 4s ease-in-out infinite;white-space:nowrap}
+.anim-floating-item:nth-child(1){left:4%;top:22%;animation-delay:0s}
+.anim-floating-item:nth-child(2){left:38%;top:8%;animation-delay:.7s;background:linear-gradient(135deg,#34C759,#A8D5BA);box-shadow:0 10px 24px rgba(52,199,89,.35)}
+.anim-floating-item:nth-child(3){left:62%;top:48%;animation-delay:1.4s;background:linear-gradient(135deg,#FF9F0A,#F0B27A);box-shadow:0 10px 24px rgba(255,159,10,.35)}
+.anim-floating-item:nth-child(4){left:14%;top:66%;animation-delay:2.1s;background:linear-gradient(135deg,#2A1B2E,#7A3E65);box-shadow:0 10px 24px rgba(122,62,101,.4)}
+@keyframes animFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+/* Онлайн-индикатор */
+.anim-online{display:inline-flex;align-items:center;gap:10px;padding:11px 16px;border-radius:999px;background:rgba(52,199,89,.1);border:1px solid rgba(52,199,89,.3);font-size:12.5px;font-weight:700;color:#1B7F3A}
+.anim-online-dot{width:10px;height:10px;border-radius:50%;background:#34C759;position:relative;flex-shrink:0}
+.anim-online-dot::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:#34C759;opacity:.5;animation:animOnlinePulse 1.6s ease-out infinite}
+@keyframes animOnlinePulse{0%{transform:scale(1);opacity:.5}100%{transform:scale(2.4);opacity:0}}
+.anim-online-num{font-family:var(--font-mono);font-weight:700;color:#1B7F3A;margin-left:auto}
+
+/* 3D-карточка */
+.anim-3d{position:relative;height:220px;perspective:900px;display:grid;place-items:center;touch-action:none;user-select:none}
+.anim-3d-card{width:170px;height:210px;border-radius:18px;background:linear-gradient(145deg,#0B0F1A,#1B3A5C,#007AFF);border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 40px rgba(0,122,255,.3);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;transform-style:preserve-3d;transition:transform .1s ease-out;will-change:transform}
+.anim-3d-card h4{margin:0;font-family:var(--font-head);font-size:15px;font-weight:800;line-height:1.15}
+.anim-3d-card p{margin:4px 0 0;font-family:var(--font-mono);font-size:9px;font-weight:700;color:#8FB6E8;letter-spacing:.06em;text-transform:uppercase}
+
+/* Градиентная подсветка */
+.anim-gradient-card{position:relative;padding:22px 18px;border-radius:18px;color:#fff;overflow:hidden;background:#0B0F1A}
+.anim-gradient-card::before{content:"";position:absolute;left:50%;top:50%;width:220%;aspect-ratio:1;background:conic-gradient(#007AFF,#5AC8FA,#FF9F0A,#5AC8FA,#007AFF);animation:animGradientRotate 4s linear infinite;transform:translate(-50%,-50%);z-index:0}
+.anim-gradient-card::after{content:"";position:absolute;inset:2px;border-radius:16px;background:#0B0F1A;z-index:1}
+.anim-gradient-card > *{position:relative;z-index:2}
+@keyframes animGradientRotate{to{transform:translate(-50%,-50%) rotate(360deg)}}  
   
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -1791,25 +2230,216 @@ img{max-width:100%;display:block}
     return html;
   }
 
+  /* ====== РЕШЕНИЯ: группа 04 (Анимации) ====== */
+  var ANIM_MARQUEE_ITEMS = ['Mini App под ключ','Дизайн и анимации','Интеграции','Telegram-first','Быстрый запуск','Геймификация'];
+  var ANIM_TYPING_TEXT = 'Mini App, который работает на ваш бизнес.';
+
+  function renderSolutionsGroup4(g){
+    var marqueeItems = ANIM_MARQUEE_ITEMS.concat(ANIM_MARQUEE_ITEMS).map(function(t){
+      return '<span class="anim-marquee-item">' + escHtml(t) + '</span>';
+    }).join('');
+
+    var timelineSteps = ['Заявка','Структура','Дизайн','Запуск'];
+
+    return '<div class="section">' +
+      '<div class="section-head"><div><div class="section-title">' + escHtml(g.title) + '</div>' +
+      '<div class="section-desc">' + escHtml(g.desc) + '</div></div></div>' +
+      '<div class="anim-demo-grid">' +
+
+        /* 01. Бегущая строка */
+        '<div class="anim-card glass">' +
+          '<div class="anim-head"><div class="anim-title">Бегущая строка</div><span class="anim-tag">Демо</span></div>' +
+          '<div class="anim-desc">Текст бесконечно движется — привлекает внимание к акциям и важным блокам.</div>' +
+          '<div class="anim-marquee"><div class="anim-marquee-track" id="anim-marquee-track">' + marqueeItems + '</div></div>' +
+          '<div class="anim-btn-row">' +
+            '<button type="button" class="btn btn-ghost" data-marquee="slow">Медленно</button>' +
+            '<button type="button" class="btn btn-ghost" data-marquee="normal">Обычно</button>' +
+            '<button type="button" class="btn btn-ghost" data-marquee="fast">Быстро</button>' +
+            '<button type="button" class="btn btn-primary" id="anim-marquee-toggle">Пауза</button>' +
+          '</div>' +
+        '</div>' +
+
+        /* 02. Текст по буквам */
+        '<div class="anim-card glass">' +
+          '<div class="anim-head"><div class="anim-title">Текст по буквам</div><span class="anim-tag">Демо</span></div>' +
+          '<div class="anim-desc">Буквы появляются по одной с задержкой — цепляет внимание к заголовку.</div>' +
+          '<div class="anim-type-text" id="anim-type-text"></div>' +
+          '<div class="anim-btn-row"><button type="button" class="btn btn-ghost" id="anim-type-restart">Повторить</button></div>' +
+        '</div>' +
+
+        /* 03. Терминал */
+        '<div class="anim-card dark">' +
+          '<div class="anim-head"><div class="anim-title">Терминал</div><span class="anim-tag">Демо</span></div>' +
+          '<div class="anim-desc">Эффект печатающегося кода — для блоков «как это работает» и презентации технологий.</div>' +
+          '<div class="anim-terminal" id="anim-terminal"></div>' +
+          '<div class="anim-btn-row"><button type="button" class="btn btn-primary" id="anim-terminal-restart">Перезапустить</button></div>' +
+        '</div>' +
+
+        /* 04. SVG-линия */
+        '<div class="anim-card glass">' +
+          '<div class="anim-head"><div class="anim-title">SVG-линия</div><span class="anim-tag">Демо</span></div>' +
+          '<div class="anim-desc">Плавная отрисовка линии — для таймлайнов, шагов и разделителей.</div>' +
+          '<svg class="anim-svg-line" id="anim-svg-line" viewBox="0 0 300 80" preserveAspectRatio="none">' +
+            '<path d="M5 40 C 60 5, 120 75, 180 40 S 270 20, 295 45" pathLength="1000"/>' +
+          '</svg>' +
+          '<div class="anim-btn-row"><button type="button" class="btn btn-primary" id="anim-svg-draw">Нарисовать</button></div>' +
+        '</div>' +
+
+        /* 05. Таймлайн */
+        '<div class="anim-card glass">' +
+          '<div class="anim-head"><div class="anim-title">Таймлайн</div><span class="anim-tag">Демо</span></div>' +
+          '<div class="anim-desc">Шаги автоматически переключаются. Нажмите на любой шаг — зафиксируется.</div>' +
+          '<div class="anim-timeline" id="anim-timeline">' +
+            timelineSteps.map(function(label, i){
+              return '<div class="anim-timeline-step" data-step="' + i + '">' +
+                '<div class="anim-timeline-dot">' + (i + 1) + '</div>' +
+                '<div class="anim-timeline-label">' + escHtml(label) + '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>' +
+        '</div>' +
+
+        /* 06. До / После */
+        '<div class="anim-card glass">' +
+          '<div class="anim-head"><div class="anim-title">До / После</div><span class="anim-tag">Демо</span></div>' +
+          '<div class="anim-desc">Потяните за ползунок — сравнение двух состояний. Хорошо для кейсов «было / стало».</div>' +
+          '<div class="anim-ba" id="anim-ba">' +
+            '<div class="anim-ba-layer anim-ba-before">До</div>' +
+            '<div class="anim-ba-layer anim-ba-after" id="anim-ba-after">После</div>' +
+            '<div class="anim-ba-divider" id="anim-ba-divider"></div>' +
+            '<input type="range" min="0" max="100" value="50" class="anim-ba-range" id="anim-ba-range">' +
+          '</div>' +
+        '</div>' +
+
+        /* 07. Счётчик */
+        '<div class="anim-card glass">' +
+          '<div class="anim-head"><div class="anim-title">Счётчик</div><span class="anim-tag">Демо</span></div>' +
+          '<div class="anim-desc">Числа набегают с плавным замедлением — для метрик и достижений.</div>' +
+          '<div class="anim-counter" id="anim-counter-val">0</div>' +
+          '<div class="anim-counter-suffix">клиентов</div>' +
+          '<div class="anim-btn-row"><button type="button" class="btn btn-ghost" id="anim-counter-start">Запустить</button></div>' +
+        '</div>' +
+
+        /* 08. Таймеры */
+        '<div class="anim-card dark">' +
+          '<div class="anim-head"><div class="anim-title">Таймеры</div><span class="anim-tag">Демо</span></div>' +
+          '<div class="anim-desc">Живой обратный отсчёт до события — создаёт ощущение срочности.</div>' +
+          '<div class="anim-timer" id="anim-timer">' +
+            '<div class="anim-timer-cell"><div class="anim-timer-val">00</div><div class="anim-timer-lbl">Дней</div></div>' +
+            '<div class="anim-timer-cell"><div class="anim-timer-val">00</div><div class="anim-timer-lbl">Часов</div></div>' +
+            '<div class="anim-timer-cell"><div class="anim-timer-val">00</div><div class="anim-timer-lbl">Минут</div></div>' +
+            '<div class="anim-timer-cell"><div class="anim-timer-val">00</div><div class="anim-timer-lbl">Секунд</div></div>' +
+          '</div>' +
+        '</div>' +
+
+        /* 09. Конфетти */
+        '<div class="anim-card glass">' +
+          '<div class="anim-head"><div class="anim-title">Конфетти</div><span class="anim-tag">Демо</span></div>' +
+          '<div class="anim-desc">Всплеск конфетти на весь экран — для подтверждений и праздников.</div>' +
+          '<div class="anim-btn-row"><button type="button" class="btn btn-primary" id="anim-confetti-launch">Запустить конфетти</button></div>' +
+        '</div>' +
+
+        /* 10. Параллакс */
+        '<div class="anim-card dark">' +
+          '<div class="anim-head"><div class="anim-title">Параллакс</div><span class="anim-tag">Демо</span></div>' +
+          '<div class="anim-desc">Слои двигаются с разной скоростью. Проведите пальцем / мышью по сцене.</div>' +
+          '<div class="anim-parallax" id="anim-parallax">' +
+            '<div class="anim-parallax-layer" data-depth="1">' +
+              '<i style="left:10%;top:20%;width:80px;height:80px;background:radial-gradient(circle,#1B3A5C,transparent 70%)"></i>' +
+              '<i style="left:60%;top:50%;width:120px;height:120px;background:radial-gradient(circle,#0A2540,transparent 70%)"></i>' +
+            '</div>' +
+            '<div class="anim-parallax-layer" data-depth="2">' +
+              '<i style="left:30%;top:30%;width:60px;height:60px;background:radial-gradient(circle,#007AFF,transparent 70%);opacity:.7"></i>' +
+              '<i style="left:70%;top:10%;width:50px;height:50px;background:radial-gradient(circle,#5AC8FA,transparent 70%);opacity:.7"></i>' +
+            '</div>' +
+            '<div class="anim-parallax-layer" data-depth="3">' +
+              '<i style="left:45%;top:60%;width:40px;height:40px;background:radial-gradient(circle,#fff,transparent 70%);opacity:.85"></i>' +
+              '<i style="left:15%;top:70%;width:30px;height:30px;background:radial-gradient(circle,#F0B27A,transparent 70%);opacity:.85"></i>' +
+            '</div>' +
+            '<div class="anim-parallax-hint">← двигайте →</div>' +
+          '</div>' +
+        '</div>' +
+
+        /* 11. Прогресс-бар */
+        '<div class="anim-card glass">' +
+          '<div class="anim-head"><div class="anim-title">Прогресс-бар</div><span class="anim-tag">Демо</span></div>' +
+          '<div class="anim-desc">Плавное заполнение полосы с процентом — для прогресса, загрузки, целей.</div>' +
+          '<div class="anim-progress"><div class="anim-progress-bar" id="anim-progress-bar"></div></div>' +
+          '<div class="anim-progress-label" id="anim-progress-label">0%</div>' +
+          '<div class="anim-btn-row"><button type="button" class="btn btn-primary" id="anim-progress-start">Запустить</button></div>' +
+        '</div>' +
+
+        /* 12. Floating-карточки */
+        '<div class="anim-card glass">' +
+          '<div class="anim-head"><div class="anim-title">Floating-карточки</div><span class="anim-tag">CSS</span></div>' +
+          '<div class="anim-desc">Карточки плавно парят в воздухе с разными задержками — оживляют статичные блоки.</div>' +
+          '<div class="anim-floating">' +
+            '<div class="anim-floating-item">Дизайн</div>' +
+            '<div class="anim-floating-item">Код</div>' +
+            '<div class="anim-floating-item">Запуск</div>' +
+            '<div class="anim-floating-item">Поддержка</div>' +
+          '</div>' +
+        '</div>' +
+
+        /* 13. Онлайн-индикатор */
+        '<div class="anim-card glass">' +
+          '<div class="anim-head"><div class="anim-title">Онлайн-индикатор</div><span class="anim-tag">Демо</span></div>' +
+          '<div class="anim-desc">Пульсирующая точка + счётчик — создаёт ощущение живого сервиса.</div>' +
+          '<div class="anim-online">' +
+            '<span class="anim-online-dot"></span>' +
+            '<span>Онлайн сейчас</span>' +
+            '<span class="anim-online-num">128</span>' +
+          '</div>' +
+        '</div>' +
+
+        /* 14. 3D-карточка */
+        '<div class="anim-card glass">' +
+          '<div class="anim-head"><div class="anim-title">3D-карточка</div><span class="anim-tag">Демо</span></div>' +
+          '<div class="anim-desc">Карточка наклоняется вслед за пальцем / мышью — эффект глубины.</div>' +
+          '<div class="anim-3d" id="anim-3d">' +
+            '<div class="anim-3d-card" id="anim-3d-card">' +
+              '<h4>Mini App</h4>' +
+              '<p>покрутите</p>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        /* 15. Градиентная подсветка */
+        '<div class="anim-card glass">' +
+          '<div class="anim-head"><div class="anim-title">Градиентная подсветка</div><span class="anim-tag">CSS</span></div>' +
+          '<div class="anim-desc">Вращающийся градиент по контуру — премиальный акцент на карточке.</div>' +
+          '<div class="anim-gradient-card">' +
+            '<div class="eyebrow" style="color:#8FB6E8">Премиум</div>' +
+            '<div style="font-family:var(--font-head);font-size:16px;font-weight:800;margin-top:6px">Особое предложение</div>' +
+            '<div style="font-size:11.5px;color:#9FB0C8;margin-top:4px;line-height:1.45">Бегущая подсветка привлекает взгляд к важному блоку.</div>' +
+          '</div>' +
+        '</div>' +
+
+      '</div>' +
+    '</div>';
+  }  
+  
   function renderSolutions(){
     document.getElementById('solutions-head').innerHTML =
       '<div class="page-head-row"><div class="page-icon">🧩</div>' +
       '<div><div class="page-title">Решения</div>' +
       '<div class="page-sub">Готовые функциональные блоки: можно нажимать, смотреть анимации и заполнять формы.</div></div></div>';
 
-        var html = '';
+            var html = '';
     DATA.solutionGroups.forEach(function(g, gi){
       if (gi === 0) html += renderSolutionsGroup1(g);
       else if (gi === 1) html += renderSolutionsGroup2(g);
+      else if (gi === 3) html += renderSolutionsGroup4(g);
       else html += renderSolutionsGeneric(g);
     });
     document.getElementById('solutions-groups').innerHTML = html;
 
-    initSolutionsWheel();
+        initSolutionsWheel();
     initSolutionsQuiz();
     initSolutionsUnpacking();
     initCarousels();
-
+    initSolutionsAnimations();
+    
     document.querySelectorAll('#sol-bento .bento-demo-item').forEach(function(el){
       el.addEventListener('click', function(){ el.classList.toggle('active'); });
     });
