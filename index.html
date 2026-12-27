@@ -451,7 +451,206 @@ img{max-width:100%;display:block}
 .quiz-result-price{font-family:var(--font-mono);font-size:16px;font-weight:700;color:var(--blue);margin:4px 0 10px}
 .quiz-result-text{font-size:12.5px;line-height:1.5;color:var(--muted);margin-bottom:12px}
 .quiz-result-actions{display:flex;flex-direction:column;gap:8px}
-  
+
+/* ===== Демо-лендинг ===== */
+.demo-landing{
+  position:fixed;inset:0;z-index:150;display:none;
+  background:#0B0F1A;color:#F5F7FB;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  animation:lbFade .25s ease;
+}
+.demo-landing.open{display:block}
+.demo-topbar{
+  position:sticky;top:0;z-index:5;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 16px;
+  background:rgba(11,15,26,.86);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.demo-close{
+  width:38px;height:38px;border-radius:12px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);
+  color:#fff;font-size:16px;font-weight:700;cursor:pointer;
+  display:grid;place-items:center;flex-shrink:0;
+}
+.demo-close:active{transform:scale(.96)}
+.demo-brand{
+  font-family:var(--font-mono);font-size:10.5px;font-weight:700;
+  color:#8FB6E8;letter-spacing:.08em;text-transform:uppercase;
+  display:flex;align-items:center;gap:8px;min-width:0;
+}
+.demo-brand-dot{width:10px;height:10px;border-radius:50%;background:var(--grad);box-shadow:0 0 12px rgba(0,122,255,.7);flex-shrink:0}
+.demo-body{max-width:480px;margin:0 auto;padding:0 16px 48px}
+
+.demo-hero{
+  position:relative;overflow:hidden;
+  border-radius:22px;margin-top:14px;padding:26px 20px 22px;
+  background:
+    radial-gradient(400px 260px at 90% -10%, rgba(255,159,10,.35), transparent 60%),
+    radial-gradient(300px 240px at -10% 110%, rgba(0,122,255,.45), transparent 60%),
+    linear-gradient(155deg,#1a1208 0%,#2b1d0f 40%,#0B0F1A 100%);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 20px 50px rgba(0,0,0,.45);
+}
+.demo-hero-eyebrow{
+  font-family:var(--font-mono);font-size:10px;font-weight:700;
+  color:#F0B27A;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;
+}
+.demo-hero-title{
+  font-family:var(--font-head);font-size:32px;font-weight:800;
+  letter-spacing:-.03em;line-height:1.05;margin:0 0 8px;
+}
+.demo-hero-text{font-size:13.5px;line-height:1.5;color:#C9C2B6;margin:0 0 16px}
+.demo-hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.demo-hero-deco{
+  position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,159,10,.25),transparent 70%);
+  pointer-events:none;
+}
+
+.demo-section{margin-top:22px}
+.demo-section-title{
+  font-family:var(--font-head);font-size:20px;font-weight:800;
+  letter-spacing:-.02em;line-height:1.15;margin-bottom:4px;
+}
+.demo-section-desc{font-size:12.5px;color:#9AA6B8;line-height:1.45;margin-bottom:12px}
+
+.demo-timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.demo-timer-cell{
+  padding:14px 6px;border-radius:16px;text-align:center;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.demo-timer-val{
+  font-family:var(--font-mono);font-size:22px;font-weight:700;
+  color:#fff;line-height:1;letter-spacing:-.02em;
+}
+.demo-timer-lbl{
+  font-family:var(--font-mono);font-size:9px;font-weight:700;
+  color:#8FB6E8;letter-spacing:.1em;text-transform:uppercase;margin-top:6px;
+}
+
+.demo-secret{
+  position:relative;overflow:hidden;
+  padding:16px 18px;border-radius:18px;margin-top:12px;
+  background:linear-gradient(135deg,rgba(0,122,255,.18),rgba(90,200,250,.10));
+  border:1px dashed rgba(90,200,250,.5);
+  cursor:pointer;transition:transform .15s,box-shadow .15s;
+}
+.demo-secret:active{transform:scale(.99)}
+.demo-secret.blur .demo-secret-value{filter:blur(8px);opacity:.45;user-select:none}
+.demo-secret-k{
+  font-family:var(--font-mono);font-size:9.5px;font-weight:700;
+  color:#8FB6E8;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;
+}
+.demo-secret-value{
+  font-family:var(--font-mono);font-size:22px;font-weight:700;color:#fff;
+  letter-spacing:.04em;transition:filter .3s,opacity .3s;
+}
+.demo-secret-hint{font-size:11px;color:#9AA6B8;margin-top:6px;line-height:1.4}
+
+.demo-gift{
+  display:flex;align-items:center;gap:14px;
+  padding:16px 18px;border-radius:18px;margin-top:10px;
+  background:linear-gradient(135deg,#3a1f08,#0B0F1A);
+  border:1px solid rgba(240,178,122,.35);
+  box-shadow:0 12px 30px rgba(0,0,0,.35);
+}
+.demo-gift-ico{
+  width:52px;height:52px;border-radius:16px;flex-shrink:0;
+  background:var(--grad);display:grid;place-items:center;font-size:24px;
+  box-shadow:0 8px 22px rgba(0,122,255,.4);
+}
+.demo-gift-title{font-family:var(--font-head);font-size:15px;font-weight:800;line-height:1.2;margin-bottom:3px}
+.demo-gift-text{font-size:11.5px;color:#C9C2B6;line-height:1.4}
+
+.demo-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.demo-tabs::-webkit-scrollbar{display:none}
+.demo-tab{
+  flex:0 0 auto;padding:9px 14px;border-radius:999px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  color:#C9C2B6;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.demo-tab.active{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(0,122,255,.35)}
+
+.demo-dishes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.demo-dish{
+  padding:14px;border-radius:16px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);
+  display:flex;flex-direction:column;gap:6px;
+}
+.demo-dish-ico{font-size:22px;line-height:1}
+.demo-dish-name{font-size:13px;font-weight:800;line-height:1.25}
+.demo-dish-desc{font-size:10.5px;color:#9AA6B8;line-height:1.4;flex:1}
+.demo-dish-price{font-family:var(--font-mono);font-size:12px;font-weight:700;color:#F0B27A}
+
+.demo-halls{display:flex;gap:10px;overflow-x:auto;padding:2px 0 10px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.demo-halls::-webkit-scrollbar{display:none}
+.demo-hall{
+  flex:0 0 230px;scroll-snap-align:start;
+  border-radius:18px;overflow:hidden;position:relative;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 14px 30px rgba(0,0,0,.35);
+  min-height:240px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:14px;
+}
+.demo-hall-bg{position:absolute;inset:0;z-index:0}
+.demo-hall > *{position:relative;z-index:1}
+.demo-hall::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(6,10,18,.85) 0%,rgba(6,10,18,.15) 55%,transparent 80%);pointer-events:none}
+.demo-hall-name{font-family:var(--font-head);font-size:16px;font-weight:800;line-height:1.15}
+.demo-hall-meta{font-family:var(--font-mono);font-size:10px;font-weight:700;color:#F0B27A;letter-spacing:.05em;text-transform:uppercase;margin-top:4px}
+.demo-hall-desc{font-size:11px;color:#C9C2B6;line-height:1.4;margin-top:6px}
+
+.demo-reviews{display:flex;gap:10px;overflow-x:auto;padding:2px 0 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.demo-reviews::-webkit-scrollbar{display:none}
+.demo-review{
+  flex:0 0 260px;scroll-snap-align:start;
+  padding:16px;border-radius:16px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);
+}
+.demo-review-text{font-size:12.5px;line-height:1.5;color:#E4E8EF;margin-bottom:10px}
+.demo-review-author{display:flex;align-items:center;gap:8px}
+.demo-review-avatar{
+  width:32px;height:32px;border-radius:50%;flex-shrink:0;
+  background:var(--grad);color:#fff;display:grid;place-items:center;
+  font-weight:800;font-size:13px;
+}
+.demo-review-name{font-size:12px;font-weight:700;line-height:1.2}
+.demo-review-role{font-size:10px;color:#9AA6B8;margin-top:2px}
+
+.demo-form{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.demo-input,.demo-textarea{
+  width:100%;border:1px solid rgba(255,255,255,.14);border-radius:12px;
+  background:rgba(255,255,255,.06);padding:12px 13px;font-size:14px;
+  font-family:var(--font-text);color:#fff;outline:none;
+  transition:border .15s,box-shadow .15s;
+}
+.demo-input::placeholder,.demo-textarea::placeholder{color:#7A8699}
+.demo-input:focus,.demo-textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,122,255,.18)}
+.demo-textarea{min-height:80px;resize:vertical}
+.demo-form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.demo-consent{display:flex;gap:10px;align-items:flex-start;font-size:11.5px;line-height:1.45;color:#C9C2B6;cursor:pointer}
+.demo-consent input{width:18px;height:18px;accent-color:var(--blue);flex-shrink:0;margin-top:1px}
+
+.demo-reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.demo-reveal.in{opacity:1;transform:none}
+
+.demo-confetti{position:fixed;inset:0;z-index:160;pointer-events:none;overflow:hidden}
+.demo-confetti-piece{
+  position:absolute;top:-20px;width:8px;height:12px;border-radius:2px;
+  animation:demoConfettiFall 2.4s ease-out forwards;
+}
+@keyframes demoConfettiFall{
+  0%{transform:translateY(0) rotate(0);opacity:1}
+  100%{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .demo-reveal{opacity:1;transform:none}
+  .demo-confetti-piece{display:none}
+}  
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -540,6 +739,8 @@ img{max-width:100%;display:block}
   <div class="lightbox-content" id="lightbox-content"></div>
 </div>
 
+<div id="demo-landing" class="demo-landing" aria-hidden="true"></div>  
+  
 <div id="toast" class="toast"></div>
 
 <script>
@@ -1133,16 +1334,18 @@ img{max-width:100%;display:block}
     });
     document.getElementById('portfolio-cases').innerHTML = html;
 
-    document.getElementById('portfolio-landing').innerHTML =
+        document.getElementById('portfolio-landing').innerHTML =
       '<div class="section-head"><div><div class="section-title">Универсальный лендинг</div>' +
       '<div class="section-desc">Полноценный интерактивный лендинг с анимациями, таймером, формой и демо-заявкой.</div></div></div>' +
       '<div class="dark-card pad">' +
         '<div class="eyebrow" style="color:#8FB6E8">Демо-кейс</div>' +
         '<div class="hero-title" style="font-size:24px;margin-top:6px">Лендинг мероприятия</div>' +
         '<div class="hero-text" style="margin-bottom:14px">Таймер, секретный блок, подарок, меню, залы, отзывы и форма бронирования — всё в одном интерактивном экране.</div>' +
-        '<button type="button" class="btn btn-primary" onclick="window.__toast(\'Демо-лендинг подключим на следующем этапе\')">Открыть демо</button>' +
+        '<button type="button" class="btn btn-primary" id="demo-open-btn">Открыть демо</button>' +
       '</div>';
 
+    var demoBtn = document.getElementById('demo-open-btn');
+    if (demoBtn) demoBtn.addEventListener('click', function(){ window.__openDemo(); });
     document.getElementById('portfolio-game').innerHTML =
       '<div class="section-head"><div><div class="section-title">Игра как готовый продукт</div>' +
       '<div class="section-desc">Пример геймификации, которую можно адаптировать под ваш бренд.</div></div></div>' +
@@ -1821,6 +2024,336 @@ img{max-width:100%;display:block}
     }
   }
 
+  /* ====== ДЕМО-ЛЕНДИНГ ====== */
+  var DEMO = {
+    target: null,
+    timerInterval: null,
+    revealObserver: null,
+    menuActive: 0,
+    data: {
+      halls: [
+        { name:'Большой зал', meta:'до 120 гостей', desc:'Просторный зал с панорамными окнами и сценой.', grad:'linear-gradient(160deg,#2a1d0f,#7a4a2e,#F0B27A)' },
+        { name:'Малый зал', meta:'до 50 гостей', desc:'Уютный зал для семейных торжеств и корпоративов.', grad:'linear-gradient(160deg,#0B0F1A,#1B3A5C,#5AC8FA)' },
+        { name:'Терраса', meta:'до 40 гостей', desc:'Открытая площадка с видом на город и живой музыкой.', grad:'linear-gradient(160deg,#1E2A24,#3E6B57,#A8D5BA)' }
+      ],
+      menu: [
+        { name:'Холодные закуски', items:[
+          { ico:'🥗', name:'Салат с томатами и бурратой', desc:'Свежие томаты, сыр буррата, базилик, оливковое масло', price:'890 ₽' },
+          { ico:'🧆', name:'Хумус с лепешкой', desc:'Домашний хумус, тёплая лепёшка, оливки', price:'590 ₽' },
+          { ico:'🐟', name:'Тартар из лосося', desc:'Лосось, авокадо, цитрусовая заправка', price:'1 290 ₽' },
+          { ico:'🧀', name:'Сырная тарелка', desc:'Пять видов сыра, мёд, орехи, виноград', price:'1 190 ₽' }
+        ]},
+        { name:'Горячее', items:[
+          { ico:'🥩', name:'Стейк Рибай', desc:'Мраморная говядина, овощи гриль, соус чимичурри', price:'2 490 ₽' },
+          { ico:'🍗', name:'Куриное филе с трюфелем', desc:'Филе, трюфельный соус, картофельное пюре', price:'1 490 ₽' },
+          { ico:'🐟', name:'Филе сибаса', desc:'Сибас, лимон, розмарин, овощи на гриле', price:'1 890 ₽' },
+          { ico:'🍝', name:'Паста с морепродуктами', desc:'Спагетти, креветки, мидии, томатный соус', price:'1 290 ₽' }
+        ]},
+        { name:'Десерты', items:[
+          { ico:'🍰', name:'Чизкейк Нью-Йорк', desc:'Классический чизкейк, ягодный соус', price:'590 ₽' },
+          { ico:'🍫', name:'Фondant с мороженым', desc:'Тёплый шоколадный фондан, ванильное мороженое', price:'690 ₽' },
+          { ico:'🍮', name:'Крем-брюле', desc:'Нежный заварной крем с карамельной корочкой', price:'490 ₽' },
+          { ico:'🍨', name:'Тирамису', desc:'Классический итальянский десерт', price:'590 ₽' }
+        ]},
+        { name:'Напитки', items:[
+          { ico:'🥂', name:'Шампанское', desc:'Бокал просекко, Италия', price:'590 ₽' },
+          { ico:'🍷', name:'Вино красное', desc:'Бокал кьянти, Италия', price:'690 ₽' },
+          { ico:'🍸', name:'Авторский коктейль', desc:'Барменский микс на ваш выбор', price:'790 ₽' },
+          { ico:'☕', name:'Кофе', desc:'Эспрессо, американо, капучино', price:'290 ₽' }
+        ]}
+      ],
+      reviews: [
+        { text:'Отмечали юбилей в Большом зале — всё прошло идеально. Персонал внимательный, кухня на высшем уровне.', name:'Анна К.', role:'Юбилей, 80 гостей', initial:'А' },
+        { text:'Заказывали корпоратив на террасе. Атмосфера потрясающая, гости в восторге от меню и живой музыки.', name:'Дмитрий С.', role:'Корпоратив, 35 гостей', initial:'Д' },
+        { text:'Свадьба в Малом зале получилась уютной и тёплой. Спасибо за внимание к деталям!', name:'Мария и Алексей', role:'Свадьба, 45 гостей', initial:'М' }
+      ]
+    }
+  };
+
+  function demoFormatNum(n){ return (n < 10 ? '0' : '') + n; }
+
+  function buildDemoTimer(){
+    if (!DEMO.target) {
+      DEMO.target = new Date(Date.now() + 14 * 86400000);
+    }
+    function tick(){
+      var diff = DEMO.target.getTime() - Date.now();
+      if (diff < 0) diff = 0;
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor((diff % 86400000) / 3600000);
+      var m = Math.floor((diff % 3600000) / 60000);
+      var s = Math.floor((diff % 60000) / 1000);
+      var cells = document.querySelectorAll('.demo-timer-val');
+      if (cells.length === 4) {
+        cells[0].textContent = demoFormatNum(d);
+        cells[1].textContent = demoFormatNum(h);
+        cells[2].textContent = demoFormatNum(m);
+        cells[3].textContent = demoFormatNum(s);
+      }
+    }
+    tick();
+    if (DEMO.timerInterval) clearInterval(DEMO.timerInterval);
+    DEMO.timerInterval = setInterval(tick, 1000);
+  }
+
+  function renderDemoLanding(){
+    var host = document.getElementById('demo-landing');
+    if (!host) return;
+
+    var hallHtml = DEMO.data.halls.map(function(h){
+      return '<div class="demo-hall">' +
+        '<div class="demo-hall-bg" style="background:' + h.grad + '"></div>' +
+        '<div class="demo-hall-name">' + escHtml(h.name) + '</div>' +
+        '<div class="demo-hall-meta">' + escHtml(h.meta) + '</div>' +
+        '<div class="demo-hall-desc">' + escHtml(h.desc) + '</div>' +
+      '</div>';
+    }).join('');
+
+    var reviewHtml = DEMO.data.reviews.map(function(r){
+      return '<div class="demo-review">' +
+        '<div class="demo-review-text">«' + escHtml(r.text) + '»</div>' +
+        '<div class="demo-review-author">' +
+          '<div class="demo-review-avatar">' + escHtml(r.initial) + '</div>' +
+          '<div><div class="demo-review-name">' + escHtml(r.name) + '</div>' +
+          '<div class="demo-review-role">' + escHtml(r.role) + '</div></div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    var tabsHtml = DEMO.data.menu.map(function(cat, i){
+      return '<button type="button" class="demo-tab' + (i === 0 ? ' active' : '') + '" data-demo-tab="' + i + '">' + escHtml(cat.name) + '</button>';
+    }).join('');
+
+    host.innerHTML =
+      '<div class="demo-topbar">' +
+        '<div class="demo-brand"><span class="demo-brand-dot"></span>Демо · Банкетный зал</div>' +
+        '<button type="button" class="demo-close" id="demo-close-btn" aria-label="Закрыть">✕</button>' +
+      '</div>' +
+      '<div class="demo-body">' +
+        '<div class="demo-hero">' +
+          '<div class="demo-hero-deco"></div>' +
+          '<div class="demo-hero-eyebrow">Банкетный зал · Москва</div>' +
+          '<h1 class="demo-hero-title">Ваш праздник в идеальном месте</h1>' +
+          '<p class="demo-hero-text">Три зала, авторская кухня, живая музыка и внимание к деталям. Забронируйте дату — а мы позаботимся об остальном.</p>' +
+          '<div class="demo-hero-actions">' +
+            '<a href="#demo-form" class="btn btn-primary" data-demo-scroll="form">Забронировать</a>' +
+            '<a href="#demo-halls" class="btn btn-dark" data-demo-scroll="halls">Посмотреть залы</a>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="demo-section demo-reveal">' +
+          '<div class="demo-section-title">До мероприятия осталось</div>' +
+          '<div class="demo-section-desc">Успейте забронировать — количество дат ограничено.</div>' +
+          '<div class="demo-timer">' +
+            '<div class="demo-timer-cell"><div class="demo-timer-val">00</div><div class="demo-timer-lbl">Дней</div></div>' +
+            '<div class="demo-timer-cell"><div class="demo-timer-val">00</div><div class="demo-timer-lbl">Часов</div></div>' +
+            '<div class="demo-timer-cell"><div class="demo-timer-val">00</div><div class="demo-timer-lbl">Минут</div></div>' +
+            '<div class="demo-timer-cell"><div class="demo-timer-val">00</div><div class="demo-timer-lbl">Секунд</div></div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="demo-section demo-reveal">' +
+          '<div class="demo-section-title">Секретный промокод</div>' +
+          '<div class="demo-section-desc">Нажмите, чтобы раскрыть — и получите скидку 15% на банкет.</div>' +
+          '<div class="demo-secret blur" id="demo-secret">' +
+            '<div class="demo-secret-k">Промокод</div>' +
+            '<div class="demo-secret-value">STUDIO15</div>' +
+            '<div class="demo-secret-hint">Действует при бронировании до конца обратного отсчёта.</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="demo-section demo-reveal">' +
+          '<div class="demo-gift">' +
+            '<div class="demo-gift-ico">🎁</div>' +
+            '<div>' +
+              '<div class="demo-gift-title">Подарок при бронировании</div>' +
+              '<div class="demo-gift-text">Бутылка шампанского и мини-фотосессия в подарок к банкету от 50 гостей.</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="demo-section demo-reveal">' +
+          '<div class="demo-section-title">Меню</div>' +
+          '<div class="demo-section-desc">Авторская кухня — от закусок до десертов.</div>' +
+          '<div class="demo-tabs" id="demo-tabs">' + tabsHtml + '</div>' +
+          '<div class="demo-dishes" id="demo-dishes"></div>' +
+        '</div>' +
+
+        '<div class="demo-section demo-reveal" id="demo-halls">' +
+          '<div class="demo-section-title">Залы</div>' +
+          '<div class="demo-section-desc">Выберите площадку под формат мероприятия.</div>' +
+          '<div class="demo-halls">' + hallHtml + '</div>' +
+        '</div>' +
+
+        '<div class="demo-section demo-reveal">' +
+          '<div class="demo-section-title">Отзывы гостей</div>' +
+          '<div class="demo-section-desc">Что говорят те, кто уже отпраздновал у нас.</div>' +
+          '<div class="demo-reviews">' + reviewHtml + '</div>' +
+        '</div>' +
+
+        '<div class="demo-section demo-reveal" id="demo-form">' +
+          '<div class="demo-section-title">Забронировать дату</div>' +
+          '<div class="demo-section-desc">Оставьте заявку — свяжемся и подберём зал.</div>' +
+          '<div class="demo-form">' +
+            '<input class="demo-input" id="demo-name" placeholder="Ваше имя">' +
+            '<input class="demo-input" id="demo-phone" placeholder="Телефон или @username">' +
+            '<div class="demo-form-row">' +
+              '<input class="demo-input" id="demo-date" type="date">' +
+              '<input class="demo-input" id="demo-guests" type="number" min="1" placeholder="Гостей">' +
+            '</div>' +
+            '<textarea class="demo-textarea" id="demo-comment" placeholder="Пожелания к мероприятию..."></textarea>' +
+            '<label class="demo-consent"><input type="checkbox" id="demo-consent"><span>Согласен на обработку персональных данных для обработки заявки.</span></label>' +
+            '<button type="button" class="btn btn-primary btn-full" id="demo-submit">Отправить заявку</button>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="demo-section demo-reveal" style="text-align:center;padding:20px 0 0">' +
+          '<div class="demo-section-desc" style="font-size:11px">Это демо-лендинг. Реальные заявки идут через форму заказа в основном приложении.</div>' +
+        '</div>' +
+      '</div>';
+
+    var closeBtn = document.getElementById('demo-close-btn');
+    if (closeBtn) closeBtn.addEventListener('click', window.__closeDemo);
+
+    var secretEl = document.getElementById('demo-secret');
+    if (secretEl) secretEl.addEventListener('click', function(){
+      secretEl.classList.toggle('blur');
+      if (!secretEl.classList.contains('blur')) {
+        toast('Промокод раскрыт: STUDIO15');
+      }
+    });
+
+    document.querySelectorAll('[data-demo-scroll]').forEach(function(el){
+      el.addEventListener('click', function(e){
+        e.preventDefault();
+        var target = el.getAttribute('data-demo-scroll');
+        var anchor = document.getElementById(target === 'form' ? 'demo-form' : 'demo-halls');
+        if (anchor && anchor.scrollIntoView) {
+          anchor.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    initDemoTabs();
+    initDemoReveal();
+    initDemoForm();
+    buildDemoTimer();
+  }
+
+  function initDemoTabs(){
+    var tabs = document.querySelectorAll('[data-demo-tab]');
+    tabs.forEach(function(tab){
+      tab.addEventListener('click', function(){
+        var idx = parseInt(tab.getAttribute('data-demo-tab'), 10);
+        DEMO.menuActive = idx;
+        tabs.forEach(function(t){ t.classList.toggle('active', t === tab); });
+        renderDemoDishes(idx);
+      });
+    });
+    renderDemoDishes(DEMO.menuActive);
+  }
+
+  function renderDemoDishes(idx){
+    var host = document.getElementById('demo-dishes');
+    if (!host) return;
+    var cat = DEMO.data.menu[idx];
+    if (!cat) return;
+    host.innerHTML = cat.items.map(function(it){
+      return '<div class="demo-dish">' +
+        '<div class="demo-dish-ico">' + it.ico + '</div>' +
+        '<div class="demo-dish-name">' + escHtml(it.name) + '</div>' +
+        '<div class="demo-dish-desc">' + escHtml(it.desc) + '</div>' +
+        '<div class="demo-dish-price">' + escHtml(it.price) + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function initDemoReveal(){
+    if (DEMO.revealObserver) DEMO.revealObserver.disconnect();
+    if (reducedMotion) {
+      document.querySelectorAll('.demo-reveal').forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('.demo-reveal').forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    DEMO.revealObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          DEMO.revealObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15, root: document.getElementById('demo-landing') });
+    document.querySelectorAll('.demo-reveal').forEach(function(el){ DEMO.revealObserver.observe(el); });
+  }
+
+  function demoConfetti(){
+    if (reducedMotion) return;
+    var colors = ['#007AFF','#5AC8FA','#F0B27A','#34C759','#FF9F0A','#FF3B30','#fff'];
+    var wrap = document.createElement('div');
+    wrap.className = 'demo-confetti';
+    for (var i = 0; i < 28; i++){
+      var p = document.createElement('span');
+      p.className = 'demo-confetti-piece';
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.animationDelay = (Math.random() * 0.4) + 's';
+      p.style.animationDuration = (1.8 + Math.random() * 1.2) + 's';
+      p.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+      wrap.appendChild(p);
+    }
+    document.body.appendChild(wrap);
+    setTimeout(function(){ if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 3200);
+  }
+
+  function initDemoForm(){
+    var btn = document.getElementById('demo-submit');
+    if (!btn) return;
+    btn.addEventListener('click', function(){
+      var name = ((document.getElementById('demo-name') || {}).value || '').trim();
+      var phone = ((document.getElementById('demo-phone') || {}).value || '').trim();
+      var consent = document.getElementById('demo-consent');
+      if (!name || !phone) { toast('Заполните имя и контакт'); return; }
+      if (!consent || !consent.checked) { toast('Нужно согласие на обработку данных'); return; }
+
+      btn.disabled = true;
+      btn.textContent = 'Отправка...';
+      setTimeout(function(){
+        btn.disabled = false;
+        btn.textContent = 'Отправить заявку';
+        toast('Заявка отправлена! Это демо — в реальном проекте уйдёт менеджеру.');
+        demoConfetti();
+        ['demo-name','demo-phone','demo-date','demo-guests','demo-comment'].forEach(function(id){
+          var el = document.getElementById(id);
+          if (el) el.value = '';
+        });
+        if (consent) consent.checked = false;
+      }, 500);
+    });
+  }
+
+  window.__openDemo = function(){
+    var host = document.getElementById('demo-landing');
+    if (!host) return;
+    renderDemoLanding();
+    host.classList.add('open');
+    host.setAttribute('aria-hidden','false');
+    document.body.classList.add('no-scroll');
+    host.scrollTop = 0;
+  };
+
+  window.__closeDemo = function(){
+    var host = document.getElementById('demo-landing');
+    if (!host) return;
+    host.classList.remove('open');
+    host.setAttribute('aria-hidden','true');
+    document.body.classList.remove('no-scroll');
+    if (DEMO.timerInterval) { clearInterval(DEMO.timerInterval); DEMO.timerInterval = null; }
+    if (DEMO.revealObserver) { DEMO.revealObserver.disconnect(); DEMO.revealObserver = null; }
+  };
+  
   /* ====== РОУТЕР ====== */
   var routes = {
     '#/': 'home',
