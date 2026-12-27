@@ -451,357 +451,6 @@ img{max-width:100%;display:block}
 .quiz-result-price{font-family:var(--font-mono);font-size:16px;font-weight:700;color:var(--blue);margin:4px 0 10px}
 .quiz-result-text{font-size:12.5px;line-height:1.5;color:var(--muted);margin-bottom:12px}
 .quiz-result-actions{display:flex;flex-direction:column;gap:8px}
-
-  /* ====== РЕШЕНИЯ: инициализация анимаций ====== */
-    function initSolutionsAnimations(){
-    [
-      ['marquee', initAnimMarquee],
-      ['typing', initAnimTyping],
-      ['terminal', initAnimTerminal],
-      ['svg', initAnimSvgLine],
-      ['timeline', initAnimTimeline],
-      ['beforeAfter', initAnimBeforeAfter],
-      ['counter', initAnimCounter],
-      ['timer', initAnimTimer],
-      ['confetti', initAnimConfetti],
-      ['parallax', initAnimParallax],
-      ['progress', initAnimProgress],
-      ['3d', initAnim3D]
-    ].forEach(function(pair){
-      try { pair[1](); }
-      catch (err) {
-        console.error('[anim:' + pair[0] + ']', err);
-        if (window.__toast) window.__toast('Анимация ' + pair[0] + ': ' + (err && err.message ? err.message : err));
-      }
-    });
-  }
-  
-    function initAnimMarquee(){
-    var tracks = [
-      document.getElementById('anim-marquee-track'),
-      document.getElementById('anim-marquee-track-2')
-    ].filter(Boolean);
-    var toggle = document.getElementById('anim-marquee-toggle');
-    if (!tracks.length) return;
-
-    document.querySelectorAll('[data-marquee]').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        var mode = btn.getAttribute('data-marquee');
-        tracks.forEach(function(tr){
-          tr.classList.remove('slow','fast','paused');
-          if (mode === 'slow') tr.classList.add('slow');
-          else if (mode === 'fast') tr.classList.add('fast');
-        });
-        if (toggle) toggle.textContent = 'Пауза';
-      });
-    });
-
-    if (toggle) {
-      toggle.addEventListener('click', function(){
-        var paused = false;
-        tracks.forEach(function(tr){
-          var now = tr.classList.toggle('paused');
-          if (now) paused = true;
-        });
-        toggle.textContent = paused ? 'Пуск' : 'Пауза';
-      });
-    }
-  }
-    });
-    toggle.addEventListener('click', function(){
-      var paused = track.classList.toggle('paused');
-      toggle.textContent = paused ? 'Пуск' : 'Пауза';
-    });
-  }
-
-  function initAnimTyping(){
-    var host = document.getElementById('anim-type-text');
-    var restart = document.getElementById('anim-type-restart');
-    if (!host) return;
-
-    function play(){
-      var chars = ANIM_TYPING_TEXT.split('');
-      host.innerHTML = chars.map(function(ch, i){
-        var safe = ch === ' ' ? '&nbsp;' : escHtml(ch);
-        return '<span style="animation-delay:' + (i * 0.035).toFixed(3) + 's">' + safe + '</span>';
-      }).join('');
-    }
-
-    play();
-    if (restart) restart.addEventListener('click', play);
-  }
-
-  function initAnimTerminal(){
-    var host = document.getElementById('anim-terminal');
-    var restart = document.getElementById('anim-terminal-restart');
-    if (!host) return;
-
-    var lines = [
-      '> init mini_app',
-      '> connect telegram-web-app',
-      '> deploy worker + d1',
-      '> ✓ готово'
-    ];
-    var running = false;
-
-    function start(){
-      if (running) return;
-      running = true;
-      host.innerHTML = '';
-
-      var li = 0, ci = 0, lineEl = null;
-
-      function tick(){
-        if (li >= lines.length) {
-          running = false;
-          return;
-        }
-        if (ci === 0) {
-          lineEl = document.createElement('div');
-          lineEl.className = 'anim-terminal-line';
-          host.appendChild(lineEl);
-        }
-        lineEl.textContent = lines[li].slice(0, ci + 1);
-        var oldCursor = host.querySelector('.anim-terminal-cursor');
-        if (oldCursor) oldCursor.remove();
-        if (li < lines.length) {
-          var cursor = document.createElement('span');
-          cursor.className = 'anim-terminal-cursor';
-          lineEl.appendChild(cursor);
-        }
-        ci++;
-        if (ci >= lines[li].length) {
-          li++;
-          ci = 0;
-          setTimeout(tick, 350);
-        } else {
-          setTimeout(tick, 40);
-        }
-      }
-      tick();
-    }
-
-    if (restart) restart.addEventListener('click', function(){
-      if (running) return;
-      start();
-    });
-
-    start();
-  }
-
-  function initAnimSvgLine(){
-    var svg = document.getElementById('anim-svg-line');
-    var btn = document.getElementById('anim-svg-draw');
-    if (!svg || !btn) return;
-    btn.addEventListener('click', function(){
-      svg.classList.remove('play');
-      // форсируем reflow для перезапуска анимации
-      void svg.getBoundingClientRect();
-      svg.classList.add('play');
-    });
-  }
-
-  function initAnimTimeline(){
-    var root = document.getElementById('anim-timeline');
-    if (!root) return;
-    var steps = root.querySelectorAll('.anim-timeline-step');
-    if (!steps.length) return;
-
-    var idx = 0;
-    var interval = null;
-    var manual = false;
-
-    function update(){
-      steps.forEach(function(s, i){
-        s.classList.toggle('active', i === idx);
-        s.classList.toggle('done', i < idx);
-      });
-    }
-
-    function start(){
-      if (interval) clearInterval(interval);
-      interval = setInterval(function(){
-        if (manual) return;
-        idx = (idx + 1) % steps.length;
-        update();
-      }, 1400);
-    }
-
-    steps.forEach(function(s, i){
-      s.addEventListener('click', function(){
-        manual = true;
-        idx = i;
-        update();
-        if (interval) { clearInterval(interval); interval = null; }
-      });
-    });
-
-    update();
-    start();
-  }
-
-  function initAnimBeforeAfter(){
-    var range = document.getElementById('anim-ba-range');
-    var after = document.getElementById('anim-ba-after');
-    var divider = document.getElementById('anim-ba-divider');
-    if (!range || !after || !divider) return;
-
-    function apply(v){
-      after.style.clipPath = 'inset(0 0 0 ' + v + '%)';
-      divider.style.left = v + '%';
-    }
-    range.addEventListener('input', function(){ apply(range.value); });
-    apply(range.value);
-  }
-
-  function initAnimCounter(){
-    var el = document.getElementById('anim-counter-val');
-    var btn = document.getElementById('anim-counter-start');
-    if (!el || !btn) return;
-
-    function run(){
-      var startTs = performance.now();
-      var duration = 1800;
-      var target = 1250;
-      function tick(now){
-        var t = Math.min(1, (now - startTs) / duration);
-        var eased = 1 - Math.pow(1 - t, 3);
-        var val = Math.round(eased * target);
-        el.textContent = val.toLocaleString('ru-RU');
-        if (t < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    }
-
-    btn.addEventListener('click', run);
-    run();
-  }
-
-  function initAnimTimer(){
-    var cells = document.querySelectorAll('#anim-timer .anim-timer-val');
-    if (!cells.length) return;
-    var target = Date.now() + 30 * 86400000;
-    function pad(n){ return (n < 10 ? '0' : '') + n; }
-    function tick(){
-      var diff = target - Date.now();
-      if (diff < 0) diff = 0;
-      var d = Math.floor(diff / 86400000);
-      var h = Math.floor((diff % 86400000) / 3600000);
-      var m = Math.floor((diff % 3600000) / 60000);
-      var s = Math.floor((diff % 60000) / 1000);
-      cells[0].textContent = pad(d);
-      cells[1].textContent = pad(h);
-      cells[2].textContent = pad(m);
-      cells[3].textContent = pad(s);
-      if (document.body.contains(cells[0])) {
-        setTimeout(tick, 1000);
-      }
-    }
-    tick();
-  }
-
-  function initAnimConfetti(){
-    var btn = document.getElementById('anim-confetti-launch');
-    if (!btn) return;
-    btn.addEventListener('click', function(){
-      if (typeof demoConfetti === 'function') demoConfetti();
-    });
-  }
-
-  function initAnimParallax(){
-    var box = document.getElementById('anim-parallax');
-    if (!box) return;
-    var layers = box.querySelectorAll('.anim-parallax-layer');
-
-    function setOffset(x, y){
-      layers.forEach(function(layer){
-        var depth = parseFloat(layer.getAttribute('data-depth')) * 8;
-        layer.style.transform = 'translate(' + (x * depth) + 'px,' + (y * depth) + 'px)';
-      });
-    }
-
-    function onMove(e){
-      var rect = box.getBoundingClientRect();
-      var cx, cy;
-      if (e.touches && e.touches[0]) {
-        cx = e.touches[0].clientX; cy = e.touches[0].clientY;
-      } else {
-        cx = e.clientX; cy = e.clientY;
-      }
-      var x = ((cx - rect.left) / rect.width - 0.5) * 2;
-      var y = ((cy - rect.top) / rect.height - 0.5) * 2;
-      x = Math.max(-1, Math.min(1, x));
-      y = Math.max(-1, Math.min(1, y));
-      setOffset(x, y);
-    }
-
-    function reset(){ setOffset(0, 0); }
-
-    box.addEventListener('touchmove', function(e){ onMove(e); }, { passive: true });
-    box.addEventListener('touchend', reset, { passive: true });
-    box.addEventListener('touchcancel', reset, { passive: true });
-    box.addEventListener('mousemove', onMove);
-    box.addEventListener('mouseleave', reset);
-  }
-
-  function initAnimProgress(){
-    var bar = document.getElementById('anim-progress-bar');
-    var lbl = document.getElementById('anim-progress-label');
-    var btn = document.getElementById('anim-progress-start');
-    if (!bar || !lbl || !btn) return;
-
-    function run(){
-      bar.style.width = '0%';
-      lbl.textContent = '0%';
-      void bar.offsetWidth;
-      bar.style.width = '100%';
-      var startTs = performance.now();
-      var duration = 3000;
-      function tick(now){
-        var t = Math.min(1, (now - startTs) / duration);
-        lbl.textContent = Math.round(t * 100) + '%';
-        if (t < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    }
-
-    btn.addEventListener('click', run);
-  }
-
-  function initAnim3D(){
-    var box = document.getElementById('anim-3d');
-    var card = document.getElementById('anim-3d-card');
-    if (!box || !card) return;
-
-    function setTilt(x, y){
-      var ry = x * 18;
-      var rx = -y * 18;
-      card.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
-    }
-
-    function onMove(e){
-      var rect = box.getBoundingClientRect();
-      var cx, cy;
-      if (e.touches && e.touches[0]) {
-        cx = e.touches[0].clientX; cy = e.touches[0].clientY;
-      } else {
-        cx = e.clientX; cy = e.clientY;
-      }
-      var x = ((cx - rect.left) / rect.width - 0.5) * 2;
-      var y = ((cy - rect.top) / rect.height - 0.5) * 2;
-      x = Math.max(-1, Math.min(1, x));
-      y = Math.max(-1, Math.min(1, y));
-      setTilt(x, y);
-    }
-
-    function reset(){ card.style.transform = ''; }
-
-    box.addEventListener('touchmove', function(e){ onMove(e); }, { passive: true });
-    box.addEventListener('touchend', reset, { passive: true });
-    box.addEventListener('touchcancel', reset, { passive: true });
-    box.addEventListener('mousemove', onMove);
-    box.addEventListener('mouseleave', reset);
-  }  
     
 /* ===== Демо-лендинг ===== */
 .demo-landing{
@@ -1259,6 +908,68 @@ img{max-width:100%;display:block}
 .anim-gradient-card::after{content:"";position:absolute;inset:2px;border-radius:16px;background:#0B0F1A;z-index:1}
 .anim-gradient-card > *{position:relative;z-index:2}
 @keyframes animGradientRotate{to{transform:translate(-50%,-50%) rotate(360deg)}}  
+
+/* ===== Группа 03: Сервис и данные ===== */
+.g3-card{padding:16px}
+.g3-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.g3-title{font-family:var(--font-head);font-size:15px;font-weight:800;line-height:1.2}
+.g3-tag{font-family:var(--font-mono);font-size:9px;font-weight:700;color:var(--blue);letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:rgba(0,122,255,.1);border:1px solid rgba(0,122,255,.18)}
+.g3-desc{font-size:11.5px;color:var(--muted);line-height:1.45;margin-bottom:12px}
+.g3-steps{display:flex;flex-direction:column;gap:8px}
+.g3-step{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.6);border:1px solid rgba(11,15,26,.06);font-size:12.5px;font-weight:600;transition:all .25s}
+.g3-step-dot{width:22px;height:22px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;font-weight:700;background:rgba(11,15,26,.08);color:var(--muted);transition:all .25s}
+.g3-step.done .g3-step-dot{background:var(--grad);color:#fff}
+.g3-step.active .g3-step-dot{background:var(--grad);color:#fff;box-shadow:0 0 0 4px rgba(0,122,255,.18)}
+.g3-step.active{background:rgba(0,122,255,.08);border-color:rgba(0,122,255,.25)}
+.g3-invoice{padding:14px;border-radius:14px;background:linear-gradient(145deg,#0B0F1A,#121826);color:#F5F7FB;border:1px solid rgba(255,255,255,.12)}
+.g3-invoice-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.06)}
+.g3-invoice-row:last-child{border-bottom:none}
+.g3-invoice-label{color:#9FB0C8}
+.g3-invoice-val{font-family:var(--font-mono);font-weight:700}
+.g3-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.g3-day{padding:8px 4px;border-radius:10px;text-align:center;background:rgba(255,255,255,.7);border:1px solid rgba(11,15,26,.08);cursor:pointer;transition:all .15s}
+.g3-day-name{font-family:var(--font-mono);font-size:9px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:3px}
+.g3-day-num{font-family:var(--font-head);font-size:13px;font-weight:800;color:var(--ink);display:block}
+.g3-day.sel{background:var(--grad);border-color:transparent;box-shadow:0 6px 16px rgba(0,122,255,.35)}
+.g3-day.sel .g3-day-name,.g3-day.sel .g3-day-num{color:#fff}
+.g3-day.disabled{opacity:.35;pointer-events:none}
+.g3-slots{display:flex;flex-wrap:wrap;gap:6px}
+.g3-slot{padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.7);border:1px solid rgba(11,15,26,.08);font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--ink-2);cursor:pointer;transition:all .15s}
+.g3-slot.sel{background:var(--grad);border-color:transparent;color:#fff}
+.g3-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(11,15,26,.06)}
+.g3-toggle-row:last-child{border-bottom:none}
+.g3-toggle-label{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.g3-toggle{position:relative;width:44px;height:26px;border-radius:99px;background:rgba(11,15,26,.15);cursor:pointer;transition:background .2s;flex-shrink:0}
+.g3-toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.g3-toggle.on{background:var(--blue)}
+.g3-toggle.on::after{transform:translateX(18px)}
+.g3-points{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(0,122,255,.1),rgba(90,200,250,.05));border:1px solid rgba(0,122,255,.2)}
+.g3-points-num{font-family:var(--font-head);font-size:32px;font-weight:800;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.g3-points-lbl{font-family:var(--font-mono);font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.g3-order{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid rgba(11,15,26,.06);margin-bottom:8px}
+.g3-order:last-child{margin-bottom:0}
+.g3-order-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.g3-order-name{font-weight:800;font-size:13px}
+.g3-order-date{font-family:var(--font-mono);font-size:10px;color:var(--muted);margin-top:2px}
+.g3-order-status{font-family:var(--font-mono);font-size:9.5px;font-weight:700;padding:4px 8px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.g3-order-status.green{background:rgba(52,199,89,.12);color:#1B7F3A}
+.g3-order-status.blue{background:rgba(0,122,255,.12);color:var(--blue)}
+.g3-order-status.orange{background:rgba(255,159,10,.15);color:#B26500}
+.g3-map{position:relative;height:160px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#1B3A5C,#0A2540);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;color:#fff}
+.g3-map::before{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(0deg,transparent 0 28px,rgba(255,255,255,.05) 28px 29px),
+  repeating-linear-gradient(90deg,transparent 0 28px,rgba(255,255,255,.05) 28px 29px)}
+.g3-map-pin{position:relative;z-index:1;width:42px;height:42px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-size:20px;box-shadow:0 10px 24px rgba(0,122,255,.5);animation:g3PinPulse 2s ease-in-out infinite}
+@keyframes g3PinPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.g3-map-address{position:absolute;left:12px;right:12px;bottom:10px;padding:8px 12px;border-radius:12px;background:rgba(11,15,26,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:11.5px;color:#fff;z-index:1}
+.g3-calc-result{margin-top:12px;padding:14px;border-radius:14px;background:linear-gradient(135deg,rgba(0,122,255,.1),rgba(90,200,250,.05));border:1px solid rgba(0,122,255,.2);display:flex;justify-content:space-between;align-items:center}
+.g3-calc-label{font-family:var(--font-mono);font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.g3-calc-value{font-family:var(--font-head);font-size:22px;font-weight:800;color:var(--blue);letter-spacing:-.02em}
+.g3-promo-row{display:flex;gap:8px;margin-bottom:8px}
+.g3-promo-row .input{flex:1}
+.g3-promo-result{padding:10px 12px;border-radius:12px;font-size:12px;font-weight:600;margin-top:8px}
+.g3-promo-result.ok{background:rgba(52,199,89,.12);color:#1B7F3A;border:1px solid rgba(52,199,89,.25)}
+.g3-promo-result.err{background:rgba(255,59,48,.12);color:#B22218;border:1px solid rgba(255,59,48,.25)}
   
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -2456,20 +2167,22 @@ img{max-width:100%;display:block}
       '<div><div class="page-title">Решения</div>' +
       '<div class="page-sub">Готовые функциональные блоки: можно нажимать, смотреть анимации и заполнять формы.</div></div></div>';
 
-            var html = '';
+                var html = '';
     DATA.solutionGroups.forEach(function(g, gi){
       if (gi === 0) html += renderSolutionsGroup1(g);
       else if (gi === 1) html += renderSolutionsGroup2(g);
+      else if (gi === 2) html += renderSolutionsGroup3(g);
       else if (gi === 3) html += renderSolutionsGroup4(g);
       else html += renderSolutionsGeneric(g);
     });
     document.getElementById('solutions-groups').innerHTML = html;
 
-        initSolutionsWheel();
+    initSolutionsWheel();
     initSolutionsQuiz();
     initSolutionsUnpacking();
     initCarousels();
     initSolutionsAnimations();
+    initSolutionsGroup3Demos();
     
     document.querySelectorAll('#sol-bento .bento-demo-item').forEach(function(el){
       el.addEventListener('click', function(){ el.classList.toggle('active'); });
@@ -2956,6 +2669,647 @@ img{max-width:100%;display:block}
     }
   }
 
+  /* ====== РЕШЕНИЯ: группа 03 (Сервис и данные) ====== */
+  function renderSolutionsGroup3(g){
+    var faqHtml = DATA.faq.slice(0,3).map(function(f){
+      return '<details class="faq-item" style="margin-bottom:6px"><summary style="padding:10px 12px;font-size:12px">' + escHtml(f.q) + '</summary><div class="faq-body" style="padding:0 12px 10px;font-size:11.5px">' + escHtml(f.a) + '</div></details>';
+    }).join('');
+
+    var days = [
+      {n:'Пн', d:'29'}, {n:'Вт', d:'30'}, {n:'Ср', d:'31'}, {n:'Чт', d:'1'},
+      {n:'Пт', d:'2'}, {n:'Сб', d:'3'}, {n:'Вс', d:'4'}
+    ];
+    var weekHtml = days.map(function(day, i){
+      var disabled = (i === 2 || i === 3) ? ' disabled' : '';
+      return '<div class="g3-day' + disabled + '" data-day="' + i + '">' +
+        '<span class="g3-day-name">' + day.n + '</span>' +
+        '<span class="g3-day-num">' + day.d + '</span>' +
+      '</div>';
+    }).join('');
+
+    var slots = ['10:00','11:30','13:00','14:30','16:00','17:30'];
+    var slotsHtml = slots.map(function(t){
+      return '<div class="g3-slot" data-slot="' + t + '">' + t + '</div>';
+    }).join('');
+
+    var calcTariffs = [
+      {v:15000, label:'Landing page — 15 000 ₽'},
+      {v:25000, label:'Start — 25 000 ₽'},
+      {v:40000, label:'Business — 40 000 ₽'},
+      {v:60000, label:'Pro — 60 000 ₽'}
+    ];
+    var calcOptionsHtml = calcTariffs.map(function(t, i){
+      return '<option value="' + t.v + '"' + (i === 0 ? ' selected' : '') + '>' + t.label + '</option>';
+    }).join('');
+
+    var calcAddons = [
+      {n:'Приём платежей', v:3000},
+      {n:'Личный кабинет', v:5000},
+      {n:'Доп. блок', v:1000}
+    ];
+    var calcAddonsHtml = calcAddons.map(function(a){
+      return '<div class="cat-chip" data-calc-addon="' + a.v + '">' + escHtml(a.n) + ' · ' + a.v.toLocaleString('ru-RU') + ' ₽</div>';
+    }).join('');
+
+    return '<div class="section">' +
+      '<div class="section-head"><div><div class="section-title">' + escHtml(g.title) + '</div>' +
+      '<div class="section-desc">' + escHtml(g.desc) + '</div></div></div>' +
+      '<div class="anim-demo-grid">' +
+
+        '<div class="g3-card glass">' +
+          '<div class="g3-head"><div class="g3-title">Идентификация</div><span class="g3-tag">Демо</span></div>' +
+          '<div class="g3-desc">Данные пользователя приходят из Telegram initData — без форм регистрации.</div>' +
+          '<div class="glass user-card" style="padding:12px">' + avatarHtml(user, 44) +
+            '<div style="min-width:0"><div class="user-name">' + escHtml(user.first_name) + '</div>' +
+            '<div class="user-sub">' + escHtml(user.username || 'Telegram-аккаунт') + '</div></div>' +
+            (user.id ? '<span class="badge" style="margin-left:auto">ID ' + user.id + '</span>' : '') +
+          '</div>' +
+        '</div>' +
+
+        '<div class="g3-card glass">' +
+          '<div class="g3-head"><div class="g3-title">Статус заказа</div><span class="g3-tag">Демо</span></div>' +
+          '<div class="g3-desc">Пошаговый трекинг статуса. Нажмите «Следующий шаг» — статус обновится.</div>' +
+          '<div class="g3-steps" id="g3-order-steps">' +
+            '<div class="g3-step active" data-step="0"><span class="g3-step-dot">1</span>Заявка получена</div>' +
+            '<div class="g3-step" data-step="1"><span class="g3-step-dot">2</span>Согласование</div>' +
+            '<div class="g3-step" data-step="2"><span class="g3-step-dot">3</span>В работе</div>' +
+            '<div class="g3-step" data-step="3"><span class="g3-step-dot">4</span>Готово</div>' +
+          '</div>' +
+          '<button type="button" class="btn btn-primary btn-full mt-10" id="g3-order-next">Следующий шаг →</button>' +
+        '</div>' +
+
+        '<div class="g3-card glass">' +
+          '<div class="g3-head"><div class="g3-title">Промокоды</div><span class="g3-tag">Демо</span></div>' +
+          '<div class="g3-desc">Поле ввода промокода. Попробуйте: STUDIO15, WELCOME, MINIAPP.</div>' +
+          '<div class="g3-promo-row">' +
+            '<input class="input" id="g3-promo-input" placeholder="Введите промокод">' +
+            '<button type="button" class="btn btn-primary" id="g3-promo-check">Проверить</button>' +
+          '</div>' +
+          '<div id="g3-promo-result"></div>' +
+        '</div>' +
+
+        '<div class="g3-card glass">' +
+          '<div class="g3-head"><div class="g3-title">Баллы</div><span class="g3-tag">Демо</span></div>' +
+          '<div class="g3-desc">Бонусные баллы: нажмите «+10» — баланс увеличится.</div>' +
+          '<div class="g3-points">' +
+            '<div>' +
+              '<div class="g3-points-num" id="g3-points-num">0</div>' +
+              '<div class="g3-points-lbl">Баллов</div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-primary" style="margin-left:auto" id="g3-points-add">+10</button>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="g3-card glass">' +
+          '<div class="g3-head"><div class="g3-title">История заказов</div><span class="g3-tag">Демо</span></div>' +
+          '<div class="g3-desc">Список заказов со статусами и датами.</div>' +
+          '<div class="g3-order"><div class="g3-order-row"><div><div class="g3-order-name">Mini App — Start</div><div class="g3-order-date">15.12.2025</div></div><div class="g3-order-status green">Готово</div></div></div>' +
+          '<div class="g3-order"><div class="g3-order-row"><div><div class="g3-order-name">Mini App — Business</div><div class="g3-order-date">22.12.2025</div></div><div class="g3-order-status orange">В работе</div></div></div>' +
+          '<div class="g3-order"><div class="g3-order-row"><div><div class="g3-order-name">Mini App — Pro</div><div class="g3-order-date">28.12.2025</div></div><div class="g3-order-status blue">Согласование</div></div></div>' +
+        '</div>' +
+
+        '<div class="g3-card glass">' +
+          '<div class="g3-head"><div class="g3-title">Калькулятор</div><span class="g3-tag">Демо</span></div>' +
+          '<div class="g3-desc">Выберите тариф и доп. опции — итог пересчитается автоматически.</div>' +
+          '<div class="field"><label class="field-label">Тариф</label>' +
+            '<select class="input" id="g3-calc-tariff">' + calcOptionsHtml + '</select></div>' +
+          '<div class="field"><label class="field-label">Доп. опции</label>' +
+            '<div class="cat-chips" id="g3-calc-addons">' + calcAddonsHtml + '</div></div>' +
+          '<div class="g3-calc-result">' +
+            '<div class="g3-calc-label">Итого</div>' +
+            '<div class="g3-calc-value" id="g3-calc-total">15 000 ₽</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="g3-card glass">' +
+          '<div class="g3-head"><div class="g3-title">Расписание</div><span class="g3-tag">Демо</span></div>' +
+          '<div class="g3-desc">Сетка дней недели. Нажмите на свободный день — он выделится.</div>' +
+          '<div class="g3-week" id="g3-week">' + weekHtml + '</div>' +
+        '</div>' +
+
+        '<div class="g3-card glass">' +
+          '<div class="g3-head"><div class="g3-title">Запись</div><span class="g3-tag">Демо</span></div>' +
+          '<div class="g3-desc">Выберите время и нажмите «Записаться» — покажем подтверждение.</div>' +
+          '<div class="g3-slots" id="g3-slots">' + slotsHtml + '</div>' +
+          '<button type="button" class="btn btn-primary btn-full mt-10" id="g3-book-btn">Записаться</button>' +
+        '</div>' +
+
+        '<div class="g3-card glass">' +
+          '<div class="g3-head"><div class="g3-title">Напоминания</div><span class="g3-tag">Демо</span></div>' +
+          '<div class="g3-desc">Переключатели напоминаний. Нажмите — состояние изменится.</div>' +
+          '<div class="g3-toggle-row"><div class="g3-toggle-label">За 1 день</div><div class="g3-toggle on" data-g3-toggle></div></div>' +
+          '<div class="g3-toggle-row"><div class="g3-toggle-label">За 1 час</div><div class="g3-toggle" data-g3-toggle></div></div>' +
+          '<div class="g3-toggle-row"><div class="g3-toggle-label">По SMS</div><div class="g3-toggle" data-g3-toggle></div></div>' +
+        '</div>' +
+
+        '<div class="g3-card glass">' +
+          '<div class="g3-head"><div class="g3-title">Форма</div><span class="g3-tag">Демо</span></div>' +
+          '<div class="g3-desc">Стандартная форма с валидацией и тостом после отправки.</div>' +
+          '<div class="field"><label class="field-label">Имя</label><input class="input" id="g3-form-name" placeholder="Иван"></div>' +
+          '<div class="field"><label class="field-label">Телефон</label><input class="input" id="g3-form-phone" placeholder="+7 999 123-45-67"></div>' +
+          '<button type="button" class="btn btn-primary btn-full" id="g3-form-submit">Отправить</button>' +
+        '</div>' +
+
+        '<div class="g3-card glass">' +
+          '<div class="g3-head"><div class="g3-title">Оплата</div><span class="g3-tag">Демо</span></div>' +
+          '<div class="g3-desc">Счёт с оплатой и остатком. Кнопка — имитация платежа.</div>' +
+          '<div class="g3-invoice">' +
+            '<div class="g3-invoice-row"><span class="g3-invoice-label">Стоимость</span><span class="g3-invoice-val">45 000 ₽</span></div>' +
+            '<div class="g3-invoice-row"><span class="g3-invoice-label">Оплачено</span><span class="g3-invoice-val" style="color:#34C759">20 000 ₽</span></div>' +
+            '<div class="g3-invoice-row"><span class="g3-invoice-label">Осталось</span><span class="g3-invoice-val" id="g3-pay-left" style="color:#FF9F0A">25 000 ₽</span></div>' +
+          '</div>' +
+          '<button type="button" class="btn btn-primary btn-full mt-10" id="g3-pay-btn">Оплатить остаток</button>' +
+        '</div>' +
+
+        '<div class="g3-card glass">' +
+          '<div class="g3-head"><div class="g3-title">Карта</div><span class="g3-tag">Демо</span></div>' +
+          '<div class="g3-desc">Блок карты с адресом и пульсирующей меткой.</div>' +
+          '<div class="g3-map">' +
+            '<div class="g3-map-pin">📍</div>' +
+            '<div class="g3-map-address">Москва, ул. Примерная, д. 1 · 5 мин от метро</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="g3-card glass">' +
+          '<div class="g3-head"><div class="g3-title">FAQ</div><span class="g3-tag">Демо</span></div>' +
+          '<div class="g3-desc">Аккордеон с частыми вопросами. Нажмите — раскроется ответ.</div>' +
+          faqHtml +
+        '</div>' +
+
+      '</div>' +
+    '</div>';
+  }
+
+  function initSolutionsGroup3Demos(){
+    var orderNext = document.getElementById('g3-order-next');
+    if (orderNext) {
+      var orderSteps = document.querySelectorAll('#g3-order-steps .g3-step');
+      var currentStep = 0;
+      orderNext.addEventListener('click', function(){
+        currentStep = (currentStep + 1) % orderSteps.length;
+        orderSteps.forEach(function(el, i){
+          el.classList.toggle('active', i === currentStep);
+          el.classList.toggle('done', i < currentStep);
+        });
+        orderNext.textContent = (currentStep === orderSteps.length - 1) ? 'Начать заново' : 'Следующий шаг →';
+      });
+    }
+
+    var promoCheck = document.getElementById('g3-promo-check');
+    if (promoCheck) {
+      var promoInput = document.getElementById('g3-promo-input');
+      var promoResult = document.getElementById('g3-promo-result');
+      var promoCodes = {
+        'STUDIO15': 'Скидка 15% применена',
+        'WELCOME': 'Скидка 10% применена',
+        'MINIAPP': 'Скидка 20% применена'
+      };
+      promoCheck.addEventListener('click', function(){
+        var v = (promoInput.value || '').trim().toUpperCase();
+        if (!v) { promoResult.innerHTML = ''; return; }
+        if (promoCodes[v]) {
+          promoResult.innerHTML = '<div class="g3-promo-result ok">✓ ' + escHtml(promoCodes[v]) + '</div>';
+        } else {
+          promoResult.innerHTML = '<div class="g3-promo-result err">✕ Промокод не найден</div>';
+        }
+      });
+    }
+
+    var pointsAdd = document.getElementById('g3-points-add');
+    if (pointsAdd) {
+      var pointsNum = document.getElementById('g3-points-num');
+      var pts = 0;
+      pointsAdd.addEventListener('click', function(){
+        pts += 10;
+        pointsNum.textContent = pts;
+      });
+    }
+
+    var calcTariff = document.getElementById('g3-calc-tariff');
+    var calcAddons = document.getElementById('g3-calc-addons');
+    var calcTotal = document.getElementById('g3-calc-total');
+    if (calcTariff && calcAddons && calcTotal) {
+      var recalc = function(){
+        var sum = parseInt(calcTariff.value, 10) || 0;
+        calcAddons.querySelectorAll('.cat-chip.sel').forEach(function(ch){
+          sum += parseInt(ch.getAttribute('data-calc-addon'), 10) || 0;
+        });
+        calcTotal.textContent = sum.toLocaleString('ru-RU') + ' ₽';
+      };
+      calcTariff.addEventListener('change', recalc);
+      calcAddons.querySelectorAll('.cat-chip').forEach(function(ch){
+        ch.addEventListener('click', function(){
+          ch.classList.toggle('sel');
+          recalc();
+        });
+      });
+      recalc();
+    }
+
+    var week = document.getElementById('g3-week');
+    if (week) {
+      week.querySelectorAll('.g3-day').forEach(function(day){
+        day.addEventListener('click', function(){
+          if (day.classList.contains('disabled')) return;
+          var was = day.classList.contains('sel');
+          week.querySelectorAll('.g3-day').forEach(function(d){ d.classList.remove('sel'); });
+          if (!was) day.classList.add('sel');
+        });
+      });
+    }
+
+    var bookBtn = document.getElementById('g3-book-btn');
+    if (bookBtn) {
+      var slots = document.getElementById('g3-slots');
+      slots.querySelectorAll('.g3-slot').forEach(function(s){
+        s.addEventListener('click', function(){
+          slots.querySelectorAll('.g3-slot').forEach(function(x){ x.classList.remove('sel'); });
+          s.classList.add('sel');
+        });
+      });
+      bookBtn.addEventListener('click', function(){
+        var sel = slots.querySelector('.g3-slot.sel');
+        if (!sel) { toast('Выберите время'); return; }
+        toast('Вы записаны на ' + sel.textContent);
+      });
+    }
+
+    document.querySelectorAll('[data-g3-toggle]').forEach(function(t){
+      t.addEventListener('click', function(){ t.classList.toggle('on'); });
+    });
+
+    var formBtn = document.getElementById('g3-form-submit');
+    if (formBtn) {
+      formBtn.addEventListener('click', function(){
+        var name = (document.getElementById('g3-form-name').value || '').trim();
+        var phone = (document.getElementById('g3-form-phone').value || '').trim();
+        if (!name || !phone) { toast('Заполните имя и телефон'); return; }
+        toast('Заявка отправлена! Это демо.');
+        document.getElementById('g3-form-name').value = '';
+        document.getElementById('g3-form-phone').value = '';
+      });
+    }
+
+    var payBtn = document.getElementById('g3-pay-btn');
+    if (payBtn) {
+      var payLeft = document.getElementById('g3-pay-left');
+      var paid = false;
+      payBtn.addEventListener('click', function(){
+        if (paid) { toast('Уже оплачено'); return; }
+        paid = true;
+        payLeft.textContent = '0 ₽';
+        payLeft.style.color = '#34C759';
+        payBtn.textContent = 'Оплачено ✓';
+        payBtn.disabled = true;
+        toast('Оплата прошла (демо)');
+      });
+    }
+  }  
+  
+  /* ====== РЕШЕНИЯ: инициализация анимаций ====== */
+  function initSolutionsAnimations(){
+    [
+      ['marquee', initAnimMarquee],
+      ['typing', initAnimTyping],
+      ['terminal', initAnimTerminal],
+      ['svg', initAnimSvgLine],
+      ['timeline', initAnimTimeline],
+      ['beforeAfter', initAnimBeforeAfter],
+      ['counter', initAnimCounter],
+      ['timer', initAnimTimer],
+      ['confetti', initAnimConfetti],
+      ['parallax', initAnimParallax],
+      ['progress', initAnimProgress],
+      ['3d', initAnim3D]
+    ].forEach(function(pair){
+      try { pair[1](); }
+      catch (err) {
+        console.error('[anim:' + pair[0] + ']', err);
+        if (window.__toast) window.__toast('Анимация ' + pair[0] + ': ' + (err && err.message ? err.message : err));
+      }
+    });
+  }
+
+  function initAnimMarquee(){
+    var tracks = [
+      document.getElementById('anim-marquee-track'),
+      document.getElementById('anim-marquee-track-2')
+    ].filter(Boolean);
+    var toggle = document.getElementById('anim-marquee-toggle');
+    if (!tracks.length) return;
+
+    document.querySelectorAll('[data-marquee]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var mode = btn.getAttribute('data-marquee');
+        tracks.forEach(function(tr){
+          tr.classList.remove('slow','fast','paused');
+          if (mode === 'slow') tr.classList.add('slow');
+          else if (mode === 'fast') tr.classList.add('fast');
+        });
+        if (toggle) toggle.textContent = 'Пауза';
+      });
+    });
+
+    if (toggle) {
+      toggle.addEventListener('click', function(){
+        var paused = false;
+        tracks.forEach(function(tr){
+          var now = tr.classList.toggle('paused');
+          if (now) paused = true;
+        });
+        toggle.textContent = paused ? 'Пуск' : 'Пауза';
+      });
+    }
+  }
+
+  function initAnimTyping(){
+    var host = document.getElementById('anim-type-text');
+    var restart = document.getElementById('anim-type-restart');
+    if (!host) return;
+
+    function play(){
+      var chars = ANIM_TYPING_TEXT.split('');
+      host.innerHTML = chars.map(function(ch, i){
+        var safe = ch === ' ' ? '&nbsp;' : escHtml(ch);
+        return '<span style="animation-delay:' + (i * 0.035).toFixed(3) + 's">' + safe + '</span>';
+      }).join('');
+    }
+
+    play();
+    if (restart) restart.addEventListener('click', play);
+  }
+
+  function initAnimTerminal(){
+    var host = document.getElementById('anim-terminal');
+    var restart = document.getElementById('anim-terminal-restart');
+    if (!host) return;
+
+    var lines = [
+      '> init mini_app',
+      '> connect telegram-web-app',
+      '> deploy worker + d1',
+      '> ✓ готово'
+    ];
+    var running = false;
+
+    function start(){
+      if (running) return;
+      running = true;
+      host.innerHTML = '';
+
+      var li = 0, ci = 0, lineEl = null;
+
+      function tick(){
+        if (li >= lines.length) {
+          running = false;
+          return;
+        }
+        if (ci === 0) {
+          lineEl = document.createElement('div');
+          lineEl.className = 'anim-terminal-line';
+          host.appendChild(lineEl);
+        }
+        lineEl.textContent = lines[li].slice(0, ci + 1);
+        var oldCursor = host.querySelector('.anim-terminal-cursor');
+        if (oldCursor) oldCursor.remove();
+        if (li < lines.length) {
+          var cursor = document.createElement('span');
+          cursor.className = 'anim-terminal-cursor';
+          lineEl.appendChild(cursor);
+        }
+        ci++;
+        if (ci >= lines[li].length) {
+          li++;
+          ci = 0;
+          setTimeout(tick, 350);
+        } else {
+          setTimeout(tick, 40);
+        }
+      }
+      tick();
+    }
+
+    if (restart) restart.addEventListener('click', function(){
+      if (running) return;
+      start();
+    });
+
+    start();
+  }
+
+  function initAnimSvgLine(){
+    var svg = document.getElementById('anim-svg-line');
+    var btn = document.getElementById('anim-svg-draw');
+    if (!svg || !btn) return;
+    btn.addEventListener('click', function(){
+      svg.classList.remove('play');
+      void svg.getBoundingClientRect();
+      svg.classList.add('play');
+    });
+  }
+
+  function initAnimTimeline(){
+    var root = document.getElementById('anim-timeline');
+    if (!root) return;
+    var steps = root.querySelectorAll('.anim-timeline-step');
+    if (!steps.length) return;
+
+    var idx = 0;
+    var interval = null;
+    var manual = false;
+
+    function update(){
+      steps.forEach(function(s, i){
+        s.classList.toggle('active', i === idx);
+        s.classList.toggle('done', i < idx);
+      });
+    }
+
+    function start(){
+      if (interval) clearInterval(interval);
+      interval = setInterval(function(){
+        if (manual) return;
+        idx = (idx + 1) % steps.length;
+        update();
+      }, 1400);
+    }
+
+    steps.forEach(function(s, i){
+      s.addEventListener('click', function(){
+        manual = true;
+        idx = i;
+        update();
+        if (interval) { clearInterval(interval); interval = null; }
+      });
+    });
+
+    update();
+    start();
+  }
+
+  function initAnimBeforeAfter(){
+    var range = document.getElementById('anim-ba-range');
+    var after = document.getElementById('anim-ba-after');
+    var divider = document.getElementById('anim-ba-divider');
+    if (!range || !after || !divider) return;
+
+    function apply(v){
+      after.style.clipPath = 'inset(0 0 0 ' + v + '%)';
+      divider.style.left = v + '%';
+    }
+    range.addEventListener('input', function(){ apply(range.value); });
+    apply(range.value);
+  }
+
+  function initAnimCounter(){
+    var el = document.getElementById('anim-counter-val');
+    var btn = document.getElementById('anim-counter-start');
+    if (!el || !btn) return;
+
+    function run(){
+      var startTs = performance.now();
+      var duration = 1800;
+      var target = 1250;
+      function tick(now){
+        var t = Math.min(1, (now - startTs) / duration);
+        var eased = 1 - Math.pow(1 - t, 3);
+        var val = Math.round(eased * target);
+        el.textContent = val.toLocaleString('ru-RU');
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    btn.addEventListener('click', run);
+    run();
+  }
+
+  function initAnimTimer(){
+    var cells = document.querySelectorAll('#anim-timer .anim-timer-val');
+    if (!cells.length) return;
+    var target = Date.now() + 30 * 86400000;
+    function pad(n){ return (n < 10 ? '0' : '') + n; }
+    function tick(){
+      var diff = target - Date.now();
+      if (diff < 0) diff = 0;
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor((diff % 86400000) / 3600000);
+      var m = Math.floor((diff % 3600000) / 60000);
+      var s = Math.floor((diff % 60000) / 1000);
+      cells[0].textContent = pad(d);
+      cells[1].textContent = pad(h);
+      cells[2].textContent = pad(m);
+      cells[3].textContent = pad(s);
+      if (document.body.contains(cells[0])) {
+        setTimeout(tick, 1000);
+      }
+    }
+    tick();
+  }
+
+  function initAnimConfetti(){
+    var btn = document.getElementById('anim-confetti-launch');
+    if (!btn) return;
+    btn.addEventListener('click', function(){
+      if (typeof demoConfetti === 'function') demoConfetti();
+    });
+  }
+
+  function initAnimParallax(){
+    var box = document.getElementById('anim-parallax');
+    if (!box) return;
+    var layers = box.querySelectorAll('.anim-parallax-layer');
+
+    function setOffset(x, y){
+      layers.forEach(function(layer){
+        var depth = parseFloat(layer.getAttribute('data-depth')) * 8;
+        layer.style.transform = 'translate(' + (x * depth) + 'px,' + (y * depth) + 'px)';
+      });
+    }
+
+    function onMove(e){
+      var rect = box.getBoundingClientRect();
+      var cx, cy;
+      if (e.touches && e.touches[0]) {
+        cx = e.touches[0].clientX; cy = e.touches[0].clientY;
+      } else {
+        cx = e.clientX; cy = e.clientY;
+      }
+      var x = ((cx - rect.left) / rect.width - 0.5) * 2;
+      var y = ((cy - rect.top) / rect.height - 0.5) * 2;
+      x = Math.max(-1, Math.min(1, x));
+      y = Math.max(-1, Math.min(1, y));
+      setOffset(x, y);
+    }
+
+    function reset(){ setOffset(0, 0); }
+
+    box.addEventListener('touchmove', function(e){ onMove(e); }, { passive: true });
+    box.addEventListener('touchend', reset, { passive: true });
+    box.addEventListener('touchcancel', reset, { passive: true });
+    box.addEventListener('mousemove', onMove);
+    box.addEventListener('mouseleave', reset);
+  }
+
+  function initAnimProgress(){
+    var bar = document.getElementById('anim-progress-bar');
+    var lbl = document.getElementById('anim-progress-label');
+    var btn = document.getElementById('anim-progress-start');
+    if (!bar || !lbl || !btn) return;
+
+    function run(){
+      bar.style.width = '0%';
+      lbl.textContent = '0%';
+      void bar.offsetWidth;
+      bar.style.width = '100%';
+      var startTs = performance.now();
+      var duration = 3000;
+      function tick(now){
+        var t = Math.min(1, (now - startTs) / duration);
+        lbl.textContent = Math.round(t * 100) + '%';
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    btn.addEventListener('click', run);
+  }
+
+  function initAnim3D(){
+    var box = document.getElementById('anim-3d');
+    var card = document.getElementById('anim-3d-card');
+    if (!box || !card) return;
+
+    function setTilt(x, y){
+      var ry = x * 18;
+      var rx = -y * 18;
+      card.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+    }
+
+    function onMove(e){
+      var rect = box.getBoundingClientRect();
+      var cx, cy;
+      if (e.touches && e.touches[0]) {
+        cx = e.touches[0].clientX; cy = e.touches[0].clientY;
+      } else {
+        cx = e.clientX; cy = e.clientY;
+      }
+      var x = ((cx - rect.left) / rect.width - 0.5) * 2;
+      var y = ((cy - rect.top) / rect.height - 0.5) * 2;
+      x = Math.max(-1, Math.min(1, x));
+      y = Math.max(-1, Math.min(1, y));
+      setTilt(x, y);
+    }
+
+    function reset(){ card.style.transform = ''; }
+
+    box.addEventListener('touchmove', function(e){ onMove(e); }, { passive: true });
+    box.addEventListener('touchend', reset, { passive: true });
+    box.addEventListener('touchcancel', reset, { passive: true });
+    box.addEventListener('mousemove', onMove);
+    box.addEventListener('mouseleave', reset);
+  }  
+  
   /* ====== ДЕМО-ЛЕНДИНГ ====== */
   var DEMO = {
     target: null,
