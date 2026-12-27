@@ -707,6 +707,95 @@ img{max-width:100%;display:block}
 .unpacking-cta-text{font-size:11px;color:var(--muted);line-height:1.4}
 .unpacking-demo{display:none;margin-top:14px}
 .unpacking-demo.open{display:block}  
+
+/* ===== Cascading Slider: тёмный контейнер, сжатие в пилюли ===== */
+.carousel[data-carousel="cascading"]{
+  background:
+    radial-gradient(280px 160px at 50% 112%, rgba(0,122,255,.48), transparent 70%),
+    linear-gradient(180deg,#05070c 0%,#0b0f1a 100%);
+  border-radius:24px;
+  padding:18px 10px 12px;
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 18px 40px rgba(11,15,26,.35);
+  overflow:hidden;
+}
+.carousel[data-carousel="cascading"] .car-track{
+  height:350px;
+  perspective:none;
+}
+.carousel[data-carousel="cascading"] .car-slide{
+  transition:transform .45s cubic-bezier(.22,.8,.25,1),opacity .3s,filter .3s;
+}
+.carousel[data-carousel="cascading"] .car-slide:not(.is-active){
+  background:linear-gradient(180deg,#f7f8fb 0%,#dfe4ee 55%,#c9d0de 100%);
+  border-color:rgba(255,255,255,.55);
+  box-shadow:0 10px 26px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.9);
+}
+.carousel[data-carousel="cascading"] .car-slide:not(.is-active) .car-cover,
+.carousel[data-carousel="cascading"] .car-slide:not(.is-active) .car-img,
+.carousel[data-carousel="cascading"] .car-slide:not(.is-active) .car-cap{
+  opacity:0;
+}
+.carousel[data-carousel="cascading"] .car-slide:not(.is-active)::after{display:none}
+.carousel[data-carousel="cascading"] .car-mock{opacity:0}
+.carousel[data-carousel="cascading"] .car-slide.is-active{
+  box-shadow:0 20px 44px rgba(0,0,0,.55);
+}
+.carousel[data-carousel="cascading"] .car-slide.is-active .car-cap{
+  font-family:var(--font-head);
+  font-size:13px;
+  font-weight:800;
+  text-transform:none;
+  letter-spacing:-.01em;
+  line-height:1.15;
+}
+.carousel[data-carousel="cascading"] .car-controls{margin-top:4px;gap:10px}
+.carousel[data-carousel="cascading"] .car-btn{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  color:#fff;
+}
+.carousel[data-carousel="cascading"] .car-btn[data-car-next]{
+  background:var(--grad);
+  border-color:transparent;
+  box-shadow:0 8px 20px rgba(0,122,255,.45);
+}
+.carousel[data-carousel="cascading"] .car-dots{display:none}
+.car-counter{
+  display:none;
+  align-items:center;justify-content:center;
+  min-width:92px;padding:8px 14px;border-radius:12px;
+  background:rgba(0,122,255,.12);
+  border:1px solid rgba(0,122,255,.35);
+  color:#8FB6E8;
+  font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.08em;
+}
+.carousel[data-carousel="cascading"] .car-counter{display:inline-flex}
+
+/* ===== Бенто-демо ===== */
+.bento-demo{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:130px;gap:10px}
+.bento-demo-item{
+  position:relative;overflow:hidden;border-radius:18px;padding:14px;color:#fff;
+  border:1px solid rgba(255,255,255,.14);box-shadow:var(--shadow);
+  display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+}
+.bento-demo-item:active{transform:scale(.99)}
+.bento-demo-item.span-2{grid-column:span 2}
+.bento-demo-item.tall{grid-row:span 2}
+.bento-demo-item.active{
+  box-shadow:0 0 0 2px var(--blue),0 12px 30px rgba(0,122,255,.35);
+  transform:translateY(-2px);
+}
+.bento-demo-cover{position:absolute;inset:0;z-index:0;transition:transform .4s}
+.bento-demo-item:hover .bento-demo-cover{transform:scale(1.04)}
+.bento-demo-item::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to top,rgba(6,10,18,.75),rgba(6,10,18,.05) 60%,transparent);
+}
+.bento-demo-item > *{position:relative;z-index:2}
+.bento-demo-title{font-family:var(--font-head);font-size:14px;font-weight:800;line-height:1.15}
+.bento-demo-text{font-size:10.5px;color:rgba(255,255,255,.82);line-height:1.35;margin-top:3px}  
   
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -1365,32 +1454,41 @@ img{max-width:100%;display:block}
     '</div>';
   }
 
+  function buildCarouselHtml(opts){
+    var c = { name: opts.name, grad: opts.grad };
+    var imgs = opts.imgs || [];
+    var count = opts.count || 5;
+    var slides = '';
+    for (var i = 0; i < count; i++) slides += slideHtml(c, imgs[i] || '', i);
+    return '<div class="carousel" data-carousel="' + opts.type + '">' +
+      '<div class="car-track">' + slides + '</div>' +
+      '<div class="car-controls">' +
+        '<button type="button" class="car-btn" data-car-prev aria-label="Назад">‹</button>' +
+        '<div class="car-dots"></div>' +
+        '<div class="car-counter" data-car-counter></div>' +
+        '<button type="button" class="car-btn" data-car-next aria-label="Вперёд">›</button>' +
+      '</div>' +
+    '</div>';
+  }  
+  
   function renderPortfolio(){
     document.getElementById('portfolio-head').innerHTML =
       '<div class="page-head-row"><div class="page-icon">💼</div>' +
       '<div><div class="page-title">Портфолио</div>' +
       '<div class="page-sub">Кейсы и примеры интерфейсов. Каждый кейс показан в своём типе карусели.</div></div></div>';
 
-    var html = '';
+        var html = '';
     DATA.cases.forEach(function(c){
       var imgs = CASE_IMGS[c.key] || [];
-      var slides = '';
-      for (var i = 0; i < 5; i++) slides += slideHtml(c, imgs[i] || '', i);
       html += '<div class="section">' +
         '<div class="section-head"><div><div class="section-title">' + escHtml(c.name) + '</div>' +
         '<div class="section-desc">Карусель: ' + escHtml(c.typeLabel) + '.</div></div>' +
         '<span class="badge">' + escHtml(c.typeLabel) + '</span></div>' +
-        '<div class="carousel" data-carousel="' + c.type + '">' +
-          '<div class="car-track">' + slides + '</div>' +
-          '<div class="car-controls">' +
-            '<button type="button" class="car-btn" data-car-prev aria-label="Назад">‹</button>' +
-            '<div class="car-dots"></div>' +
-            '<button type="button" class="car-btn" data-car-next aria-label="Вперёд">›</button>' +
-          '</div>' +
-        '</div></div>';
+        buildCarouselHtml({ type: c.type, name: c.name, grad: c.grad, imgs: imgs }) +
+      '</div>';
     });
     document.getElementById('portfolio-cases').innerHTML = html;
-
+    
         document.getElementById('portfolio-landing').innerHTML =
       '<div class="section-head"><div><div class="section-title">Универсальный лендинг</div>' +
       '<div class="section-desc">Полноценный интерактивный лендинг с анимациями, таймером, формой и демо-заявкой.</div></div></div>' +
@@ -1428,10 +1526,11 @@ img{max-width:100%;display:block}
       var type = root.getAttribute('data-carousel');
       var track = root.querySelector('.car-track');
       var slides = Array.prototype.slice.call(track.querySelectorAll('.car-slide'));
-      var dotsWrap = root.querySelector('.car-dots');
+            var dotsWrap = root.querySelector('.car-dots');
+      var counterEl = root.querySelector('[data-car-counter]');
       var n = slides.length;
-      var idx = Math.floor(n / 2);
-
+      var idx = type === 'classic' ? 0 : Math.floor(n / 2);
+      
       slides.forEach(function(_, i){
         var d = document.createElement('span');
         d.className = 'car-dot' + (i === idx ? ' active' : '');
@@ -1439,12 +1538,20 @@ img{max-width:100%;display:block}
         dotsWrap.appendChild(d);
       });
 
-      function updateDots(){
+            function updateDots(){
         dotsWrap.querySelectorAll('.car-dot').forEach(function(d, i){
           d.classList.toggle('active', i === idx);
         });
+        slides.forEach(function(s, i){
+          s.classList.toggle('is-active', i === idx);
+        });
+        if (counterEl) {
+          var p1 = (idx + 1 < 10 ? '0' : '') + (idx + 1);
+          var p2 = (n < 10 ? '0' : '') + n;
+          counterEl.textContent = p1 + ' / ' + p2;
+        }
       }
-
+      
       function apply(){
         if (type === 'classic') return;
 
@@ -1475,15 +1582,21 @@ img{max-width:100%;display:block}
 
           if (type === 'liquid') {
             s.style.transform = 'translateX(' + (d2 * 56) + '%) scale(' + (abs === 0 ? 1 : (abs === 1 ? 0.86 : 0.72)) + ')';
-          } else if (type === 'cascading') {
-            /* Уход в глубину вправо/влево: translateZ + rotateY + scale */
+                    } else if (type === 'cascading') {
+            /* Каскадное сжатие: соседние карточки становятся узкими «пилюлями» */
             var sign = d2 > 0 ? 1 : (d2 < 0 ? -1 : 0);
-            var cx = d2 * 110;
-            var cz = -abs * 160;
-            var crotY = -sign * abs * 9;
-            var csc = 1 - abs * 0.08;
-            s.style.transform = 'translate3d(' + cx + 'px,0,' + cz + 'px) rotateY(' + crotY + 'deg) scale(' + csc + ')';
-          } else if (type === 'flick') {
+            s.style.opacity = abs === 0 ? '1' : (abs === 1 ? '0.95' : (abs === 2 ? '0.85' : '0'));
+            s.style.filter = 'none';
+            if (abs === 0) {
+              s.style.transform = 'translateX(0) scale(1,1)';
+            } else if (abs === 1) {
+              s.style.transform = 'translateX(' + (sign * 78) + '%) scale(0.44,0.86)';
+            } else if (abs === 2) {
+              s.style.transform = 'translateX(' + (sign * 112) + '%) scale(0.21,0.72)';
+            } else {
+              s.style.transform = 'translateX(' + (sign * 120) + '%) scale(0.12,0.6)';
+            }
+          } else if (type === 'flick') {  
             /* Горизонтальный веер карт */
             var fx = d2 * 38;
             var fy = abs === 0 ? -8 : abs * 12;
@@ -1569,9 +1682,10 @@ img{max-width:100%;display:block}
             updateDots();
           }, 80);
         }, { passive: true });
-      } else {
+            } else {
         apply();
       }
+      if (type === 'classic') updateDots();
     });
   }
 
@@ -1617,6 +1731,49 @@ img{max-width:100%;display:block}
     '</div>';
   }
 
+  /* ====== РЕШЕНИЯ: группа 02 ====== */
+  var SOL_CAROUSELS = [
+    { type:'classic', label:'Классическая', grad:'linear-gradient(160deg,#0B0F1A,#1B3A5C,#007AFF)' },
+    { type:'liquid', label:'Liquid Glass', grad:'linear-gradient(160deg,#0A2540,#1B4F72,#5AC8FA)' },
+    { type:'cascading', label:'Cascading Slider', grad:'linear-gradient(160deg,#E9EEF7 0%,#9AA8BD 45%,#0B0F1A 100%)' },
+    { type:'flick', label:'Flick Cards', grad:'linear-gradient(160deg,#2A1B2E,#7A3E65,#F5A3C7)' },
+    { type:'radial', label:'Radial Cards', grad:'linear-gradient(160deg,#2B1B12,#7A4A2E,#F0B27A)' },
+    { type:'dropping', label:'Dropping Cards Stack', grad:'linear-gradient(160deg,#141A22,#2F3B4A,#8FA3B8)' }
+  ];
+
+  function renderSolutionsGroup2(g){
+    var bentoHtml =
+      '<div class="glass pad" style="margin-bottom:12px">' +
+        '<div class="sol-demo-head"><div class="sol-demo-title">Бенто-сетка</div><span class="sol-demo-tag">Демо</span></div>' +
+        '<div class="sol-demo-desc">Асимметричная сетка: крупные акценты и компактные плитки. Нажмите на карточку — она подсветится.</div>' +
+        '<div class="bento-demo" id="sol-bento">' +
+          '<div class="bento-demo-item span-2" data-bento><div class="bento-demo-cover" style="background:linear-gradient(135deg,#0B0F1A,#1B3A5C,#007AFF)"></div><div class="bento-demo-title">Комплексное решение</div><div class="bento-demo-text">Каталог, запись и личный кабинет в одном</div></div>' +
+          '<div class="bento-demo-item" data-bento><div class="bento-demo-cover" style="background:linear-gradient(135deg,#141A22,#2F3B4A,#5AC8FA)"></div><div class="bento-demo-title">Каталог</div><div class="bento-demo-text">Витрина услуг</div></div>' +
+          '<div class="bento-demo-item tall" data-bento><div class="bento-demo-cover" style="background:linear-gradient(160deg,#1B1B1F,#3A3A45,#8FA3B8)"></div><div class="bento-demo-title">Личный кабинет</div><div class="bento-demo-text">Проекты, оплата, поддержка</div></div>' +
+          '<div class="bento-demo-item" data-bento><div class="bento-demo-cover" style="background:linear-gradient(135deg,#1E2A24,#3E6B57,#A8D5BA)"></div><div class="bento-demo-title">Запись</div><div class="bento-demo-text">Формы и календарь</div></div>' +
+          '<div class="bento-demo-item" data-bento><div class="bento-demo-cover" style="background:linear-gradient(135deg,#2A1B2E,#7A3E65,#F5A3C7)"></div><div class="bento-demo-title">Оплата</div><div class="bento-demo-text">По счёту и онлайн</div></div>' +
+          '<div class="bento-demo-item" data-bento><div class="bento-demo-cover" style="background:linear-gradient(135deg,#2B1B12,#7A4A2E,#F0B27A)"></div><div class="bento-demo-title">Поддержка</div><div class="bento-demo-text">Чат и заявки</div></div>' +
+        '</div>' +
+      '</div>';
+
+    var carHtml = '';
+    SOL_CAROUSELS.forEach(function(c){
+      carHtml +=
+        '<div class="section">' +
+          '<div class="section-head"><div><div class="section-title">' + escHtml(c.label) + '</div>' +
+          '<div class="section-desc">Тип: ' + escHtml(c.label) + '. Нажмите на активную карточку — откроется крупно.</div></div>' +
+          '<span class="badge">' + escHtml(c.label) + '</span></div>' +
+          buildCarouselHtml({ type: c.type, name: c.label, grad: c.grad, imgs: [], count: 5 }) +
+        '</div>';
+    });
+
+    return '<div class="section">' +
+      '<div class="section-head"><div><div class="section-title">' + escHtml(g.title) + '</div>' +
+      '<div class="section-desc">' + escHtml(g.desc) + '</div></div></div>' +
+      bentoHtml + carHtml +
+    '</div>';
+  }  
+  
   function renderSolutionsGeneric(g){
     var chips = g.items.map(function(it){ return '<span class="badge" style="margin:0 6px 6px 0">' + escHtml(it) + '</span>'; }).join('');
     var html = '<div class="section glass pad">' +
@@ -1640,9 +1797,10 @@ img{max-width:100%;display:block}
       '<div><div class="page-title">Решения</div>' +
       '<div class="page-sub">Готовые функциональные блоки: можно нажимать, смотреть анимации и заполнять формы.</div></div></div>';
 
-    var html = '';
+        var html = '';
     DATA.solutionGroups.forEach(function(g, gi){
       if (gi === 0) html += renderSolutionsGroup1(g);
+      else if (gi === 1) html += renderSolutionsGroup2(g);
       else html += renderSolutionsGeneric(g);
     });
     document.getElementById('solutions-groups').innerHTML = html;
@@ -1650,6 +1808,11 @@ img{max-width:100%;display:block}
     initSolutionsWheel();
     initSolutionsQuiz();
     initSolutionsUnpacking();
+    initCarousels();
+
+    document.querySelectorAll('#sol-bento .bento-demo-item').forEach(function(el){
+      el.addEventListener('click', function(){ el.classList.toggle('active'); });
+    });
   }
   
   /* ====== ЗАКАЗ ====== */
