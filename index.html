@@ -453,37 +453,60 @@ img{max-width:100%;display:block}
 .quiz-result-actions{display:flex;flex-direction:column;gap:8px}
 
   /* ====== РЕШЕНИЯ: инициализация анимаций ====== */
-  function initSolutionsAnimations(){
-    initAnimMarquee();
-    initAnimTyping();
-    initAnimTerminal();
-    initAnimSvgLine();
-    initAnimTimeline();
-    initAnimBeforeAfter();
-    initAnimCounter();
-    initAnimTimer();
-    initAnimConfetti();
-    initAnimParallax();
-    initAnimProgress();
-    initAnim3D();
+    function initSolutionsAnimations(){
+    [
+      ['marquee', initAnimMarquee],
+      ['typing', initAnimTyping],
+      ['terminal', initAnimTerminal],
+      ['svg', initAnimSvgLine],
+      ['timeline', initAnimTimeline],
+      ['beforeAfter', initAnimBeforeAfter],
+      ['counter', initAnimCounter],
+      ['timer', initAnimTimer],
+      ['confetti', initAnimConfetti],
+      ['parallax', initAnimParallax],
+      ['progress', initAnimProgress],
+      ['3d', initAnim3D]
+    ].forEach(function(pair){
+      try { pair[1](); }
+      catch (err) {
+        console.error('[anim:' + pair[0] + ']', err);
+        if (window.__toast) window.__toast('Анимация ' + pair[0] + ': ' + (err && err.message ? err.message : err));
+      }
+    });
   }
-
-  function initAnimMarquee(){
-    var track = document.getElementById('anim-marquee-track');
+  
+    function initAnimMarquee(){
+    var tracks = [
+      document.getElementById('anim-marquee-track'),
+      document.getElementById('anim-marquee-track-2')
+    ].filter(Boolean);
     var toggle = document.getElementById('anim-marquee-toggle');
-    if (!track || !toggle) return;
+    if (!tracks.length) return;
+
     document.querySelectorAll('[data-marquee]').forEach(function(btn){
       btn.addEventListener('click', function(){
         var mode = btn.getAttribute('data-marquee');
-        track.classList.remove('slow','fast','paused');
-        if (mode === 'slow') track.classList.add('slow');
-        else if (mode === 'fast') track.classList.add('fast');
-        else if (mode === 'pause') {
-          // обрабатывается отдельной кнопкой
-        }
-        // снимаем паузу при смене скорости
-        toggle.textContent = 'Пауза';
+        tracks.forEach(function(tr){
+          tr.classList.remove('slow','fast','paused');
+          if (mode === 'slow') tr.classList.add('slow');
+          else if (mode === 'fast') tr.classList.add('fast');
+        });
+        if (toggle) toggle.textContent = 'Пауза';
       });
+    });
+
+    if (toggle) {
+      toggle.addEventListener('click', function(){
+        var paused = false;
+        tracks.forEach(function(tr){
+          var now = tr.classList.toggle('paused');
+          if (now) paused = true;
+        });
+        toggle.textContent = paused ? 'Пуск' : 'Пауза';
+      });
+    }
+  }
     });
     toggle.addEventListener('click', function(){
       var paused = track.classList.toggle('paused');
@@ -1146,6 +1169,7 @@ img{max-width:100%;display:block}
 .anim-marquee-track.paused{animation-play-state:paused}
 .anim-marquee-track.slow{animation-duration:36s}
 .anim-marquee-track.fast{animation-duration:9s}
+.anim-marquee-track.reverse{animation-direction:reverse}
 .anim-marquee-item{font-family:var(--font-mono);font-size:10.5px;font-weight:700;padding:8px 12px;border-radius:999px;background:#fff;border:1px solid rgba(11,15,26,.06);color:var(--ink-2);white-space:nowrap;box-shadow:0 4px 12px rgba(11,15,26,.04)}
 @keyframes animMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
@@ -2235,6 +2259,12 @@ img{max-width:100%;display:block}
   var ANIM_TYPING_TEXT = 'Mini App, который работает на ваш бизнес.';
 
   function renderSolutionsGroup4(g){
+        var marqueeItems2 = ['Квизы и игры','Личный кабинет','Оплата по счёту','Геймификация','Поддержка']
+      .concat(['Квизы и игры','Личный кабинет','Оплата по счёту','Геймификация','Поддержка'])
+      .map(function(t){
+        return '<span class="anim-marquee-item">' + escHtml(t) + '</span>';
+      }).join('');
+    
     var marqueeItems = ANIM_MARQUEE_ITEMS.concat(ANIM_MARQUEE_ITEMS).map(function(t){
       return '<span class="anim-marquee-item">' + escHtml(t) + '</span>';
     }).join('');
@@ -2246,11 +2276,12 @@ img{max-width:100%;display:block}
       '<div class="section-desc">' + escHtml(g.desc) + '</div></div></div>' +
       '<div class="anim-demo-grid">' +
 
-        /* 01. Бегущая строка */
+                /* 01. Бегущая строка (две линии, в разные стороны) */
         '<div class="anim-card glass">' +
           '<div class="anim-head"><div class="anim-title">Бегущая строка</div><span class="anim-tag">Демо</span></div>' +
-          '<div class="anim-desc">Текст бесконечно движется — привлекает внимание к акциям и важным блокам.</div>' +
+          '<div class="anim-desc">Две строки движутся в разные стороны — как на главной. Кнопки меняют скорость и ставят на паузу.</div>' +
           '<div class="anim-marquee"><div class="anim-marquee-track" id="anim-marquee-track">' + marqueeItems + '</div></div>' +
+          '<div class="anim-marquee" style="margin-top:8px"><div class="anim-marquee-track reverse" id="anim-marquee-track-2">' + marqueeItems2 + '</div></div>' +
           '<div class="anim-btn-row">' +
             '<button type="button" class="btn btn-ghost" data-marquee="slow">Медленно</button>' +
             '<button type="button" class="btn btn-ghost" data-marquee="normal">Обычно</button>' +
@@ -3567,13 +3598,20 @@ img{max-width:100%;display:block}
   }
   window.addEventListener('hashchange', applyRoute);
 
-  renderHome();
-  renderPortfolio();
-  renderSolutions();
-  renderOrder();
-  renderCabinet();
+    function safeRun(name, fn){
+    try { fn(); }
+    catch (err) {
+      console.error('[safeRun] ' + name, err);
+      if (window.__toast) window.__toast('Ошибка: ' + name + ' — ' + (err && err.message ? err.message : err));
+    }
+  }
+  safeRun('home', renderHome);
+  safeRun('portfolio', renderPortfolio);
+  safeRun('solutions', renderSolutions);
+  safeRun('order', renderOrder);
+  safeRun('cabinet', renderCabinet);
   applyRoute();
-
+  
   resolveTelegramUser(function(tgUser) {
     if (applyTelegramUser(tgUser)) {
       renderHome();
