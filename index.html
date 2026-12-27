@@ -189,30 +189,42 @@ img{max-width:100%;display:block}
   background:linear-gradient(to top, rgba(6,10,18,.74) 0%, rgba(6,10,18,.12) 48%, transparent 72%);
 }
 
-.timeline{position:relative;padding-left:56px;margin-top:8px}
-.tl-line{position:absolute;left:20px;top:18px;height:calc(100% - 36px);width:12px;overflow:visible;pointer-events:none}
-.tl-path{
-  fill:none;stroke:#007AFF;stroke-width:2.6;stroke-linecap:round;
-  stroke-dasharray:100;stroke-dashoffset:100;
-  transition:stroke-dashoffset 1.6s cubic-bezier(.22,.8,.25,1);
-  vector-effect:non-scaling-stroke;
-  filter:drop-shadow(0 0 6px rgba(0,122,255,.45));
+/* ===== Timeline (обновлено: CSS-линия вместо SVG) ===== */
+.timeline{position:relative;padding-left:60px;margin-top:8px}
+.tl-track{
+  position:absolute;
+  left:25px;
+  top:29px;
+  height:calc(100% - 58px);
+  width:2px;
+  background:linear-gradient(180deg,#007AFF 0%,#5AC8FA 100%);
+  border-radius:99px;
+  transform-origin:top center;
+  transform:scaleY(0);
+  transition:transform 2.6s cubic-bezier(.22,.8,.25,1);
+  box-shadow:0 0 8px rgba(0,122,255,.35);
+  z-index:1;
+  will-change:transform;
 }
-.timeline.play .tl-path{stroke-dashoffset:0}
+.timeline.play .tl-track{transform:scaleY(1)}
 .tl-step{
   position:relative;margin-bottom:16px;
   opacity:0;transform:translateY(14px);
   transition:opacity .55s ease, transform .55s ease;
-  transition-delay:calc(var(--i) * .16s);
+  transition-delay:calc(var(--i) * 0.45s + 0.08s);
 }
 .tl-step:last-child{margin-bottom:0}
 .timeline.play .tl-step{opacity:1;transform:none}
 .tl-dot{
-  position:absolute;left:-39px;top:20px;width:18px;height:18px;border-radius:50%;
+  position:absolute;left:-43px;top:20px;width:18px;height:18px;border-radius:50%;
   background:#fff;border:2.5px solid #9CC4FF;z-index:2;
-  transition:background .35s ease, border-color .35s ease, box-shadow .35s ease;
+  opacity:0;transform:scale(0.5);
+  transition:opacity .45s ease, transform .45s ease, background .35s ease, border-color .35s ease, box-shadow .35s ease;
+  transition-delay:calc(var(--i) * 0.45s);
+  will-change:transform,opacity;
 }
 .timeline.play .tl-dot{
+  opacity:1;transform:scale(1);
   background:var(--grad);border-color:#fff;
   box-shadow:0 0 0 5px rgba(0,122,255,.14), 0 6px 14px rgba(0,122,255,.35);
 }
@@ -248,28 +260,46 @@ img{max-width:100%;display:block}
 .promo-title{font-family:var(--font-head);font-size:16px;font-weight:800;line-height:1.12}
 .promo-sub{font-family:var(--font-mono);font-size:8.5px;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
 
+/* ===== Карусели (размер +20%, 180x317, трек 350) ===== */
 .carousel{margin-top:8px;position:relative}
-.car-track{position:relative;height:292px;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.car-track{position:relative;height:350px;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
 .car-slide{
-  position:absolute;left:50%;top:14px;margin-left:-75px;
-  width:150px;height:264px;border-radius:18px;overflow:hidden;
+  position:absolute;left:50%;top:14px;margin-left:-90px;
+  width:180px;height:317px;border-radius:18px;overflow:hidden;
   border:1px solid rgba(255,255,255,.22);
   box-shadow:0 16px 36px rgba(11,15,26,.22);
   background:#0B0F1A;color:#fff;cursor:pointer;
   transition:transform .38s cubic-bezier(.22,.8,.25,1),opacity .3s,filter .3s;
-  will-change:transform;
+  will-change:transform,opacity;
 }
 .car-slide .car-cover{position:absolute;inset:0;z-index:0}
 .car-slide img.car-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .car-mock{position:absolute;left:10px;right:10px;top:10px;bottom:-10px;z-index:1;border-radius:14px 14px 0 0;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);padding:9px 7px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .car-mock::before{content:"";display:block;width:34%;height:5px;border-radius:99px;background:rgba(255,255,255,.35);margin:0 auto 9px}
 .car-mock-line{height:7px;border-radius:5px;background:rgba(255,255,255,.22);margin-bottom:5px}
-.car-mock-block{height:38px;border-radius:9px;background:rgba(255,255,255,.16);margin-bottom:6px}
+.car-mock-block{height:44px;border-radius:9px;background:rgba(255,255,255,.16);margin-bottom:6px}
 .car-cap{position:absolute;left:10px;right:10px;bottom:8px;z-index:2;font-family:var(--font-mono);font-size:8.5px;font-weight:700;color:rgba(255,255,255,.9);text-shadow:0 2px 8px rgba(0,0,0,.5);text-transform:uppercase;letter-spacing:.03em;line-height:1.25}
 .car-slide::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(6,10,18,.72),rgba(6,10,18,.1) 48%,transparent 70%)}
-.carousel[data-carousel="classic"] .car-track{display:flex;gap:12px;align-items:center;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px calc(50% - 75px);height:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+
+/* Классическая — горизонтальный скролл, новые размеры */
+.carousel[data-carousel="classic"] .car-track{display:flex;gap:12px;align-items:center;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px calc(50% - 90px);height:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .carousel[data-carousel="classic"] .car-track::-webkit-scrollbar{display:none}
-.carousel[data-carousel="classic"] .car-slide{position:relative;left:auto;top:auto;margin:0;flex:0 0 150px;scroll-snap-align:center}
+.carousel[data-carousel="classic"] .car-slide{position:relative;left:auto;top:auto;margin:0;flex:0 0 180px;scroll-snap-align:center}
+
+/* Перспектива для 3D-типов */
+.carousel[data-carousel="cascading"] .car-track{perspective:1000px;perspective-origin:50% 50%}
+.carousel[data-carousel="radial"] .car-track{perspective:900px;perspective-origin:50% 50%}
+.carousel[data-carousel="dropping"] .car-track{perspective:900px;perspective-origin:50% 50%}
+
+/* Bouncy-переход для Dropping */
+.carousel[data-carousel="dropping"] .car-slide{
+  transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .3s,filter .3s;
+}
+/* Более плавный для Radial (3D-цилиндр) */
+.carousel[data-carousel="radial"] .car-slide{
+  transition:transform .5s cubic-bezier(.22,.8,.25,1),opacity .3s,filter .3s;
+}
+
 .car-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}
 .car-btn{width:34px;height:34px;border-radius:12px;border:1px solid rgba(11,15,26,.08);background:rgba(255,255,255,.75);color:var(--ink);font-size:18px;font-weight:700;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(11,15,26,.06)}
 .car-btn:active{transform:scale(.96)}
@@ -363,6 +393,43 @@ img{max-width:100%;display:block}
 .mt-10{margin-top:10px}
 .mt-14{margin-top:14px}
 .small{font-size:11.5px;color:var(--muted);line-height:1.45}
+
+/* ===== Лайтбокс ===== */
+.lightbox{
+  position:fixed;inset:0;z-index:200;
+  display:none;align-items:center;justify-content:center;
+  padding:20px;
+  background:rgba(11,15,26,.88);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.lightbox.open{display:flex;animation:lbFade .2s ease}
+@keyframes lbFade{from{opacity:0}to{opacity:1}}
+.lightbox-content{
+  width:min(92vw,560px);
+  max-height:88vh;
+  border-radius:22px;
+  overflow:hidden;
+  background:#0B0F1A;
+  box-shadow:0 40px 100px rgba(0,0,0,.55);
+  animation:pop .25s ease;
+  display:flex;align-items:center;justify-content:center;
+}
+.lightbox-content img{width:100%;height:auto;display:block;max-height:88vh;object-fit:contain}
+.lightbox-content .lb-card{position:relative;width:100%;aspect-ratio:180/317;overflow:hidden}
+.lightbox-content .lb-card .car-mock{left:14%;right:14%;top:10%;bottom:-6%;border-radius:16px 16px 0 0;padding:14px 12px}
+.lightbox-content .lb-card .car-mock-line{height:9px;margin-bottom:7px}
+.lightbox-content .lb-card .car-mock-block{height:58px;border-radius:12px;margin-bottom:8px}
+.lightbox-close{
+  position:absolute;top:16px;right:16px;
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(255,255,255,.92);border:none;
+  color:#0B0F1A;font-size:18px;font-weight:700;
+  cursor:pointer;z-index:2;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+  display:grid;place-items:center;
+}
+.lightbox-close:active{transform:scale(.96)}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -446,6 +513,11 @@ img{max-width:100%;display:block}
   </div>
 </div>
 
+<div id="lightbox" class="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightbox-close" aria-label="Закрыть">✕</button>
+  <div class="lightbox-content" id="lightbox-content"></div>
+</div>
+
 <div id="toast" class="toast"></div>
 
 <script>
@@ -466,6 +538,13 @@ img{max-width:100%;display:block}
     construction: ['', '', '', '', ''],
     psychologist: ['', '', '', '', '']
   };
+
+  /* ====== ЭКРАНИРОВАНИЕ ====== */
+  function escHtml(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
 
   /* ====== ДИНАМИЧЕСКОЕ ПОЛУЧЕНИЕ TELEGRAM WEBAPP ====== */
   function getTg() {
@@ -491,15 +570,21 @@ img{max-width:100%;display:block}
       var t = getTg();
       if (t) {
         if (typeof t.initData === 'string' && t.initData.length > 0) {
+          try { sessionStorage.setItem('tg_initdata', t.initData); } catch(e){}
           return t.initData;
         }
-        // Иногда SDK ещё не успел заполнить initData, но URL hash содержит tgWebAppData
       }
       var hash = window.location.hash || '';
       var m = hash.match(/[?#&]tgWebAppData=([^&]+)/);
       if (m && m[1]) {
-        return decodeURIComponent(m[1]);
+        var val = decodeURIComponent(m[1]);
+        try { sessionStorage.setItem('tg_initdata', val); } catch(e){}
+        return val;
       }
+      try {
+        var cached = sessionStorage.getItem('tg_initdata');
+        if (cached) return cached;
+      } catch(e){}
     } catch(e) {}
     return '';
   }
@@ -549,8 +634,8 @@ img{max-width:100%;display:block}
   function getInitial(name){ return (name || '?').trim().charAt(0).toUpperCase(); }
   function avatarHtml(u, size){
     var st = 'style="width:' + size + 'px;height:' + size + 'px"';
-    if (u.photo) return '<div class="avatar" ' + st + '><img src="' + u.photo + '" alt=""></div>';
-    return '<div class="avatar" ' + st + '>' + getInitial(u.first_name) + '</div>';
+    if (u.photo) return '<div class="avatar" ' + st + '><img src="' + escHtml(u.photo) + '" alt=""></div>';
+    return '<div class="avatar" ' + st + '>' + escHtml(getInitial(u.first_name)) + '</div>';
   }
 
   var toastEl = document.getElementById('toast');
@@ -568,14 +653,57 @@ img{max-width:100%;display:block}
     var initData = getInitData();
     if (!initData) { if (cb) cb({ error: 'No initData' }); return; }
     var body = Object.assign({ initData: initData }, payload || {});
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 15000) : null;
     fetch(API_URL + path, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
+      body: JSON.stringify(body),
+      signal: ctrl ? ctrl.signal : undefined
     })
       .then(function(r){ return r.json(); })
-      .then(function(d){ if (cb) cb(d); })
-      .catch(function(){ if (cb) cb(null); });
+      .then(function(d){ if (timer) clearTimeout(timer); if (cb) cb(d); })
+      .catch(function(){ if (timer) clearTimeout(timer); if (cb) cb(null); });
+  }
+
+  /* ====== ЛАЙТБОКС ====== */
+  var lightbox = document.getElementById('lightbox');
+  var lightboxContent = document.getElementById('lightbox-content');
+  var lightboxClose = document.getElementById('lightbox-close');
+
+  function openLightbox(html){
+    lightboxContent.innerHTML = html;
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden','false');
+    document.body.classList.add('no-scroll');
+  }
+  function closeLightbox(){
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden','true');
+    document.body.classList.remove('no-scroll');
+    lightboxContent.innerHTML = '';
+  }
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function(e){
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  function openSlideLightbox(slide){
+    var img = slide.querySelector('img.car-img');
+    var content;
+    if (img && img.getAttribute('src')) {
+      content = '<img src="' + escHtml(img.getAttribute('src')) + '" alt="">';
+    } else {
+      var cover = slide.querySelector('.car-cover');
+      var bg = cover ? cover.style.background : 'linear-gradient(160deg,#0B0F1A,#1B3A5C,#007AFF)';
+      var mock = slide.querySelector('.car-mock');
+      var cap = slide.querySelector('.car-cap');
+      content = '<div class="lb-card" style="background:' + bg + '">' +
+        (mock ? mock.outerHTML : '') +
+        (cap ? '<div style="position:absolute;bottom:16px;left:16px;right:16px;color:#fff;font-family:var(--font-mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-shadow:0 2px 8px rgba(0,0,0,.5);z-index:2">' + escHtml(cap.textContent) + '</div>' : '') +
+        '</div>';
+    }
+    openLightbox(content);
   }
 
   /* ====== СОГЛАСИЕ ====== */
@@ -720,7 +848,7 @@ img{max-width:100%;display:block}
   /* ====== БАННЕРЫ ====== */
   function bannerAdvantagesHtml(){
     if (BANNERS.advantages) {
-      return '<div class="promo-banner"><img src="' + BANNERS.advantages + '" alt="Рост конверсии и вовлечённости"></div>';
+      return '<div class="promo-banner"><img src="' + escHtml(BANNERS.advantages) + '" alt="Рост конверсии и вовлечённости"></div>';
     }
     return '<div class="promo-banner"><div class="promo-fallback">' +
       '<div class="promo-col">' +
@@ -742,7 +870,7 @@ img{max-width:100%;display:block}
   }
   function bannerWhyHtml(){
     if (BANNERS.why) {
-      return '<div class="promo-banner"><img src="' + BANNERS.why + '" alt="Mini App Studio"></div>';
+      return '<div class="promo-banner"><img src="' + escHtml(BANNERS.why) + '" alt="Mini App Studio"></div>';
     }
     return '<div class="promo-banner"><div class="promo-fallback">' +
       '<div class="promo-col">' +
@@ -768,7 +896,7 @@ img{max-width:100%;display:block}
       '<div class="dark-card hero">' +
         '<div class="hero-top">' +
           '<div class="hero-user">' + avatarHtml(user,40) +
-            '<div><div class="hero-hello">Привет, ' + user.first_name + '! 👋</div>' +
+            '<div><div class="hero-hello">Привет, ' + escHtml(user.first_name) + '! 👋</div>' +
             '<div class="hero-hello-sub">Соберём Mini App под ваши задачи</div></div>' +
           '</div>' +
           '<div class="hero-logo"><span class="hero-logo-dot"></span>Mini App Studio</div>' +
@@ -791,8 +919,8 @@ img{max-width:100%;display:block}
     DATA.advantages.forEach(function(a){
       advHtml += '<div class="bento-item ' + (a.dark ? 'dark-card ' : 'glass ') + (a.span === 2 ? 'span-2' : '') + '">' +
         '<div class="bento-ico">' + a.icon + '</div>' +
-        '<div><div class="bento-title">' + a.title + '</div>' +
-        '<div class="bento-text">' + a.text + '</div></div></div>';
+        '<div><div class="bento-title">' + escHtml(a.title) + '</div>' +
+        '<div class="bento-text">' + escHtml(a.text) + '</div></div></div>';
     });
     advHtml += '</div>' + bannerAdvantagesHtml();
     document.getElementById('home-advantages').innerHTML = advHtml;
@@ -804,7 +932,7 @@ img{max-width:100%;display:block}
       var img = PROJECT_IMGS[i] || '';
       projHtml += '<div class="proj-card">' +
         '<div class="proj-cover" style="background:' + p.grad + '"></div>' +
-        (img ? '<img class="proj-img" src="' + img + '" alt="' + p.name + '">' : '') +
+        (img ? '<img class="proj-img" src="' + escHtml(img) + '" alt="' + escHtml(p.name) + '">' : '') +
         '<div class="proj-mock">' +
           '<div class="proj-mock-line" style="width:70%"></div>' +
           '<div class="proj-mock-block"></div>' +
@@ -812,25 +940,24 @@ img{max-width:100%;display:block}
           '<div class="proj-mock-line"></div>' +
           '<div class="proj-mock-line" style="width:54%"></div>' +
         '</div>' +
-        '<div class="proj-name">' + p.name + '</div>' +
+        '<div class="proj-name">' + escHtml(p.name) + '</div>' +
       '</div>';
     });
     projHtml += '</div>';
     document.getElementById('home-projects').innerHTML = projHtml;
 
+    /* Timeline: CSS-линия вместо SVG */
     var stepHtml = '<div class="section-head"><div><div class="section-title">Как это работает</div>' +
       '<div class="section-desc">От идеи до готового Mini App — шесть понятных шагов.</div></div></div>' +
       '<div class="timeline" id="process-timeline">' +
-        '<svg class="tl-line" viewBox="0 0 12 100" preserveAspectRatio="none" aria-hidden="true">' +
-          '<path class="tl-path" d="M6 0 V100" pathLength="100"/>' +
-        '</svg>';
+        '<span class="tl-track" aria-hidden="true"></span>';
     DATA.process.forEach(function(s, i){
       stepHtml += '<div class="tl-step" style="--i:' + i + '">' +
         '<span class="tl-dot"></span>' +
         '<div class="glass tl-card">' +
           '<div class="tl-num">' + s.n + '</div>' +
-          '<div class="tl-title">' + s.title + '</div>' +
-          '<div class="tl-text">' + s.text + '</div>' +
+          '<div class="tl-title">' + escHtml(s.title) + '</div>' +
+          '<div class="tl-text">' + escHtml(s.text) + '</div>' +
         '</div></div>';
     });
     stepHtml += '</div>';
@@ -847,7 +974,7 @@ img{max-width:100%;display:block}
     var phrases1 = ['Mini App под ключ','Дизайн и анимации','Интеграции','Telegram-first','Быстрый запуск'];
     var phrases2 = ['Квизы и игры','Личный кабинет','Оплата по счёту','Геймификация','Поддержка'];
     function marqueeRow(phrases, reverse){
-      var items = phrases.concat(phrases).map(function(t){ return '<span class="marquee-item">' + t + '</span>'; }).join('');
+      var items = phrases.concat(phrases).map(function(t){ return '<span class="marquee-item">' + escHtml(t) + '</span>'; }).join('');
       return '<div class="marquee"><div class="marquee-track ' + (reverse ? 'reverse' : '') + '">' + items + '</div></div>';
     }
     document.getElementById('home-marquee').innerHTML = marqueeRow(phrases1,false) + marqueeRow(phrases2,true);
@@ -857,8 +984,8 @@ img{max-width:100%;display:block}
     DATA.solutions.forEach(function(s){
       solHtml += '<div class="sol-card ' + (s.span === 2 ? 'span-2' : '') + ' ' + (s.tall ? 'tall' : '') + '">' +
         '<div class="sol-cover" style="background:' + s.grad + '"></div>' +
-        '<div class="sol-name">' + s.name + '</div>' +
-        '<div class="sol-text">' + s.text + '</div></div>';
+        '<div class="sol-name">' + escHtml(s.name) + '</div>' +
+        '<div class="sol-text">' + escHtml(s.text) + '</div></div>';
     });
     solHtml += '</div>';
     document.getElementById('home-solutions').innerHTML = solHtml;
@@ -867,8 +994,8 @@ img{max-width:100%;display:block}
       '<div class="section-desc">Всё необходимое для бизнеса прямо внутри Telegram.</div></div></div><div class="bento">';
     DATA.why.forEach(function(w){
       whyHtml += '<div class="bento-item glass"><div class="step-num">' + w.n + '</div>' +
-        '<div><div class="bento-title">' + w.title + '</div>' +
-        '<div class="bento-text">' + w.text + '</div></div></div>';
+        '<div><div class="bento-title">' + escHtml(w.title) + '</div>' +
+        '<div class="bento-text">' + escHtml(w.text) + '</div></div></div>';
     });
     whyHtml += '</div>' + bannerWhyHtml();
     document.getElementById('home-why').innerHTML = whyHtml;
@@ -884,36 +1011,61 @@ img{max-width:100%;display:block}
     var faqHtml = '<div class="section-head"><div><div class="section-title">FAQ</div>' +
       '<div class="section-desc">Ответы на частые вопросы о создании Mini Apps.</div></div></div>';
     DATA.faq.forEach(function(f){
-      faqHtml += '<details class="faq-item"><summary>' + f.q + '</summary><div class="faq-body">' + f.a + '</div></details>';
+      faqHtml += '<details class="faq-item"><summary>' + escHtml(f.q) + '</summary><div class="faq-body">' + escHtml(f.a) + '</div></details>';
     });
     document.getElementById('home-faq').innerHTML = faqHtml;
 
     initTimelineAnimation();
   }
 
-  var tlBound = false;
-  function initTimelineAnimation(){
-    if (!tlBound) {
-      tlBound = true;
-      var raf = null;
-      function onScroll(){
-        if (raf) return;
-        raf = requestAnimationFrame(function(){ raf = null; checkTimeline(); });
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
-    }
-    setTimeout(checkTimeline, 60);
-  }
-  function checkTimeline(){
+  /* ====== TIMELINE: позиционирование и триггер ====== */
+  function positionTimelineLine(){
     var tl = document.getElementById('process-timeline');
     if (!tl) return;
-    var r = tl.getBoundingClientRect();
-    var vh = window.innerHeight || document.documentElement.clientHeight;
-    if (r.top < vh * 0.8 && r.bottom > 60) {
+    var line = tl.querySelector('.tl-track');
+    var dots = tl.querySelectorAll('.tl-dot');
+    if (!line || !dots.length) return;
+    var tlRect = tl.getBoundingClientRect();
+    var firstRect = dots[0].getBoundingClientRect();
+    var lastRect = dots[dots.length - 1].getBoundingClientRect();
+    var top = (firstRect.top - tlRect.top) + firstRect.height / 2;
+    var bottom = (lastRect.top - tlRect.top) + lastRect.height / 2;
+    line.style.top = top + 'px';
+    line.style.height = Math.max(0, bottom - top) + 'px';
+  }
+
+  var timelineObserver = null;
+  function initTimelineAnimation(){
+    var tl = document.getElementById('process-timeline');
+    if (!tl) return;
+
+    requestAnimationFrame(function(){
+      positionTimelineLine();
+      setTimeout(positionTimelineLine, 60);
+    });
+
+    if (timelineObserver) timelineObserver.disconnect();
+    if ('IntersectionObserver' in window) {
+      timelineObserver = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting && e.intersectionRatio >= 0.2) {
+            tl.classList.add('play');
+            timelineObserver.unobserve(tl);
+          }
+        });
+      }, { threshold: [0, 0.2, 0.5] });
+      timelineObserver.observe(tl);
+    } else {
       tl.classList.add('play');
-    } else if (r.bottom < 30 || r.top > vh - 30) {
-      tl.classList.remove('play');
+    }
+
+    if (!window.__tlResizeBound) {
+      window.__tlResizeBound = true;
+      var rt = null;
+      window.addEventListener('resize', function(){
+        clearTimeout(rt);
+        rt = setTimeout(positionTimelineLine, 200);
+      });
     }
   }
 
@@ -921,7 +1073,7 @@ img{max-width:100%;display:block}
   function slideHtml(c, img, i){
     return '<div class="car-slide" data-slide="' + i + '">' +
       '<div class="car-cover" style="background:' + c.grad + '"></div>' +
-      (img ? '<img class="car-img" src="' + img + '" alt="">' : '') +
+      (img ? '<img class="car-img" src="' + escHtml(img) + '" alt="">' : '') +
       '<div class="car-mock">' +
         '<div class="car-mock-line" style="width:66%"></div>' +
         '<div class="car-mock-block"></div>' +
@@ -929,7 +1081,7 @@ img{max-width:100%;display:block}
         '<div class="car-mock-line"></div>' +
         '<div class="car-mock-line" style="width:50%"></div>' +
       '</div>' +
-      '<div class="car-cap">' + c.name + ' · экран ' + (i + 1) + '</div>' +
+      '<div class="car-cap">' + escHtml(c.name) + ' · экран ' + (i + 1) + '</div>' +
     '</div>';
   }
 
@@ -945,9 +1097,9 @@ img{max-width:100%;display:block}
       var slides = '';
       for (var i = 0; i < 5; i++) slides += slideHtml(c, imgs[i] || '', i);
       html += '<div class="section">' +
-        '<div class="section-head"><div><div class="section-title">' + c.name + '</div>' +
-        '<div class="section-desc">Карусель: ' + c.typeLabel + '.</div></div>' +
-        '<span class="badge">' + c.typeLabel + '</span></div>' +
+        '<div class="section-head"><div><div class="section-title">' + escHtml(c.name) + '</div>' +
+        '<div class="section-desc">Карусель: ' + escHtml(c.typeLabel) + '.</div></div>' +
+        '<span class="badge">' + escHtml(c.typeLabel) + '</span></div>' +
         '<div class="carousel" data-carousel="' + c.type + '">' +
           '<div class="car-track">' + slides + '</div>' +
           '<div class="car-controls">' +
@@ -983,6 +1135,9 @@ img{max-width:100%;display:block}
   }
 
   /* ====== КАРУСЕЛИ ====== */
+  var reducedMotion = false;
+  try { reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
+
   function initCarousels(){
     document.querySelectorAll('.carousel').forEach(function(root){
       if (root.getAttribute('data-inited') === '1') return;
@@ -1010,6 +1165,20 @@ img{max-width:100%;display:block}
 
       function apply(){
         if (type === 'classic') return;
+
+        if (reducedMotion) {
+          slides.forEach(function(s, i){
+            var isActive = i === idx;
+            s.style.transform = 'none';
+            s.style.opacity = isActive ? '1' : '0';
+            s.style.zIndex = String(isActive ? 10 : 1);
+            s.style.filter = 'none';
+            s.style.pointerEvents = isActive ? 'auto' : 'none';
+          });
+          updateDots();
+          return;
+        }
+
         slides.forEach(function(s, i){
           var d = i - idx;
           var d2 = d;
@@ -1017,23 +1186,47 @@ img{max-width:100%;display:block}
           if (d2 < -n / 2) d2 += n;
           var abs = Math.abs(d2);
 
-          s.style.opacity = abs > 2 ? '0' : (abs === 0 ? '1' : (abs === 1 ? '0.82' : '0.4'));
+          s.style.opacity = abs > 2 ? '0' : (abs === 0 ? '1' : (abs === 1 ? '0.85' : '0.45'));
           s.style.zIndex = String(10 - abs);
-          s.style.filter = abs === 0 ? 'none' : 'blur(' + (abs * 1.3) + 'px)';
+          s.style.filter = abs === 0 ? 'none' : 'blur(' + Math.min(abs * 1.3, 4) + 'px)';
+          s.style.pointerEvents = 'auto';
 
           if (type === 'liquid') {
             s.style.transform = 'translateX(' + (d2 * 56) + '%) scale(' + (abs === 0 ? 1 : (abs === 1 ? 0.86 : 0.72)) + ')';
           } else if (type === 'cascading') {
-            s.style.transform = 'translate(' + (abs * 11) + 'px,' + (abs * 12) + 'px) scale(' + (1 - abs * 0.07) + ') rotate(' + (d2 * 1.2) + 'deg)';
+            /* Уход в глубину вправо/влево: translateZ + rotateY + scale */
+            var sign = d2 > 0 ? 1 : (d2 < 0 ? -1 : 0);
+            var cx = d2 * 110;
+            var cz = -abs * 160;
+            var crotY = -sign * abs * 9;
+            var csc = 1 - abs * 0.08;
+            s.style.transform = 'translate3d(' + cx + 'px,0,' + cz + 'px) rotateY(' + crotY + 'deg) scale(' + csc + ')';
           } else if (type === 'flick') {
-            s.style.transform = 'translateX(' + (d2 * 44) + '%) translateY(' + (abs * 12) + 'px) rotate(' + (d2 * 7) + 'deg) scale(' + (1 - abs * 0.06) + ')';
+            /* Горизонтальный веер карт */
+            var fx = d2 * 38;
+            var fy = abs === 0 ? -8 : abs * 12;
+            var frot = d2 * 12;
+            var fsc = abs === 0 ? 1.02 : (1 - abs * 0.05);
+            s.style.transform = 'translateX(' + fx + '%) translateY(' + fy + 'px) rotate(' + frot + 'deg) scale(' + fsc + ')';
           } else if (type === 'radial') {
-            s.style.transformOrigin = '50% 130%';
-            s.style.transform = 'translateX(' + (d2 * 30) + '%) translateY(' + (abs * 16) + 'px) rotate(' + (d2 * 16) + 'deg)';
+            /* 3D-цилиндр: карточки на окружности */
+            var stepAngle = 30;
+            var radius = 240;
+            var angle = d2 * stepAngle;
+            var rad = angle * Math.PI / 180;
+            var rx = Math.sin(rad) * radius;
+            var rz = Math.cos(rad) * radius - radius;
+            s.style.transform = 'translateX(' + rx + 'px) translateZ(' + rz + 'px) rotateY(' + angle + 'deg)';
+            if (Math.abs(angle) >= 90) { s.style.opacity = '0'; s.style.pointerEvents = 'none'; }
           } else if (type === 'dropping') {
-            if (d2 === 0) s.style.transform = 'translateY(0) rotate(0) scale(1)';
-            else if (d2 > 0) s.style.transform = 'translateY(' + (d2 * 9) + 'px) scale(' + (1 - d2 * 0.05) + ')';
-            else s.style.transform = 'translateY(130%) rotate(10deg)';
+            /* Вертикальный стек + «падение» активной карточки */
+            if (d2 === 0) {
+              s.style.transform = 'translate3d(0,0,0) rotate(0) scale(1)';
+            } else if (d2 > 0) {
+              s.style.transform = 'translate3d(' + (d2 * 10) + 'px,' + (d2 * -22) + 'px,' + (-d2 * 30) + 'px) rotate(' + (d2 * 4) + 'deg) scale(' + (1 - d2 * 0.06) + ')';
+            } else {
+              s.style.transform = 'translate3d(' + (d2 * 10) + 'px,' + (abs * 28) + 'px,' + (-abs * 30) + 'px) rotate(' + (d2 * -4) + 'deg) scale(' + (1 - abs * 0.06) + ')';
+            }
           }
         });
         updateDots();
@@ -1043,7 +1236,10 @@ img{max-width:100%;display:block}
         if (type === 'classic') {
           var target = slides[(i + n) % n];
           if (target) {
-            track.scrollTo({ left: target.offsetLeft - (track.clientWidth - target.clientWidth) / 2, behavior: 'smooth' });
+            track.scrollTo({
+              left: target.offsetLeft - (track.clientWidth - target.clientWidth) / 2,
+              behavior: reducedMotion ? 'auto' : 'smooth'
+            });
           }
           idx = (i + n) % n;
           updateDots();
@@ -1055,9 +1251,11 @@ img{max-width:100%;display:block}
 
       slides.forEach(function(s, i){
         s.addEventListener('click', function(){
-          if (type === 'classic') return;
-          if (type === 'dropping' && i === idx) { go(idx + 1); return; }
-          if (i !== idx) go(i);
+          if (i === idx) {
+            openSlideLightbox(s);
+          } else {
+            go(i);
+          }
         });
       });
 
@@ -1104,10 +1302,10 @@ img{max-width:100%;display:block}
 
     var html = '';
     DATA.solutionGroups.forEach(function(g){
-      var chips = g.items.map(function(it){ return '<span class="badge" style="margin:0 6px 6px 0">' + it + '</span>'; }).join('');
+      var chips = g.items.map(function(it){ return '<span class="badge" style="margin:0 6px 6px 0">' + escHtml(it) + '</span>'; }).join('');
       html += '<div class="section glass pad">' +
-        '<div class="section-title">' + g.title + '</div>' +
-        '<div class="section-desc">' + g.desc + '</div>' +
+        '<div class="section-title">' + escHtml(g.title) + '</div>' +
+        '<div class="section-desc">' + escHtml(g.desc) + '</div>' +
         '<div style="margin-top:10px">' + chips + '</div>';
       if (g.game) {
         html += '<div class="dark-card pad mt-14">' +
@@ -1199,9 +1397,13 @@ img{max-width:100%;display:block}
         fd.append('addons', JSON.stringify(addons));
         files.forEach(function(f){ fd.append('files', f, f.name); });
 
-        fetch(API_URL + '/api/order', { method: 'POST', body: fd })
+        var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 20000) : null;
+
+        fetch(API_URL + '/api/order', { method: 'POST', body: fd, signal: ctrl ? ctrl.signal : undefined })
           .then(function(r){ return r.json(); })
           .then(function(d){
+            if (timer) clearTimeout(timer);
             if (d && d.ok) {
               toast('Заявка отправлена! Мы свяжемся с вами.');
               var ta = document.getElementById('order-desc'); if (ta) ta.value = '';
@@ -1214,7 +1416,7 @@ img{max-width:100%;display:block}
               toast((d && d.error) ? d.error : 'Не удалось отправить заявку');
             }
           })
-          .catch(function(){ toast('Ошибка сети. Попробуйте позже'); })
+          .catch(function(){ if (timer) clearTimeout(timer); toast('Ошибка сети. Попробуйте позже'); })
           .then(function(){
             submitBtn.disabled = false;
             submitBtn.textContent = 'Отправить заявку';
@@ -1240,10 +1442,10 @@ img{max-width:100%;display:block}
     var tHtml = '<div class="section-head"><div><div class="section-title">Пакеты услуг</div>' +
       '<div class="section-desc">Выберите подходящий объём и масштабируйте позже.</div></div></div><div class="tariffs-scroll">';
     DATA.tariffs.forEach(function(t, idx){
-      var pts = t.points.map(function(p){ return '<li>' + p + '</li>'; }).join('');
+      var pts = t.points.map(function(p){ return '<li>' + escHtml(p) + '</li>'; }).join('');
       tHtml += '<div class="tariff-card" data-tariff="' + idx + '">' +
-        '<div class="tariff-name">' + t.name + '</div>' +
-        '<div class="tariff-price">' + t.price + '</div>' +
+        '<div class="tariff-name">' + escHtml(t.name) + '</div>' +
+        '<div class="tariff-price">' + escHtml(t.price) + '</div>' +
         '<ul class="tariff-list">' + pts + '</ul>' +
         '<button type="button" class="btn btn-ghost btn-full mt-10" data-select-tariff="' + idx + '">Выбрать</button>' +
       '</div>';
@@ -1260,9 +1462,9 @@ img{max-width:100%;display:block}
     var addHtml = '<div class="section-head"><div><div class="section-title">Добавить к проекту</div>' +
       '<div class="section-desc">Нажмите на карточки, чтобы выбрать дополнительные услуги.</div></div></div><div class="bento">';
     DATA.addons.forEach(function(a){
-      addHtml += '<div class="bento-item glass addon-card" data-addon="' + a.name + '" style="min-height:96px">' +
-        '<div class="bento-title">' + a.name + '</div>' +
-        '<div class="bento-text" style="font-family:var(--font-mono);color:var(--blue);font-weight:700">' + a.price + '</div></div>';
+      addHtml += '<div class="bento-item glass addon-card" data-addon="' + escHtml(a.name) + '" style="min-height:96px">' +
+        '<div class="bento-title">' + escHtml(a.name) + '</div>' +
+        '<div class="bento-text" style="font-family:var(--font-mono);color:var(--blue);font-weight:700">' + escHtml(a.price) + '</div></div>';
     });
     addHtml += '</div>';
     document.getElementById('order-addons').innerHTML = addHtml;
@@ -1318,8 +1520,8 @@ img{max-width:100%;display:block}
 
     var html = '';
     html += '<div class="glass user-card">' + avatarHtml(user,52) +
-      '<div style="min-width:0"><div class="user-name">' + user.first_name + '</div>' +
-      '<div class="user-sub">' + (user.username || 'Telegram-аккаунт') + '</div></div>' +
+      '<div style="min-width:0"><div class="user-name">' + escHtml(user.first_name) + '</div>' +
+      '<div class="user-sub">' + escHtml(user.username || 'Telegram-аккаунт') + '</div></div>' +
       '<span class="badge" style="margin-left:auto">Клиент</span></div>';
 
     html += '<div class="section glass pad">' +
@@ -1343,7 +1545,7 @@ img{max-width:100%;display:block}
       '<div class="section-title">Платная поддержка</div>' +
       '<div class="small" style="margin:6px 0 10px">Для владельцев действующих Mini Apps: доработки, новые блоки, интеграции.</div>' +
       '<div class="cat-chips" id="support-chips">' +
-        ['Доработка','Новые блоки','Кастомная разработка','Интеграции','Готовый код','Другое'].map(function(t){ return '<span class="cat-chip">' + t + '</span>'; }).join('') +
+        ['Доработка','Новые блоки','Кастомная разработка','Интеграции','Готовый код','Другое'].map(function(t){ return '<span class="cat-chip">' + escHtml(t) + '</span>'; }).join('') +
       '</div>' +
       '<textarea class="textarea" id="support-desc" placeholder="Опишите задачу..."></textarea>' +
       '<button type="button" class="btn btn-primary btn-full mt-10" id="support-submit">Отправить заявку</button>' +
