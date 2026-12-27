@@ -451,8 +451,6 @@ img{max-width:100%;display:block}
 <script>
 (function(){
   /* ====== НАСТРОЙКИ ====== */
-  // Вставьте сюда URL вашего Cloudflare Worker, например:
-  // https://studio-api.9533389.workers.dev
   var API_URL = 'https://studio-api.9533389.workers.dev';
   var CONSENT_KEY = 'studio_consent_v1';
   var CONSENT_VERSION = '2025-12-26';
@@ -469,8 +467,42 @@ img{max-width:100%;display:block}
     psychologist: ['', '', '', '', '']
   };
 
-  var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-  if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor('#F5F7FB'); tg.setBackgroundColor('#F5F7FB'); } catch(e){} }
+  /* ====== ДИНАМИЧЕСКОЕ ПОЛУЧЕНИЕ TELEGRAM WEBAPP ====== */
+  function getTg() {
+    return (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+  }
+
+  function initTelegramSdk() {
+    var t = getTg();
+    if (t) {
+      try {
+        t.ready();
+        t.expand();
+        t.setHeaderColor('#F5F7FB');
+        t.setBackgroundColor('#F5F7FB');
+      } catch(e){}
+    }
+    return t;
+  }
+  initTelegramSdk();
+
+  function getInitData() {
+    try {
+      var t = getTg();
+      if (t) {
+        if (typeof t.initData === 'string' && t.initData.length > 0) {
+          return t.initData;
+        }
+        // Иногда SDK ещё не успел заполнить initData, но URL hash содержит tgWebAppData
+      }
+      var hash = window.location.hash || '';
+      var m = hash.match(/[?#&]tgWebAppData=([^&]+)/);
+      if (m && m[1]) {
+        return decodeURIComponent(m[1]);
+      }
+    } catch(e) {}
+    return '';
+  }
 
   var user = { id: 0, first_name: 'Гость', username: '', photo: '' };
 
@@ -487,17 +519,20 @@ img{max-width:100%;display:block}
 
   function resolveTelegramUser(callback) {
     var attempts = 0;
-    var maxAttempts = 30;
+    var maxAttempts = 40;
     function check() {
       attempts++;
-      var t = window.Telegram && window.Telegram.WebApp;
-      if (t) { try { t.ready(); t.expand(); } catch(e){} }
-      if (t && t.initDataUnsafe && t.initDataUnsafe.user && t.initDataUnsafe.user.id) {
-        return callback(t.initDataUnsafe.user);
+      var t = getTg();
+      if (t) {
+        try { t.ready(); t.expand(); } catch(e){}
+        if (t.initDataUnsafe && t.initDataUnsafe.user && t.initDataUnsafe.user.id) {
+          return callback(t.initDataUnsafe.user);
+        }
       }
-      if (t && typeof t.initData === 'string' && t.initData.length > 0) {
+      var initData = getInitData();
+      if (initData && initData.length > 0) {
         try {
-          var params = new URLSearchParams(t.initData);
+          var params = new URLSearchParams(initData);
           var userStr = params.get('user');
           if (userStr) {
             var userObj = JSON.parse(userStr);
@@ -528,12 +563,19 @@ img{max-width:100%;display:block}
   }
   window.__toast = toast;
 
-  function getInitData(){ try { return (tg && tg.initData) ? tg.initData : ''; } catch(e){ return ''; } }
   function apiPost(path, payload, cb){
     if (!API_URL) { if (cb) cb(null); return; }
-    var body = Object.assign({ initData: getInitData() }, payload || {});
-    fetch(API_URL + path, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) })
-      .then(function(r){ return r.json(); }).then(function(d){ if (cb) cb(d); }).catch(function(){ if (cb) cb(null); });
+    var initData = getInitData();
+    if (!initData) { if (cb) cb({ error: 'No initData' }); return; }
+    var body = Object.assign({ initData: initData }, payload || {});
+    fetch(API_URL + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    })
+      .then(function(r){ return r.json(); })
+      .then(function(d){ if (cb) cb(d); })
+      .catch(function(){ if (cb) cb(null); });
   }
 
   /* ====== СОГЛАСИЕ ====== */
@@ -592,7 +634,7 @@ img{max-width:100%;display:block}
     (function check(){
       attempts++;
       if (getInitData()) { startServerSync(); return; }
-      if (attempts > 30) return;
+      if (attempts > 40) return;
       setTimeout(check, 100);
     })();
   }
@@ -1123,6 +1165,9 @@ img{max-width:100%;display:block}
         if (!name || !nick || !niche) { toast('Заполните имя, ник и нишу'); return; }
         if (!c1 || !c2 || !c1.checked || !c2.checked) { toast('Нужны оба согласия'); return; }
 
+        var initData = getInitData();
+        if (!initData) { toast('Не удалось получить данные Telegram. Перезапустите приложение'); return; }
+
         var files = [];
         var total = 0;
         if (fileInput && fileInput.files) {
@@ -1145,7 +1190,7 @@ img{max-width:100%;display:block}
         submitBtn.textContent = 'Отправка...';
 
         var fd = new FormData();
-        fd.append('initData', getInitData());
+        fd.append('initData', initData);
         fd.append('name', name);
         fd.append('tgNick', nick);
         fd.append('niche', niche);
@@ -1321,6 +1366,9 @@ img{max-width:100%;display:block}
     if (supportBtn) {
       supportBtn.addEventListener('click', function(){
         if (!API_URL) { toast('Бэкенд ещё не подключён'); return; }
+        var initData = getInitData();
+        if (!initData) { toast('Не удалось получить данные Telegram. Перезапустите приложение'); return; }
+
         var opts = [];
         document.querySelectorAll('#support-chips .cat-chip.sel').forEach(function(ch){ opts.push(ch.textContent.trim()); });
         var desc = ((document.getElementById('support-desc') || {}).value || '').trim();
