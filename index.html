@@ -430,6 +430,28 @@ img{max-width:100%;display:block}
 }
 .lightbox-close:active{transform:scale(.96)}
 
+/* ===== Квиз подбора ===== */
+.quiz{padding:16px}
+.quiz-progress{height:6px;border-radius:99px;background:rgba(11,15,26,.08);overflow:hidden;margin:12px 0 8px}
+.quiz-progress-bar{height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .35s cubic-bezier(.22,.8,.25,1)}
+.quiz-step-num{font-family:var(--font-mono);font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.quiz-step-title{font-family:var(--font-head);font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin:6px 0 4px}
+.quiz-step-desc{font-size:12.5px;color:var(--muted);line-height:1.45;margin-bottom:12px}
+.quiz-options{display:flex;flex-direction:column;gap:8px}
+.quiz-option{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.72);border:1px solid rgba(11,15,26,.08);cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s;font-size:13.5px;font-weight:600;color:var(--ink-2);line-height:1.3}
+.quiz-option:active{transform:scale(.99)}
+.quiz-option.sel{border-color:var(--blue);background:rgba(0,122,255,.08);box-shadow:0 0 0 2px rgba(0,122,255,.16)}
+.quiz-option-mark{width:22px;height:22px;border-radius:8px;border:1.5px solid rgba(11,15,26,.18);flex-shrink:0;display:grid;place-items:center;font-size:12px;color:#fff;transition:background .15s,border-color .15s}
+.quiz-option.sel .quiz-option-mark{background:var(--grad);border-color:transparent}
+.quiz-nav{display:flex;gap:8px;margin-top:14px}
+.quiz-nav .btn{flex:1}
+.quiz-result{text-align:left}
+.quiz-result-badge{display:inline-block;font-family:var(--font-mono);font-size:10px;font-weight:700;padding:5px 9px;border-radius:999px;background:rgba(0,122,255,.10);color:var(--blue);border:1px solid rgba(0,122,255,.18);margin-bottom:8px}
+.quiz-result-name{font-family:var(--font-head);font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.quiz-result-price{font-family:var(--font-mono);font-size:16px;font-weight:700;color:var(--blue);margin:4px 0 10px}
+.quiz-result-text{font-size:12.5px;line-height:1.5;color:var(--muted);margin-bottom:12px}
+.quiz-result-actions{display:flex;flex-direction:column;gap:8px}
+  
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1425,20 +1447,226 @@ img{max-width:100%;display:block}
     }
   }
 
+  /* ====== КВИЗ ПОДБОРА ====== */
+  var QUIZ = {
+    steps: [
+      {
+        key: 'goal',
+        title: 'Какая у вас задача?',
+        desc: 'Выберите, что ближе всего к вашему бизнесу.',
+        multiple: false,
+        options: [
+          { label: 'Услуги и запись клиентов', weights: { Start: 1 } },
+          { label: 'Магазин или каталог товаров', weights: { Start: 1, Business: 1 } },
+          { label: 'Обучение и курсы', weights: { Business: 1 } },
+          { label: 'Мероприятие или лендинг', weights: { 'Landing page': 1 } },
+          { label: 'Игра или геймификация', weights: { Games: 1 } },
+          { label: 'Другое', weights: {} }
+        ]
+      },
+      {
+        key: 'features',
+        title: 'Что должно быть внутри?',
+        desc: 'Можно выбрать несколько вариантов.',
+        multiple: true,
+        options: [
+          { label: 'Только лендинг, один экран', weights: { 'Landing page': 1 } },
+          { label: 'Несколько экранов или разделов', weights: { Start: 1 } },
+          { label: 'Каталог, карточки товаров', weights: { Start: 1, Business: 1 } },
+          { label: 'Личный кабинет', weights: { Business: 1, Pro: 1 } },
+          { label: 'Онлайн-оплата', weights: { Business: 1 } },
+          { label: 'Сложные анимации и кастом', weights: { Pro: 1 } },
+          { label: 'Геймификация и игры', weights: { Games: 1 } }
+        ]
+      },
+      {
+        key: 'integrations',
+        title: 'Нужны интеграции?',
+        desc: 'Внешние сервисы, CRM, платежи, API.',
+        multiple: false,
+        options: [
+          { label: 'Да, нужны интеграции', weights: { Business: 1, Pro: 1 } },
+          { label: 'Нужна только онлайн-оплата', weights: { Business: 1 } },
+          { label: 'Пока не нужно', weights: {} },
+          { label: 'Затрудняюсь ответить', weights: {} }
+        ]
+      },
+      {
+        key: 'priority',
+        title: 'Что важнее при запуске?',
+        desc: 'Это поможет подобрать формат и приоритет.',
+        multiple: false,
+        options: [
+          { label: 'Быстро и недорого', weights: { 'Landing page': 1, Start: 1 } },
+          { label: 'Оптимальный баланс', weights: {} },
+          { label: 'Максимум возможностей', weights: { Business: 1, Pro: 1 } }
+        ]
+      }
+    ],
+    priority: ['Games', 'Pro', 'Business', 'Start', 'Landing page'],
+    tariffMap: {
+      'Landing page': { price: 'от 15 000 ₽', text: 'Один экран или лендинг с базовыми анимациями. Хорошо подходит для быстрого запуска и презентации.' },
+      'Start': { price: 'от 25 000 ₽', text: 'Несколько экранов, каталог или услуги, формы и заявки. Оптимально для сервисного бизнеса.' },
+      'Business': { price: 'от 40 000 ₽', text: 'Личный кабинет, оплата по счёту, интеграции и расширенные блоки. Для растущего продукта.' },
+      'Pro': { price: 'от 60 000 ₽', text: 'Кастомная разработка, сложные анимации, приоритетная поддержка и развитие продукта.' },
+      'Games': { price: 'от 30 000 ₽', text: 'Геймификация, ежедневные механики, рейтинги и архивы. Бэкенд на Cloudflare Workers.' }
+    }
+  };
+
+  function renderOrderQuiz(){
+    var host = document.getElementById('order-quiz');
+    if (!host) return;
+
+    var state = {
+      step: 0,
+      answers: QUIZ.steps.map(function(){ return []; }),
+      done: false,
+      result: null
+    };
+
+    function calcResult(){
+      var scores = {};
+      QUIZ.priority.forEach(function(t){ scores[t] = 0; });
+      QUIZ.steps.forEach(function(step, si){
+        var sel = state.answers[si];
+        sel.forEach(function(optIdx){
+          var opt = step.options[optIdx];
+          if (!opt || !opt.weights) return;
+          Object.keys(opt.weights).forEach(function(t){
+            if (scores[t] != null) scores[t] += opt.weights[t];
+          });
+        });
+      });
+      var best = QUIZ.priority[0], bestScore = -1;
+      QUIZ.priority.forEach(function(t){
+        if (scores[t] > bestScore) { bestScore = scores[t]; best = t; }
+      });
+      return best;
+    }
+
+    function renderStep(){
+      var step = QUIZ.steps[state.step];
+      var total = QUIZ.steps.length;
+      var progress = Math.round((state.step / total) * 100);
+      var sel = state.answers[state.step];
+
+      var optsHtml = '';
+      step.options.forEach(function(opt, i){
+        var isSel = sel.indexOf(i) !== -1;
+        optsHtml += '<div class="quiz-option' + (isSel ? ' sel' : '') + '" data-opt="' + i + '">' +
+          '<span class="quiz-option-mark">' + (isSel ? '✓' : '') + '</span>' +
+          '<span>' + escHtml(opt.label) + '</span>' +
+        '</div>';
+      });
+
+      var canNext = sel.length > 0;
+
+      host.innerHTML =
+        '<div class="glass quiz">' +
+          '<div class="eyebrow">Подбор</div>' +
+          '<div class="section-title" style="margin-top:6px">Поможем выбрать формат</div>' +
+          '<div class="small" style="margin:4px 0 0">Ответьте на 4 вопроса — покажем подходящий тариф и структуру.</div>' +
+          '<div class="quiz-progress"><div class="quiz-progress-bar" style="width:' + progress + '%"></div></div>' +
+          '<div class="quiz-step-num">Шаг ' + (state.step + 1) + ' из ' + total + '</div>' +
+          '<div class="quiz-step-title">' + escHtml(step.title) + '</div>' +
+          '<div class="quiz-step-desc">' + escHtml(step.desc) + '</div>' +
+          '<div class="quiz-options">' + optsHtml + '</div>' +
+          '<div class="quiz-nav">' +
+            '<button type="button" class="btn btn-ghost" data-quiz-back' + (state.step === 0 ? ' disabled' : '') + '>Назад</button>' +
+            '<button type="button" class="btn btn-primary" data-quiz-next' + (canNext ? '' : ' disabled') + '>' + (state.step === total - 1 ? 'Показать результат' : 'Далее') + '</button>' +
+          '</div>' +
+        '</div>';
+
+      host.querySelectorAll('.quiz-option').forEach(function(el){
+        el.addEventListener('click', function(){
+          var i = parseInt(el.getAttribute('data-opt'), 10);
+          if (step.multiple) {
+            var pos = sel.indexOf(i);
+            if (pos === -1) sel.push(i); else sel.splice(pos, 1);
+          } else {
+            sel.length = 0;
+            sel.push(i);
+          }
+          renderStep();
+        });
+      });
+
+      var backBtn = host.querySelector('[data-quiz-back]');
+      if (backBtn) backBtn.addEventListener('click', function(){
+        if (state.step > 0) { state.step--; renderStep(); }
+      });
+
+      var nextBtn = host.querySelector('[data-quiz-next]');
+      if (nextBtn) nextBtn.addEventListener('click', function(){
+        if (sel.length === 0) return;
+        if (state.step < total - 1) {
+          state.step++;
+          renderStep();
+        } else {
+          state.result = calcResult();
+          state.done = true;
+          renderResult();
+        }
+      });
+    }
+
+    function renderResult(){
+      var t = state.result;
+      var info = QUIZ.tariffMap[t] || { price: '', text: '' };
+      host.innerHTML =
+        '<div class="glass quiz">' +
+          '<div class="eyebrow">Подбор</div>' +
+          '<div class="quiz-result">' +
+            '<div class="quiz-result-badge">Рекомендуем</div>' +
+            '<div class="quiz-result-name">' + escHtml(t) + '</div>' +
+            '<div class="quiz-result-price">' + escHtml(info.price) + '</div>' +
+            '<div class="quiz-result-text">' + escHtml(info.text) + '</div>' +
+            '<div class="quiz-result-actions">' +
+              '<button type="button" class="btn btn-primary btn-full" data-quiz-select>Выбрать этот тариф</button>' +
+              '<button type="button" class="btn btn-ghost btn-full" data-quiz-restart>Пройти заново</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      var selectBtn = host.querySelector('[data-quiz-select]');
+      if (selectBtn) selectBtn.addEventListener('click', function(){
+        var cards = document.querySelectorAll('.tariff-card');
+        var target = null;
+        cards.forEach(function(c){
+          var nm = c.querySelector('.tariff-name');
+          if (nm && nm.textContent.trim() === t) target = c;
+        });
+        if (target) {
+          cards.forEach(function(c){ c.classList.remove('active'); });
+          target.classList.add('active');
+          if (target.scrollIntoView) target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+          toast('Тариф выбран: ' + t);
+        } else {
+          toast('Тариф: ' + t);
+        }
+      });
+
+      var restartBtn = host.querySelector('[data-quiz-restart]');
+      if (restartBtn) restartBtn.addEventListener('click', function(){
+        state.step = 0;
+        state.answers = QUIZ.steps.map(function(){ return []; });
+        state.done = false;
+        state.result = null;
+        renderStep();
+      });
+    }
+
+    renderStep();
+  }  
+  
   function renderOrder(){
     document.getElementById('order-head').innerHTML =
       '<div class="page-head-row"><div class="page-icon">📝</div>' +
       '<div><div class="page-title">Заказ</div>' +
       '<div class="page-sub">Соберём решение под ваши задачи. Опишите проект или выберите готовый пакет.</div></div></div>';
 
-    document.getElementById('order-quiz').innerHTML =
-      '<div class="glass pad">' +
-        '<div class="eyebrow">Подбор</div>' +
-        '<div class="section-title" style="margin-top:6px">Поможем выбрать формат</div>' +
-        '<div class="small" style="margin:6px 0 12px">Ответьте на несколько вопросов — покажем подходящий тариф и структуру. Это не обязывает сразу заказывать.</div>' +
-        '<button class="btn btn-primary" type="button" onclick="window.__toast(\'Квиз будет добавлен на следующем этапе\')">Начать подбор</button>' +
-      '</div>';
-
+        renderOrderQuiz();
+    
     var tHtml = '<div class="section-head"><div><div class="section-title">Пакеты услуг</div>' +
       '<div class="section-desc">Выберите подходящий объём и масштабируйте позже.</div></div></div><div class="tariffs-scroll">';
     DATA.tariffs.forEach(function(t, idx){
