@@ -970,6 +970,93 @@ img{max-width:100%;display:block}
 .g3-promo-result{padding:10px 12px;border-radius:12px;font-size:12px;font-weight:600;margin-top:8px}
 .g3-promo-result.ok{background:rgba(52,199,89,.12);color:#1B7F3A;border:1px solid rgba(52,199,89,.25)}
 .g3-promo-result.err{background:rgba(255,59,48,.12);color:#B22218;border:1px solid rgba(255,59,48,.25)}
+
+/* ===== Правки: скорость таймлайна ===== */
+.tl-track{transition:transform 1.6s cubic-bezier(.22,.8,.25,1)}
+.tl-step{transition-delay:calc(var(--i) * 0.28s + 0.05s)}
+.tl-dot{transition-delay:calc(var(--i) * 0.28s)}
+
+/* ===== Группа 03: доп. стили ===== */
+.g3-points-note{font-size:11px;line-height:1.45;color:var(--muted);margin:10px 0 12px;padding:10px 12px;border-radius:12px;background:rgba(11,15,26,.04);border:1px solid rgba(11,15,26,.06)}
+.g3-points-history{display:flex;flex-direction:column;gap:6px}
+.g3-points-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.6);border:1px solid rgba(11,15,26,.06)}
+.g3-points-item-title{font-size:12px;font-weight:700;line-height:1.2}
+.g3-points-item-date{font-family:var(--font-mono);font-size:9.5px;color:var(--muted);margin-top:2px}
+.g3-points-item-amount{font-family:var(--font-mono);font-size:12px;font-weight:700;white-space:nowrap}
+.g3-points-item-amount.plus{color:#1B7F3A}
+.g3-points-item-amount.minus{color:#B26500}
+.g3-order .kv-row{padding:6px 0;font-size:12px}
+.g3-progress{height:6px;border-radius:99px;background:rgba(11,15,26,.08);overflow:hidden;margin-top:8px}
+.g3-progress-bar{height:100%;background:var(--grad);border-radius:99px}
+.g3-range{width:100%;accent-color:var(--blue)}
+
+/* Запись: барбершоп */
+.g3-booking-dayhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-family:var(--font-head);font-size:15px;font-weight:800;line-height:1.2}
+.g3-masters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3-master{padding:12px;border-radius:14px;background:rgba(255,255,255,.6);border:1px solid rgba(11,15,26,.06)}
+.g3-master-name{font-weight:800;font-size:13px;line-height:1.2}
+.g3-master-role{font-family:var(--font-mono);font-size:9px;font-weight:700;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-top:3px;line-height:1.3}
+.g3-master-slots{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.g3-master-slots .g3-slot{width:100%;text-align:center;font-size:10.5px;padding:7px 6px}
+.g3-slot.busy{opacity:.45;text-decoration:line-through;pointer-events:none;background:rgba(11,15,26,.04)}
+.g3-week-slider{display:flex;gap:6px;overflow-x:auto;padding:12px 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.g3-week-slider::-webkit-scrollbar{display:none}
+.g3-week-day{flex:0 0 52px;padding:8px 4px;border-radius:12px;text-align:center;background:rgba(255,255,255,.7);border:1px solid rgba(11,15,26,.08);cursor:pointer;transition:.15s}
+.g3-week-day.sel{background:var(--grad);border-color:transparent;box-shadow:0 6px 16px rgba(0,122,255,.3)}
+.g3-week-day .wd{font-family:var(--font-mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;display:block;color:var(--muted)}
+.g3-week-day .dd{font-family:var(--font-head);font-size:15px;font-weight:800;display:block;margin-top:2px;color:var(--ink)}
+.g3-week-day.sel .wd,.g3-week-day.sel .dd{color:#fff}
+.g3-calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.g3-cal-head{font-family:var(--font-mono);font-size:9px;font-weight:700;color:var(--muted);text-align:center;padding:4px 0;text-transform:uppercase}
+.g3-cal-day{aspect-ratio:1;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.7);border:1px solid rgba(11,15,26,.06);font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--ink-2);cursor:pointer;transition:.15s;position:relative}
+.g3-cal-day.sel{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(0,122,255,.3)}
+.g3-cal-day.today::after{content:"";position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--blue)}
+.g3-cal-day.sel.today::after{background:#fff}
+
+/* Расписание: афиша */
+.g3-poster{padding:16px;border-radius:18px;background:linear-gradient(155deg,#0B0F1A,#151C2C);color:#F5F7FB;border:1px solid rgba(255,255,255,.12);position:relative;overflow:hidden}
+.g3-poster::after{content:"";position:absolute;inset:0;background:radial-gradient(280px 180px at 90% 0%,rgba(0,122,255,.35),transparent 60%);pointer-events:none}
+.g3-poster > *{position:relative;z-index:1}
+.g3-poster-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.g3-poster-eyebrow{font-family:var(--font-mono);font-size:9.5px;font-weight:700;color:#8FB6E8;letter-spacing:.1em;text-transform:uppercase}
+.g3-poster-title{font-family:var(--font-head);font-size:20px;font-weight:800;line-height:1.1;margin-top:4px}
+.g3-poster-badge{font-family:var(--font-mono);font-size:10px;font-weight:700;padding:6px 9px;border-radius:999px;background:rgba(0,122,255,.18);border:1px solid rgba(0,122,255,.35);color:#8FB6E8;white-space:nowrap}
+.g3-poster-events{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.g3-poster-event{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);cursor:pointer;transition:.15s}
+.g3-poster-event.active{background:rgba(0,122,255,.18);border-color:rgba(0,122,255,.4)}
+.g3-poster-event-date{font-family:var(--font-mono);font-size:9.5px;font-weight:700;color:#F0B27A;letter-spacing:.04em;text-transform:uppercase;min-width:74px}
+.g3-poster-event-title{font-size:12px;font-weight:700;line-height:1.25}
+.g3-poster-chart{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;height:110px;padding:8px 4px 0;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:8px}
+.g3-poster-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;cursor:pointer}
+.g3-poster-bar{width:100%;max-width:26px;border-radius:8px 8px 0 0;background:var(--grad);transform-origin:bottom;transform:scaleY(0);animation:g3BarGrow .7s cubic-bezier(.22,.8,.25,1) forwards;animation-delay:calc(var(--i) * .08s);box-shadow:0 0 12px rgba(0,122,255,.35)}
+@keyframes g3BarGrow{to{transform:scaleY(1)}}
+.g3-poster-bar-lbl{font-family:var(--font-mono);font-size:8.5px;font-weight:700;color:#9FB0C8;margin-top:6px;text-transform:uppercase}
+.g3-poster-detail{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:11.5px;line-height:1.45;color:#C9D4E5;min-height:42px}
+
+/* Карта OSM */
+.g3-map-embed{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(11,15,26,.08);height:280px;box-shadow:0 10px 26px rgba(11,15,26,.08)}
+.g3-map-embed iframe{width:100%;height:100%;border:0;display:block}
+
+/* SVG-маршрут */
+.anim-svg-wrap{position:relative}
+.anim-svg-line{height:160px}
+.anim-svg-line path{transition:stroke-dashoffset 2.2s cubic-bezier(.22,.8,.25,1)}
+.anim-svg-line .svg-node{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;transition:opacity .3s ease,transform .35s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--i) * .35s + .2s);cursor:pointer;fill:#007AFF;stroke:#fff;stroke-width:2}
+.anim-svg-line.play .svg-node{opacity:1;transform:scale(1)}
+.anim-svg-line .svg-node-label{opacity:0;transition:opacity .3s ease;transition-delay:calc(var(--i) * .35s + .35s);font-family:var(--font-mono);font-size:8px;font-weight:700;fill:#667085;text-anchor:middle;pointer-events:none}
+.anim-svg-line.play .svg-node-label{opacity:1}
+.anim-svg-detail{margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(11,15,26,.04);border:1px solid rgba(11,15,26,.06);font-size:11.5px;line-height:1.45;color:var(--muted);min-height:42px}
+
+/* 3D-карточка: переворот */
+.anim-3d{position:relative;height:220px;perspective:900px;display:grid;place-items:center;touch-action:manipulation;user-select:none}
+.anim-3d-inner{position:relative;width:190px;height:220px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.22,.8,.25,1);cursor:pointer}
+.anim-3d-inner.flipped{transform:rotateY(180deg)}
+.anim-3d-face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.anim-3d-front{background:linear-gradient(145deg,#0B0F1A,#1B3A5C,#007AFF)}
+.anim-3d-back{background:linear-gradient(145deg,#2A1B2E,#7A3E65,#F5A3C7);transform:rotateY(180deg)}
+.anim-3d-face h4{margin:0;font-family:var(--font-head);font-size:15px;font-weight:800;line-height:1.15}
+.anim-3d-face p{margin:4px 0 0;font-family:var(--font-mono);font-size:9px;font-weight:700;color:rgba(255,255,255,.8);letter-spacing:.06em;text-transform:uppercase}
+.anim-3d-hint{margin-top:8px;font-size:10.5px;color:rgba(255,255,255,.78);line-height:1.35}
   
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -1285,10 +1372,11 @@ img{max-width:100%;display:block}
     apiPost('/api/sync', {}, function(data){
       if (!data || !data.ok) return;
       serverSynced = true;
-      if (data.user && (!user || !user.id)) {
+            if (data.user && (!user || !user.id)) {
         applyTelegramUser(data.user);
         renderHome();
         renderCabinet();
+        renderSolutions();
         fillOrderPrefill();
       }
       if (data.consentVersion === CONSENT_VERSION) {
@@ -1881,20 +1969,20 @@ img{max-width:100%;display:block}
       '</div>' +
 
       '<div class="glass sol-demo" style="margin-bottom:12px">' +
-        '<div class="sol-demo-head"><div class="sol-demo-title">Квиз: какой Mini App вам нужен</div><span class="sol-demo-tag">5 вопросов</span></div>' +
+        '<div class="sol-demo-head"><div class="sol-demo-title">Квиз: какой Mini App вам нужен</div><span class="sol-demo-tag">10 вопросов</span></div>' +
         '<div class="sol-demo-desc">Ответьте на вопросы — покажем подходящий формат и тариф. Демо-версия механики.</div>' +
         '<div id="sol-demo-quiz"></div>' +
       '</div>' +
 
       '<div class="glass sol-demo" style="margin-bottom:12px">' +
         '<div class="sol-demo-head"><div class="sol-demo-title">Mini App Builder</div><span class="sol-demo-tag">Подбор</span></div>' +
-        '<div class="sol-demo-desc">Четырёхшаговый подбор тарифа — уже работает на странице «Заказ» (единый интерактив по ТЗ).</div>' +
+        '<div class="sol-demo-desc">Десятишаговый подбор тарифа — уже работает на странице «Заказ» (единый интерактив по ТЗ).</div>' +
         '<a href="#/order" class="btn btn-primary btn-full">Открыть подбор</a>' +
       '</div>' +
 
       '<div class="glass sol-demo">' +
         '<div class="sol-demo-head"><div class="sol-demo-title">Распаковка личности</div><span class="sol-demo-tag">Демо</span></div>' +
-        '<div class="sol-demo-desc">Мини-версия большой распаковки: 3 вопроса о вашем деле и персональные рекомендации.</div>' +
+        '<div class="sol-demo-desc">Мини-версия большой распаковки: 10 вопросов о вашем деле и персональные рекомендации.</div>' +
         '<div class="unpacking-cta">' +
           '<div class="unpacking-cta-ico">🧠</div>' +
           '<div><div class="unpacking-cta-title">Что внутри?</div><div class="unpacking-cta-text">Тип предпринимателя, аудитория, сильная сторона и рекомендация по упаковке.</div></div>' +
@@ -1945,6 +2033,19 @@ img{max-width:100%;display:block}
       '<div class="section-head"><div><div class="section-title">' + escHtml(g.title) + '</div>' +
       '<div class="section-desc">' + escHtml(g.desc) + '</div></div></div>' +
       bentoHtml + carHtml +
+    '</div>';
+  }  
+
+  function renderSolutionsGroup5(g){
+    return '<div class="section">' +
+      '<div class="section-head"><div><div class="section-title">' + escHtml(g.title) + '</div>' +
+      '<div class="section-desc">' + escHtml(g.desc) + '</div></div></div>' +
+      '<div class="dark-card pad">' +
+        '<div class="eyebrow" style="color:#8FB6E8">Живое демо</div>' +
+        '<div class="hero-title" style="font-size:22px;margin-top:6px">Универсальный лендинг</div>' +
+        '<div class="hero-text" style="margin:6px 0 12px">Таймер, секретный промокод, подарок, меню, залы, отзывы и форма бронирования.</div>' +
+        '<button type="button" class="btn btn-primary" onclick="window.__openDemo()">Открыть демо</button>' +
+      '</div>' +
     '</div>';
   }  
   
@@ -2017,16 +2118,29 @@ img{max-width:100%;display:block}
           '<div class="anim-btn-row"><button type="button" class="btn btn-primary" id="anim-terminal-restart">Перезапустить</button></div>' +
         '</div>' +
 
-        /* 04. SVG-линия */
+                /* 04. SVG-линия · маршрут клиента */
         '<div class="anim-card glass">' +
-          '<div class="anim-head"><div class="anim-title">SVG-линия</div><span class="anim-tag">Демо</span></div>' +
-          '<div class="anim-desc">Плавная отрисовка линии — для таймлайнов, шагов и разделителей.</div>' +
-          '<svg class="anim-svg-line" id="anim-svg-line" viewBox="0 0 300 80" preserveAspectRatio="none">' +
-            '<path d="M5 40 C 60 5, 120 75, 180 40 S 270 20, 295 45" pathLength="1000"/>' +
-          '</svg>' +
-          '<div class="anim-btn-row"><button type="button" class="btn btn-primary" id="anim-svg-draw">Нарисовать</button></div>' +
+          '<div class="anim-head"><div class="anim-title">SVG-линия · маршрут клиента</div><span class="anim-tag">Демо</span></div>' +
+          '<div class="anim-desc">Линия отрисовывается по шагам — как необычный таймлайн. Нажмите на точку, чтобы увидеть описание шага.</div>' +
+          '<div class="anim-svg-wrap">' +
+            '<svg class="anim-svg-line" id="anim-svg-line" viewBox="0 0 300 160" preserveAspectRatio="none">' +
+              '<path d="M10 120 C 60 20, 100 140, 150 80 S 240 20, 290 100" pathLength="1000"/>' +
+              '<circle class="svg-node" cx="10" cy="120" r="6" style="--i:0"/>' +
+              '<text class="svg-node-label" x="26" y="138" style="--i:0">Заявка</text>' +
+              '<circle class="svg-node" cx="80" cy="85" r="6" style="--i:1"/>' +
+              '<text class="svg-node-label" x="80" y="103" style="--i:1">Структура</text>' +
+              '<circle class="svg-node" cx="150" cy="80" r="6" style="--i:2"/>' +
+              '<text class="svg-node-label" x="150" y="98" style="--i:2">Дизайн</text>' +
+              '<circle class="svg-node" cx="220" cy="38" r="6" style="--i:3"/>' +
+              '<text class="svg-node-label" x="220" y="28" style="--i:3">Сборка</text>' +
+              '<circle class="svg-node" cx="290" cy="100" r="6" style="--i:4"/>' +
+              '<text class="svg-node-label" x="274" y="118" style="--i:4">Запуск</text>' +
+            '</svg>' +
+          '</div>' +
+          '<div class="anim-svg-detail" id="anim-svg-detail">Нажмите на точку маршрута</div>' +
+          '<div class="anim-btn-row"><button type="button" class="btn btn-primary" id="anim-svg-draw">Повторить</button></div>' +
         '</div>' +
-
+      
         /* 05. Таймлайн */
         '<div class="anim-card glass">' +
           '<div class="anim-head"><div class="anim-title">Таймлайн</div><span class="anim-tag">Демо</span></div>' +
@@ -2134,18 +2248,26 @@ img{max-width:100%;display:block}
           '</div>' +
         '</div>' +
 
-        /* 14. 3D-карточка */
+                /* 14. 3D-карточка: переворот */
         '<div class="anim-card glass">' +
           '<div class="anim-head"><div class="anim-title">3D-карточка</div><span class="anim-tag">Демо</span></div>' +
-          '<div class="anim-desc">Карточка наклоняется вслед за пальцем / мышью — эффект глубины.</div>' +
+          '<div class="anim-desc">Нажмите на карточку — она перевернётся и покажет другую сторону. С вибрацией.</div>' +
           '<div class="anim-3d" id="anim-3d">' +
-            '<div class="anim-3d-card" id="anim-3d-card">' +
-              '<h4>Mini App</h4>' +
-              '<p>покрутите</p>' +
+            '<div class="anim-3d-inner" id="anim-3d-inner">' +
+              '<div class="anim-3d-face anim-3d-front">' +
+                '<h4>Mini App</h4>' +
+                '<p>реклама · лицевая сторона</p>' +
+                '<div class="anim-3d-hint">Скидка 15% на запуск до конца месяца</div>' +
+              '</div>' +
+              '<div class="anim-3d-face anim-3d-back">' +
+                '<h4>Портфолио</h4>' +
+                '<p>обратная сторона</p>' +
+                '<div class="anim-3d-hint">6 кейсов в разных каруселях · смотреть в разделе Портфолио</div>' +
+              '</div>' +
             '</div>' +
           '</div>' +
         '</div>' +
-
+      
         /* 15. Градиентная подсветка */
         '<div class="anim-card glass">' +
           '<div class="anim-head"><div class="anim-title">Градиентная подсветка</div><span class="anim-tag">CSS</span></div>' +
@@ -2173,6 +2295,7 @@ img{max-width:100%;display:block}
       else if (gi === 1) html += renderSolutionsGroup2(g);
       else if (gi === 2) html += renderSolutionsGroup3(g);
       else if (gi === 3) html += renderSolutionsGroup4(g);
+      else if (gi === 4) html += renderSolutionsGroup5(g);
       else html += renderSolutionsGeneric(g);
     });
     document.getElementById('solutions-groups').innerHTML = html;
@@ -2296,7 +2419,7 @@ img{max-width:100%;display:block}
   }
 
   /* ====== КВИЗ ПОДБОРА ====== */
-  var QUIZ = {
+    var QUIZ = {
     steps: [
       {
         key: 'goal',
@@ -2349,6 +2472,73 @@ img{max-width:100%;display:block}
           { label: 'Оптимальный баланс', weights: {} },
           { label: 'Максимум возможностей', weights: { Business: 1, Pro: 1 } }
         ]
+      },
+      {
+        key: 'payment',
+        title: 'Нужна ли онлайн-оплата?',
+        desc: 'Приём платежей внутри Mini App.',
+        multiple: false,
+        options: [
+          { label: 'Да, нужна', weights: { Business: 1 } },
+          { label: 'Нет, оплата по счёту', weights: {} },
+          { label: 'Позже добавим', weights: {} }
+        ]
+      },
+      {
+        key: 'cabinet',
+        title: 'Нужен ли личный кабинет?',
+        desc: 'Проекты, статусы, история заказов.',
+        multiple: false,
+        options: [
+          { label: 'Да, нужен', weights: { Business: 1, Pro: 1 } },
+          { label: 'Нет', weights: {} },
+          { label: 'Может быть позже', weights: {} }
+        ]
+      },
+      {
+        key: 'gamification',
+        title: 'Интересует ли геймификация?',
+        desc: 'Квизы, колесо, игры, баллы.',
+        multiple: false,
+        options: [
+          { label: 'Да, интересно', weights: { Games: 1 } },
+          { label: 'Нет', weights: {} },
+          { label: 'Не уверен', weights: {} }
+        ]
+      },
+      {
+        key: 'content',
+        title: 'Есть ли готовые материалы?',
+        desc: 'Фото, тексты, описания услуг.',
+        multiple: false,
+        options: [
+          { label: 'Да, всё готово', weights: {} },
+          { label: 'Частично', weights: {} },
+          { label: 'Нет, нужна помощь', weights: { Start: 1 } }
+        ]
+      },
+      {
+        key: 'timeline',
+        title: 'Когда нужен запуск?',
+        desc: 'Ориентир по срокам.',
+        multiple: false,
+        options: [
+          { label: 'Срочно, 1–2 недели', weights: { 'Landing page': 1, Start: 1 } },
+          { label: 'В течение месяца', weights: {} },
+          { label: 'Не горит', weights: { Pro: 1 } }
+        ]
+      },
+      {
+        key: 'budget',
+        title: 'Какой бюджет?',
+        desc: 'Ориентир по стоимости.',
+        multiple: false,
+        options: [
+          { label: 'До 25 000 ₽', weights: { 'Landing page': 1, Start: 1 } },
+          { label: '25 000 – 50 000 ₽', weights: { Start: 1, Business: 1 } },
+          { label: '50 000 ₽ и выше', weights: { Business: 1, Pro: 1 } },
+          { label: 'Гибкий', weights: {} }
+        ]
       }
     ],
     priority: ['Games', 'Pro', 'Business', 'Start', 'Landing page'],
@@ -2360,7 +2550,7 @@ img{max-width:100%;display:block}
       'Games': { price: 'от 30 000 ₽', text: 'Геймификация, ежедневные механики, рейтинги и архивы. Бэкенд на Cloudflare Workers.' }
     }
   };
-
+  
   function renderOrderQuiz(){
     var host = document.getElementById('order-quiz');
     if (!host) return;
@@ -2670,26 +2860,9 @@ img{max-width:100%;display:block}
   }
 
   /* ====== РЕШЕНИЯ: группа 03 (Сервис и данные) ====== */
-  function renderSolutionsGroup3(g){
+    function renderSolutionsGroup3(g){
     var faqHtml = DATA.faq.slice(0,3).map(function(f){
       return '<details class="faq-item" style="margin-bottom:6px"><summary style="padding:10px 12px;font-size:12px">' + escHtml(f.q) + '</summary><div class="faq-body" style="padding:0 12px 10px;font-size:11.5px">' + escHtml(f.a) + '</div></details>';
-    }).join('');
-
-    var days = [
-      {n:'Пн', d:'29'}, {n:'Вт', d:'30'}, {n:'Ср', d:'31'}, {n:'Чт', d:'1'},
-      {n:'Пт', d:'2'}, {n:'Сб', d:'3'}, {n:'Вс', d:'4'}
-    ];
-    var weekHtml = days.map(function(day, i){
-      var disabled = (i === 2 || i === 3) ? ' disabled' : '';
-      return '<div class="g3-day' + disabled + '" data-day="' + i + '">' +
-        '<span class="g3-day-name">' + day.n + '</span>' +
-        '<span class="g3-day-num">' + day.d + '</span>' +
-      '</div>';
-    }).join('');
-
-    var slots = ['10:00','11:30','13:00','14:30','16:00','17:30'];
-    var slotsHtml = slots.map(function(t){
-      return '<div class="g3-slot" data-slot="' + t + '">' + t + '</div>';
     }).join('');
 
     var calcTariffs = [
@@ -2716,16 +2889,24 @@ img{max-width:100%;display:block}
       '<div class="section-desc">' + escHtml(g.desc) + '</div></div></div>' +
       '<div class="anim-demo-grid">' +
 
-        '<div class="g3-card glass">' +
-          '<div class="g3-head"><div class="g3-title">Идентификация</div><span class="g3-tag">Демо</span></div>' +
-          '<div class="g3-desc">Данные пользователя приходят из Telegram initData — без форм регистрации.</div>' +
-          '<div class="glass user-card" style="padding:12px">' + avatarHtml(user, 44) +
-            '<div style="min-width:0"><div class="user-name">' + escHtml(user.first_name) + '</div>' +
-            '<div class="user-sub">' + escHtml(user.username || 'Telegram-аккаунт') + '</div></div>' +
-            (user.id ? '<span class="badge" style="margin-left:auto">ID ' + user.id + '</span>' : '') +
+        /* Идентификация */
+        '<div class="g3-card dark-card">' +
+          '<div class="hero-top" style="margin-bottom:10px">' +
+            '<div class="hero-user">' + avatarHtml(user,44) +
+              '<div><div class="hero-hello">Привет, ' + escHtml(user.first_name) + '! 👋</div>' +
+              '<div class="hero-hello-sub">' + escHtml(user.username || 'Telegram-аккаунт') + '</div></div>' +
+            '</div>' +
+            '<span class="g3-tag" style="background:rgba(255,255,255,.12);color:#8FB6E8;border-color:rgba(255,255,255,.18)">Демо</span>' +
+          '</div>' +
+          '<div class="hero-text" style="margin-bottom:10px;font-size:12.5px">Данные приходят из Telegram initData — без форм регистрации и паролей.</div>' +
+          '<div class="hero-chips">' +
+            '<span class="chip">ID ' + (user.id || '—') + '</span>' +
+            '<span class="chip">' + escHtml(user.username || 'без username') + '</span>' +
+            '<span class="chip">verified</span>' +
           '</div>' +
         '</div>' +
 
+        /* Статус заказа */
         '<div class="g3-card glass">' +
           '<div class="g3-head"><div class="g3-title">Статус заказа</div><span class="g3-tag">Демо</span></div>' +
           '<div class="g3-desc">Пошаговый трекинг статуса. Нажмите «Следующий шаг» — статус обновится.</div>' +
@@ -2738,6 +2919,7 @@ img{max-width:100%;display:block}
           '<button type="button" class="btn btn-primary btn-full mt-10" id="g3-order-next">Следующий шаг →</button>' +
         '</div>' +
 
+        /* Промокоды */
         '<div class="g3-card glass">' +
           '<div class="g3-head"><div class="g3-title">Промокоды</div><span class="g3-tag">Демо</span></div>' +
           '<div class="g3-desc">Поле ввода промокода. Попробуйте: STUDIO15, WELCOME, MINIAPP.</div>' +
@@ -2748,68 +2930,109 @@ img{max-width:100%;display:block}
           '<div id="g3-promo-result"></div>' +
         '</div>' +
 
+        /* Баллы */
         '<div class="g3-card glass">' +
           '<div class="g3-head"><div class="g3-title">Баллы</div><span class="g3-tag">Демо</span></div>' +
-          '<div class="g3-desc">Бонусные баллы: нажмите «+10» — баланс увеличится.</div>' +
+          '<div class="g3-desc">Бонусные баллы за заказы. Нажмите «Начислить +250» — баланс и история обновятся.</div>' +
           '<div class="g3-points">' +
             '<div>' +
-              '<div class="g3-points-num" id="g3-points-num">0</div>' +
+              '<div class="g3-points-num" id="g3-points-num">600</div>' +
               '<div class="g3-points-lbl">Баллов</div>' +
             '</div>' +
-            '<button type="button" class="btn btn-primary" style="margin-left:auto" id="g3-points-add">+10</button>' +
+            '<button type="button" class="btn btn-primary" style="margin-left:auto" id="g3-points-add">Начислить +250</button>' +
+          '</div>' +
+          '<div class="g3-points-note">За каждый заказ мы начисляем 1% баллами. 1 балл = 1 рубль. Баллами можно оплатить до 20% от суммы заказа.</div>' +
+          '<div class="g3-points-history" id="g3-points-history">' +
+            '<div class="g3-points-item"><div><div class="g3-points-item-title">Заказ #ORD-1031 · Business</div><div class="g3-points-item-date">22.12.2025</div></div><div class="g3-points-item-amount plus">+400</div></div>' +
+            '<div class="g3-points-item"><div><div class="g3-points-item-title">Заказ #ORD-1024 · Start</div><div class="g3-points-item-date">15.12.2025</div></div><div class="g3-points-item-amount plus">+250</div></div>' +
+            '<div class="g3-points-item"><div><div class="g3-points-item-title">Оплата баллами · Business</div><div class="g3-points-item-date">20.12.2025</div></div><div class="g3-points-item-amount minus">−150</div></div>' +
+            '<div class="g3-points-item"><div><div class="g3-points-item-title">Приветственный бонус</div><div class="g3-points-item-date">10.12.2025</div></div><div class="g3-points-item-amount plus">+100</div></div>' +
           '</div>' +
         '</div>' +
 
+        /* История заказов */
         '<div class="g3-card glass">' +
           '<div class="g3-head"><div class="g3-title">История заказов</div><span class="g3-tag">Демо</span></div>' +
-          '<div class="g3-desc">Список заказов со статусами и датами.</div>' +
-          '<div class="g3-order"><div class="g3-order-row"><div><div class="g3-order-name">Mini App — Start</div><div class="g3-order-date">15.12.2025</div></div><div class="g3-order-status green">Готово</div></div></div>' +
-          '<div class="g3-order"><div class="g3-order-row"><div><div class="g3-order-name">Mini App — Business</div><div class="g3-order-date">22.12.2025</div></div><div class="g3-order-status orange">В работе</div></div></div>' +
-          '<div class="g3-order"><div class="g3-order-row"><div><div class="g3-order-name">Mini App — Pro</div><div class="g3-order-date">28.12.2025</div></div><div class="g3-order-status blue">Согласование</div></div></div>' +
+          '<div class="g3-desc">Карточки заказов с суммой, оплатой, статусом и прогрессом.</div>' +
+          '<div class="g3-order">' +
+            '<div class="g3-order-row"><div><div class="g3-order-name">#ORD-1024 · Mini App — Start</div><div class="g3-order-date">Создан 15.12.2025</div></div><div class="g3-order-status green">Готово</div></div>' +
+            '<div class="kv-row"><span class="kv-label">Сумма</span><span class="kv-val">25 000 ₽</span></div>' +
+            '<div class="kv-row"><span class="kv-label">Оплачено</span><span class="kv-val">25 000 ₽</span></div>' +
+            '<div class="kv-row"><span class="kv-label">Менеджер</span><span class="kv-val">@sivan_sign</span></div>' +
+            '<div class="g3-progress"><div class="g3-progress-bar" style="width:100%"></div></div>' +
+          '</div>' +
+          '<div class="g3-order">' +
+            '<div class="g3-order-row"><div><div class="g3-order-name">#ORD-1031 · Mini App — Business</div><div class="g3-order-date">Создан 22.12.2025</div></div><div class="g3-order-status orange">В работе</div></div>' +
+            '<div class="kv-row"><span class="kv-label">Сумма</span><span class="kv-val">40 000 ₽</span></div>' +
+            '<div class="kv-row"><span class="kv-label">Оплачено</span><span class="kv-val">20 000 ₽</span></div>' +
+            '<div class="kv-row"><span class="kv-label">Остаток</span><span class="kv-val">20 000 ₽</span></div>' +
+            '<div class="kv-row"><span class="kv-label">Менеджер</span><span class="kv-val">@sivan_sign</span></div>' +
+            '<div class="g3-progress"><div class="g3-progress-bar" style="width:60%"></div></div>' +
+          '</div>' +
+          '<div class="g3-order">' +
+            '<div class="g3-order-row"><div><div class="g3-order-name">#ORD-1038 · Mini App — Pro</div><div class="g3-order-date">Создан 28.12.2025</div></div><div class="g3-order-status blue">Согласование</div></div>' +
+            '<div class="kv-row"><span class="kv-label">Сумма</span><span class="kv-val">60 000 ₽</span></div>' +
+            '<div class="kv-row"><span class="kv-label">Оплачено</span><span class="kv-val">0 ₽</span></div>' +
+            '<div class="kv-row"><span class="kv-label">Менеджер</span><span class="kv-val">@sivan_sign</span></div>' +
+            '<div class="g3-progress"><div class="g3-progress-bar" style="width:15%"></div></div>' +
+          '</div>' +
         '</div>' +
 
+        /* Калькулятор */
         '<div class="g3-card glass">' +
           '<div class="g3-head"><div class="g3-title">Калькулятор</div><span class="g3-tag">Демо</span></div>' +
-          '<div class="g3-desc">Выберите тариф и доп. опции — итог пересчитается автоматически.</div>' +
+          '<div class="g3-desc">Тариф, доп. опции и количество экранов. Двигайте ползунок — итог пересчитается.</div>' +
           '<div class="field"><label class="field-label">Тариф</label>' +
             '<select class="input" id="g3-calc-tariff">' + calcOptionsHtml + '</select></div>' +
           '<div class="field"><label class="field-label">Доп. опции</label>' +
             '<div class="cat-chips" id="g3-calc-addons">' + calcAddonsHtml + '</div></div>' +
+          '<div class="field"><label class="field-label">Дополнительные экраны: <span id="g3-calc-screens-val">2</span></label>' +
+            '<input type="range" class="g3-range" id="g3-calc-screens" min="0" max="10" step="1" value="2">' +
+            '<div class="small" style="margin-top:4px">Каждый дополнительный экран — 3 000 ₽</div></div>' +
           '<div class="g3-calc-result">' +
             '<div class="g3-calc-label">Итого</div>' +
-            '<div class="g3-calc-value" id="g3-calc-total">15 000 ₽</div>' +
+            '<div class="g3-calc-value" id="g3-calc-total">21 000 ₽</div>' +
           '</div>' +
         '</div>' +
 
-        '<div class="g3-card glass">' +
-          '<div class="g3-head"><div class="g3-title">Расписание</div><span class="g3-tag">Демо</span></div>' +
-          '<div class="g3-desc">Сетка дней недели. Нажмите на свободный день — он выделится.</div>' +
-          '<div class="g3-week" id="g3-week">' + weekHtml + '</div>' +
-        '</div>' +
-
+        /* Запись: барбершоп */
         '<div class="g3-card glass">' +
           '<div class="g3-head"><div class="g3-title">Запись</div><span class="g3-tag">Демо</span></div>' +
-          '<div class="g3-desc">Выберите время и нажмите «Записаться» — покажем подтверждение.</div>' +
-          '<div class="g3-slots" id="g3-slots">' + slotsHtml + '</div>' +
+          '<div class="g3-desc">Барбершоп · февраль 2027. Выберите день, мастера и свободное время.</div>' +
+          '<div id="g3-booking"></div>' +
           '<button type="button" class="btn btn-primary btn-full mt-10" id="g3-book-btn">Записаться</button>' +
         '</div>' +
 
+        /* Расписание: афиша */
         '<div class="g3-card glass">' +
-          '<div class="g3-head"><div class="g3-title">Напоминания</div><span class="g3-tag">Демо</span></div>' +
-          '<div class="g3-desc">Переключатели напоминаний. Нажмите — состояние изменится.</div>' +
-          '<div class="g3-toggle-row"><div class="g3-toggle-label">За 1 день</div><div class="g3-toggle on" data-g3-toggle></div></div>' +
-          '<div class="g3-toggle-row"><div class="g3-toggle-label">За 1 час</div><div class="g3-toggle" data-g3-toggle></div></div>' +
-          '<div class="g3-toggle-row"><div class="g3-toggle-label">По SMS</div><div class="g3-toggle" data-g3-toggle></div></div>' +
+          '<div class="g3-head"><div class="g3-title">Расписание</div><span class="g3-tag">Афиша</span></div>' +
+          '<div class="g3-desc">График работы и события месяца. Нажмите на событие или столбец графика.</div>' +
+          '<div class="g3-poster">' +
+            '<div class="g3-poster-head">' +
+              '<div><div class="g3-poster-eyebrow">Февраль 2027</div><div class="g3-poster-title">Афиша барбершопа</div></div>' +
+              '<div class="g3-poster-badge">10:00–20:00</div>' +
+            '</div>' +
+            '<div class="g3-poster-events" id="g3-poster-events"></div>' +
+            '<div class="g3-poster-chart" id="g3-poster-chart"></div>' +
+            '<div class="g3-poster-detail" id="g3-poster-detail">Нажмите на событие или столбец графика</div>' +
+          '</div>' +
         '</div>' +
 
+        /* Форма */
         '<div class="g3-card glass">' +
           '<div class="g3-head"><div class="g3-title">Форма</div><span class="g3-tag">Демо</span></div>' +
-          '<div class="g3-desc">Стандартная форма с валидацией и тостом после отправки.</div>' +
-          '<div class="field"><label class="field-label">Имя</label><input class="input" id="g3-form-name" placeholder="Иван"></div>' +
-          '<div class="field"><label class="field-label">Телефон</label><input class="input" id="g3-form-phone" placeholder="+7 999 123-45-67"></div>' +
+          '<div class="g3-desc">Форма обращения: ник, тема, описание и файл.</div>' +
+          '<div class="field"><label class="field-label">@telegram ник</label><input class="input" id="g3-form-nick" placeholder="@username"></div>' +
+          '<div class="field"><label class="field-label">Тема обращения</label>' +
+            '<select class="input" id="g3-form-topic"><option>Вопрос по проекту</option><option>Оплата</option><option>Поддержка</option><option>Другое</option></select></div>' +
+          '<div class="field"><label class="field-label">Опишите задачу</label><textarea class="textarea" id="g3-form-desc" placeholder="Коротко опишите задачу..."></textarea></div>' +
+          '<div class="field"><label class="field-label">Прикрепить файл</label>' +
+            '<input class="input" id="g3-form-file" type="file">' +
+            '<div class="small" id="g3-form-file-name" style="margin-top:4px"></div></div>' +
           '<button type="button" class="btn btn-primary btn-full" id="g3-form-submit">Отправить</button>' +
         '</div>' +
 
+        /* Оплата */
         '<div class="g3-card glass">' +
           '<div class="g3-head"><div class="g3-title">Оплата</div><span class="g3-tag">Демо</span></div>' +
           '<div class="g3-desc">Счёт с оплатой и остатком. Кнопка — имитация платежа.</div>' +
@@ -2821,15 +3044,14 @@ img{max-width:100%;display:block}
           '<button type="button" class="btn btn-primary btn-full mt-10" id="g3-pay-btn">Оплатить остаток</button>' +
         '</div>' +
 
+        /* Карта */
         '<div class="g3-card glass">' +
-          '<div class="g3-head"><div class="g3-title">Карта</div><span class="g3-tag">Демо</span></div>' +
-          '<div class="g3-desc">Блок карты с адресом и пульсирующей меткой.</div>' +
-          '<div class="g3-map">' +
-            '<div class="g3-map-pin">📍</div>' +
-            '<div class="g3-map-address">Москва, ул. Примерная, д. 1 · 5 мин от метро</div>' +
-          '</div>' +
+          '<div class="g3-head"><div class="g3-title">Карта</div><span class="g3-tag">OpenStreetMap</span></div>' +
+          '<div class="g3-desc">Москва, ул. Примерная, д. 1 · 5 минут от метро. Карту можно двигать и приближать.</div>' +
+          '<div class="g3-map-embed"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=37.5973%2C55.7458%2C37.6373%2C55.7658&layer=mapnik&marker=55.7558%2C37.6173" loading="lazy" title="Карта"></iframe></div>' +
         '</div>' +
 
+        /* FAQ */
         '<div class="g3-card glass">' +
           '<div class="g3-head"><div class="g3-title">FAQ</div><span class="g3-tag">Демо</span></div>' +
           '<div class="g3-desc">Аккордеон с частыми вопросами. Нажмите — раскроется ответ.</div>' +
@@ -2839,8 +3061,9 @@ img{max-width:100%;display:block}
       '</div>' +
     '</div>';
   }
-
+  
   function initSolutionsGroup3Demos(){
+    /* Статус заказа */
     var orderNext = document.getElementById('g3-order-next');
     if (orderNext) {
       var orderSteps = document.querySelectorAll('#g3-order-steps .g3-step');
@@ -2855,6 +3078,7 @@ img{max-width:100%;display:block}
       });
     }
 
+    /* Промокоды */
     var promoCheck = document.getElementById('g3-promo-check');
     if (promoCheck) {
       var promoInput = document.getElementById('g3-promo-input');
@@ -2875,28 +3099,44 @@ img{max-width:100%;display:block}
       });
     }
 
+    /* Баллы */
     var pointsAdd = document.getElementById('g3-points-add');
     if (pointsAdd) {
       var pointsNum = document.getElementById('g3-points-num');
-      var pts = 0;
+      var history = document.getElementById('g3-points-history');
+      var balance = parseInt(pointsNum.textContent, 10) || 0;
       pointsAdd.addEventListener('click', function(){
-        pts += 10;
-        pointsNum.textContent = pts;
+        balance += 250;
+        pointsNum.textContent = balance;
+        if (history) {
+          var item = document.createElement('div');
+          item.className = 'g3-points-item';
+          item.innerHTML = '<div><div class="g3-points-item-title">Заказ · демо</div><div class="g3-points-item-date">сегодня</div></div><div class="g3-points-item-amount plus">+250</div>';
+          history.insertBefore(item, history.firstChild);
+        }
+        toast('Начислено 250 баллов за заказ');
       });
     }
 
+    /* Калькулятор */
     var calcTariff = document.getElementById('g3-calc-tariff');
     var calcAddons = document.getElementById('g3-calc-addons');
     var calcTotal = document.getElementById('g3-calc-total');
-    if (calcTariff && calcAddons && calcTotal) {
+    var calcScreens = document.getElementById('g3-calc-screens');
+    var calcScreensVal = document.getElementById('g3-calc-screens-val');
+    if (calcTariff && calcAddons && calcTotal && calcScreens) {
       var recalc = function(){
         var sum = parseInt(calcTariff.value, 10) || 0;
         calcAddons.querySelectorAll('.cat-chip.sel').forEach(function(ch){
           sum += parseInt(ch.getAttribute('data-calc-addon'), 10) || 0;
         });
+        var screens = parseInt(calcScreens.value, 10) || 0;
+        if (calcScreensVal) calcScreensVal.textContent = screens;
+        sum += screens * 3000;
         calcTotal.textContent = sum.toLocaleString('ru-RU') + ' ₽';
       };
       calcTariff.addEventListener('change', recalc);
+      calcScreens.addEventListener('input', recalc);
       calcAddons.querySelectorAll('.cat-chip').forEach(function(ch){
         ch.addEventListener('click', function(){
           ch.classList.toggle('sel');
@@ -2906,50 +3146,188 @@ img{max-width:100%;display:block}
       recalc();
     }
 
-    var week = document.getElementById('g3-week');
-    if (week) {
-      week.querySelectorAll('.g3-day').forEach(function(day){
-        day.addEventListener('click', function(){
-          if (day.classList.contains('disabled')) return;
-          var was = day.classList.contains('sel');
-          week.querySelectorAll('.g3-day').forEach(function(d){ d.classList.remove('sel'); });
-          if (!was) day.classList.add('sel');
-        });
-      });
-    }
-
+    /* Запись: барбершоп, февраль 2027 */
+    var bookingHost = document.getElementById('g3-booking');
     var bookBtn = document.getElementById('g3-book-btn');
-    if (bookBtn) {
-      var slots = document.getElementById('g3-slots');
-      slots.querySelectorAll('.g3-slot').forEach(function(s){
-        s.addEventListener('click', function(){
-          slots.querySelectorAll('.g3-slot').forEach(function(x){ x.classList.remove('sel'); });
-          s.classList.add('sel');
+    if (bookingHost) {
+      var BOOK = {
+        year: 2027,
+        month: 1,
+        todayDay: 1,
+        selectedDay: 1,
+        selected: null,
+        masters: [
+          { name:'Артём', role:'Топ-барбер' },
+          { name:'Максим', role:'Барбер' }
+        ],
+        slots: ['10:00','11:30','13:00','14:30','16:00','17:30','19:00'],
+        userBooked: {},
+        weekdayNames: ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],
+        monthNames: ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря']
+      };
+      var bookIsBusy = function(day, mIdx, sIdx){
+        var key = day + '|' + mIdx + '|' + sIdx;
+        if (BOOK.userBooked[key]) return true;
+        return ((day * 7 + mIdx * 5 + sIdx * 3) % 5 === 0);
+      };
+      var bookWeekday = function(day){ return BOOK.weekdayNames[(day - 1) % 7]; };
+      var bookDateLabel = function(day){ return day + ' ' + BOOK.monthNames[BOOK.month] + ' ' + BOOK.year; };
+
+      var renderBooking = function(){
+        var day = BOOK.selectedDay;
+        var head = '<div class="g3-booking-dayhead"><div>' + (day === BOOK.todayDay ? 'Сегодня · ' : '') + bookDateLabel(day) + ', ' + bookWeekday(day) + '</div><span class="g3-tag">2 мастера</span></div>';
+
+        var mastersHtml = '<div class="g3-masters">';
+        BOOK.masters.forEach(function(m, mi){
+          var slotsHtml = '';
+          BOOK.slots.forEach(function(t, si){
+            var busy = bookIsBusy(day, mi, si);
+            var sel = BOOK.selected && BOOK.selected.masterIdx === mi && BOOK.selected.slotIdx === si;
+            slotsHtml += '<div class="g3-slot' + (busy ? ' busy' : '') + (sel ? ' sel' : '') + '" data-master="' + mi + '" data-slot="' + si + '">' + t + (busy ? ' · занято' : '') + '</div>';
+          });
+          mastersHtml += '<div class="g3-master"><div class="g3-master-name">' + m.name + '</div><div class="g3-master-role">' + m.role + ' · 10:00–20:00</div><div class="g3-master-slots">' + slotsHtml + '</div></div>';
+        });
+        mastersHtml += '</div>';
+
+        var weekHtml = '<div class="g3-week-slider">';
+        for (var d = 1; d <= 7; d++){
+          weekHtml += '<div class="g3-week-day' + (d === day ? ' sel' : '') + '" data-book-day="' + d + '"><span class="wd">' + bookWeekday(d) + '</span><span class="dd">' + d + '</span></div>';
+        }
+        weekHtml += '</div>';
+
+        var calHtml = '<div class="g3-calendar">';
+        BOOK.weekdayNames.forEach(function(w){ calHtml += '<div class="g3-cal-head">' + w + '</div>'; });
+        for (var dd = 1; dd <= 28; dd++){
+          var cls = 'g3-cal-day' + (dd === day ? ' sel' : '') + (dd === BOOK.todayDay ? ' today' : '');
+          calHtml += '<div class="' + cls + '" data-book-day="' + dd + '">' + dd + '</div>';
+        }
+        calHtml += '</div>';
+
+        bookingHost.innerHTML = head + mastersHtml + weekHtml + calHtml;
+
+        bookingHost.querySelectorAll('.g3-slot').forEach(function(el){
+          if (el.classList.contains('busy')) return;
+          el.addEventListener('click', function(){
+            var mi = parseInt(el.getAttribute('data-master'), 10);
+            var si = parseInt(el.getAttribute('data-slot'), 10);
+            if (BOOK.selected && BOOK.selected.masterIdx === mi && BOOK.selected.slotIdx === si) {
+              BOOK.selected = null;
+            } else {
+              BOOK.selected = { masterIdx: mi, slotIdx: si };
+            }
+            renderBooking();
+          });
+        });
+        bookingHost.querySelectorAll('[data-book-day]').forEach(function(el){
+          el.addEventListener('click', function(){
+            var d = parseInt(el.getAttribute('data-book-day'), 10);
+            BOOK.selectedDay = d;
+            BOOK.selected = null;
+            renderBooking();
+          });
+        });
+      };
+
+      renderBooking();
+
+      if (bookBtn) {
+        bookBtn.addEventListener('click', function(){
+          if (!BOOK.selected) { toast('Выберите свободное время'); return; }
+          var m = BOOK.masters[BOOK.selected.masterIdx];
+          var t = BOOK.slots[BOOK.selected.slotIdx];
+          var day = BOOK.selectedDay;
+          BOOK.userBooked[day + '|' + BOOK.selected.masterIdx + '|' + BOOK.selected.slotIdx] = true;
+          toast('Вы записаны к ' + m.name + ' на ' + bookDateLabel(day) + ', ' + t);
+          BOOK.selected = null;
+          renderBooking();
+        });
+      }
+    }
+
+    /* Расписание: афиша */
+    var evHost = document.getElementById('g3-poster-events');
+    var chartHost = document.getElementById('g3-poster-chart');
+    var detail = document.getElementById('g3-poster-detail');
+    var setPosterDetail = function(text){ if (detail) detail.textContent = text; };
+
+    var events = [
+      { date:'5 февраля', title:'Мастер-класс по стрижке', desc:'Практический вечер с топ-барбером. Количество мест ограничено.' },
+      { date:'12 февраля', title:'День открытых дверей', desc:'Бесплатные консультации и скидка 15% на первую стрижку.' },
+      { date:'19 февраля', title:'Вечерняя смена до 22:00', desc:'Удобно заехать после работы — продлеваем график.' },
+      { date:'26 февраля', title:'Розыгрыш сертификатов', desc:'Среди гостей месяца разыграем 3 сертификата на услуги.' }
+    ];
+
+    if (evHost) {
+      evHost.innerHTML = events.map(function(e, i){
+        return '<div class="g3-poster-event' + (i === 0 ? ' active' : '') + '" data-poster-event="' + i + '">' +
+          '<div class="g3-poster-event-date">' + e.date + '</div>' +
+          '<div class="g3-poster-event-title">' + e.title + '</div>' +
+        '</div>';
+      }).join('');
+      evHost.querySelectorAll('[data-poster-event]').forEach(function(el){
+        el.addEventListener('click', function(){
+          var i = parseInt(el.getAttribute('data-poster-event'), 10);
+          evHost.querySelectorAll('.g3-poster-event').forEach(function(x){ x.classList.toggle('active', x === el); });
+          setPosterDetail(events[i].date + ' · ' + events[i].title + '. ' + events[i].desc);
         });
       });
-      bookBtn.addEventListener('click', function(){
-        var sel = slots.querySelector('.g3-slot.sel');
-        if (!sel) { toast('Выберите время'); return; }
-        toast('Вы записаны на ' + sel.textContent);
+      setPosterDetail(events[0].date + ' · ' + events[0].title + '. ' + events[0].desc);
+    }
+
+    var hours = [
+      { d:'Пн', h:10, t:'10:00–20:00' },
+      { d:'Вт', h:10, t:'10:00–20:00' },
+      { d:'Ср', h:10, t:'10:00–20:00' },
+      { d:'Чт', h:10, t:'10:00–20:00' },
+      { d:'Пт', h:10, t:'10:00–20:00' },
+      { d:'Сб', h:8, t:'10:00–18:00' },
+      { d:'Вс', h:6, t:'11:00–17:00' }
+    ];
+
+    if (chartHost) {
+      chartHost.innerHTML = hours.map(function(x, i){
+        var hpx = Math.round(x.h * 8);
+        return '<div class="g3-poster-bar-wrap" data-poster-bar="' + i + '">' +
+          '<div class="g3-poster-bar" style="height:' + hpx + 'px;--i:' + i + '"></div>' +
+          '<div class="g3-poster-bar-lbl">' + x.d + '</div>' +
+        '</div>';
+      }).join('');
+      chartHost.querySelectorAll('[data-poster-bar]').forEach(function(el){
+        el.addEventListener('click', function(){
+          var i = parseInt(el.getAttribute('data-poster-bar'), 10);
+          setPosterDetail(hours[i].d + ': ' + hours[i].t + ' · ' + hours[i].h + ' часов работы');
+        });
       });
     }
 
-    document.querySelectorAll('[data-g3-toggle]').forEach(function(t){
-      t.addEventListener('click', function(){ t.classList.toggle('on'); });
-    });
-
+    /* Форма */
     var formBtn = document.getElementById('g3-form-submit');
+    var fileInput = document.getElementById('g3-form-file');
+    var fileName = document.getElementById('g3-form-file-name');
+    var nickInput = document.getElementById('g3-form-nick');
+    if (nickInput && !nickInput.value && user.username) nickInput.value = user.username;
+    if (fileInput) {
+      fileInput.addEventListener('change', function(){
+        if (!fileName) return;
+        if (!fileInput.files || !fileInput.files.length) { fileName.textContent = ''; return; }
+        var f = fileInput.files[0];
+        fileName.textContent = f.name + ' · ' + (f.size / 1024 / 1024).toFixed(2) + ' МБ';
+      });
+    }
     if (formBtn) {
       formBtn.addEventListener('click', function(){
-        var name = (document.getElementById('g3-form-name').value || '').trim();
-        var phone = (document.getElementById('g3-form-phone').value || '').trim();
-        if (!name || !phone) { toast('Заполните имя и телефон'); return; }
-        toast('Заявка отправлена! Это демо.');
-        document.getElementById('g3-form-name').value = '';
-        document.getElementById('g3-form-phone').value = '';
+        var nick = (document.getElementById('g3-form-nick').value || '').trim();
+        var topic = document.getElementById('g3-form-topic').value;
+        var desc = (document.getElementById('g3-form-desc').value || '').trim();
+        if (!nick || !desc) { toast('Заполните ник и описание'); return; }
+        toast('Обращение отправлено: ' + topic);
+        document.getElementById('g3-form-desc').value = '';
+        if (fileName) fileName.textContent = '';
+        if (fileInput) fileInput.value = '';
       });
     }
 
+    /* Оплата */
     var payBtn = document.getElementById('g3-pay-btn');
     if (payBtn) {
       var payLeft = document.getElementById('g3-pay-left');
@@ -2964,7 +3342,7 @@ img{max-width:100%;display:block}
         toast('Оплата прошла (демо)');
       });
     }
-  }  
+  }
   
   /* ====== РЕШЕНИЯ: инициализация анимаций ====== */
   function initSolutionsAnimations(){
@@ -3108,23 +3486,52 @@ img{max-width:100%;display:block}
     });
   }
 
-  function initAnimTimeline(){
-    var root = document.getElementById('anim-timeline');
-    if (!root) return;
-    var steps = root.querySelectorAll('.anim-timeline-step');
-    if (!steps.length) return;
+    function initAnimSvgLine(){
+    var svg = document.getElementById('anim-svg-line');
+    var btn = document.getElementById('anim-svg-draw');
+    var detail = document.getElementById('anim-svg-detail');
+    if (!svg) return;
 
-    var idx = 0;
-    var interval = null;
-    var manual = false;
+    var steps = [
+      { title:'Заявка', text:'Клиент оставляет заявку в Mini App — она сразу попадает менеджеру.' },
+      { title:'Структура', text:'Проектируем экраны и логику под задачу.' },
+      { title:'Дизайн', text:'Адаптируем интерфейс под бренд и настроение.' },
+      { title:'Сборка', text:'Собираем Mini App из готовых блоков.' },
+      { title:'Запуск', text:'Проверяем, подключаем бота и запускаем.' }
+    ];
 
-    function update(){
-      steps.forEach(function(s, i){
-        s.classList.toggle('active', i === idx);
-        s.classList.toggle('done', i < idx);
+    var nodes = svg.querySelectorAll('.svg-node');
+    nodes.forEach(function(node, i){
+      node.addEventListener('click', function(){
+        var st = steps[i];
+        if (detail && st) detail.textContent = 'Шаг ' + (i + 1) + ' · ' + st.title + ': ' + st.text;
       });
+    });
+
+    function play(){
+      svg.classList.remove('play');
+      void svg.getBoundingClientRect();
+      svg.classList.add('play');
     }
 
+    if (btn) btn.addEventListener('click', play);
+
+    var card = svg.closest('.anim-card');
+    if (card && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting) {
+            play();
+            io.unobserve(card);
+          }
+        });
+      }, { threshold: 0.3 });
+      io.observe(card);
+    } else {
+      play();
+    }
+  }
+  
     function start(){
       if (interval) clearInterval(interval);
       interval = setInterval(function(){
@@ -3275,17 +3682,25 @@ img{max-width:100%;display:block}
     btn.addEventListener('click', run);
   }
 
-  function initAnim3D(){
+    function initAnim3D(){
     var box = document.getElementById('anim-3d');
-    var card = document.getElementById('anim-3d-card');
-    if (!box || !card) return;
+    var inner = document.getElementById('anim-3d-inner');
+    if (!box || !inner) return;
 
-    function setTilt(x, y){
-      var ry = x * 18;
-      var rx = -y * 18;
-      card.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+    function haptic(){
+      try {
+        var t = getTg();
+        if (t && t.HapticFeedback) t.HapticFeedback.impactOccurred('medium');
+        else if (navigator.vibrate) navigator.vibrate(15);
+      } catch(e){}
     }
 
+    inner.addEventListener('click', function(){
+      inner.classList.toggle('flipped');
+      haptic();
+    });
+  }
+  
     function onMove(e){
       var rect = box.getBoundingClientRect();
       var cx, cy;
@@ -3730,7 +4145,7 @@ img{max-width:100%;display:block}
   }
 
   /* ====== РЕШЕНИЯ: квиз ====== */
-  function initSolutionsQuiz(){
+    function initSolutionsQuiz(){
     var host = document.getElementById('sol-demo-quiz');
     if (!host) return;
 
@@ -3762,6 +4177,31 @@ img{max-width:100%;display:block}
           { label:'До 25 000 ₽', w:{ 'Landing page':2, Start:1 } },
           { label:'25 000 – 50 000 ₽', w:{ Start:1, Business:1 } },
           { label:'50 000 ₽ и выше', w:{ Business:1, Pro:1 } }
+        ]},
+        { q:'Нужна ли онлайн-оплата?', opts:[
+          { label:'Да, нужна', w:{ Business:2 } },
+          { label:'Нет', w:{} },
+          { label:'Позже', w:{} }
+        ]},
+        { q:'Нужен ли личный кабинет?', opts:[
+          { label:'Да, нужен', w:{ Business:1, Pro:2 } },
+          { label:'Нет', w:{} },
+          { label:'Может быть позже', w:{} }
+        ]},
+        { q:'Интересует ли геймификация?', opts:[
+          { label:'Да, интересно', w:{ Games:2 } },
+          { label:'Нет', w:{} },
+          { label:'Не уверен', w:{} }
+        ]},
+        { q:'Нужны ли интеграции?', opts:[
+          { label:'Да, CRM и сервисы', w:{ Business:1, Pro:2 } },
+          { label:'Только оплата', w:{ Business:1 } },
+          { label:'Пока нет', w:{} }
+        ]},
+        { q:'Когда нужен запуск?', opts:[
+          { label:'Срочно, 1–2 недели', w:{ 'Landing page':2, Start:1 } },
+          { label:'В течение месяца', w:{ Start:1 } },
+          { label:'Не горит', w:{ Pro:1 } }
         ]}
       ],
       priority: ['Games','Pro','Business','Start','Landing page'],
@@ -3841,31 +4281,94 @@ img{max-width:100%;display:block}
   }
 
   /* ====== РЕШЕНИЯ: распаковка личности ====== */
-  function initSolutionsUnpacking(){
+    function initSolutionsUnpacking(){
     var startBtn = document.getElementById('unpacking-start-btn');
     var demoHost = document.getElementById('unpacking-demo');
     if (!startBtn || !demoHost) return;
 
     var Q = [
-      { q:'Что вы продаёте?', opts:[
-        { label:'Услуги (консультации, ремонт, обучение)', type:'сервисный предприниматель' },
-        { label:'Товары (одежда, еда, техника)', type:'продавец товаров' },
-        { label:'Контент (курсы, блог, медиа)', type:'автор контента' },
-        { label:'События (мероприятия, праздники)', type:'организатор событий' }
+      { key:'type', q:'Что вы продаёте?', opts:[
+        { label:'Услуги (консультации, ремонт, обучение)', type:'сервисный предприниматель', w:{Start:1, Business:1} },
+        { label:'Товары (одежда, еда, техника)', type:'продавец товаров', w:{Start:1, Business:1} },
+        { label:'Контент (курсы, блог, медиа)', type:'автор контента', w:{Business:1, Pro:1} },
+        { label:'События (мероприятия, праздники)', type:'организатор событий', w:{'Landing page':1, Start:1} }
       ]},
-      { q:'Кто ваша аудитория?', opts:[
+      { key:'aud', q:'Кто ваша аудитория?', opts:[
         { label:'Частные клиенты', aud:'частные клиенты' },
         { label:'Компании и бизнес', aud:'компании и бизнес' },
         { label:'И те, и другие', aud:'смешанная аудитория' }
       ]},
-      { q:'Что важнее всего в вашем деле?', opts:[
+      { key:'val', q:'Что важнее всего в вашем деле?', opts:[
         { label:'Личный контакт и доверие', val:'личный контакт и доверие' },
         { label:'Скорость и удобство', val:'скорость и удобство' },
         { label:'Экспертность и глубина', val:'экспертность и глубина' }
+      ]},
+      { key:'orders', q:'Как вы сейчас принимаете заказы?', opts:[
+        { label:'Только в личных сообщениях', advice:'Настроим приём заявок внутри Mini App — они не потеряются в чатах.' },
+        { label:'Через Instagram / соцсети', advice:'Добавим витрину и кнопку заказа прямо в Telegram — меньше шагов до оплаты.' },
+        { label:'Через сайт', advice:'Свяжем Mini App с существующим сайтом или перенесём ключевые блоки.' },
+        { label:'Пока никак', advice:'Начнём с простой формы заявки и понятной структуры услуг.' }
+      ]},
+      { key:'materials', q:'Есть ли готовые материалы?', opts:[
+        { label:'Да, фото и тексты есть', advice:'Соберём проект быстрее — контент уже готов.' },
+        { label:'Частично', advice:'Поможем структурировать то, что есть, и подскажем, чего не хватает.' },
+        { label:'Нет, нужна помощь', advice:'Заложим время на контент и оформление.' }
+      ]},
+      { key:'time', q:'Сколько часов в неделю готовы уделять продвижению?', opts:[
+        { label:'До 5 часов', advice:'Сделаем ставку на автоматизацию и понятные сценарии.' },
+        { label:'5–15 часов', advice:'Добавим вовлекающие блоки и регулярные касания.' },
+        { label:'15+ часов', advice:'Можно развивать контент и геймификацию.' }
+      ]},
+      { key:'pain', q:'Что мешает больше всего?', opts:[
+        { label:'Нет времени', advice:'Уберём ручные операции: формы, напоминания, статусы.' },
+        { label:'Мало заявок', advice:'Усилим первый экран и CTA, добавим подбор и квиз.' },
+        { label:'Нет системы', advice:'Соберём структуру: услуги, заявки, кабинет, поддержка.' },
+        { label:'Нет идей', advice:'Покажем готовые блоки и соберём решение под вашу нишу.' }
+      ]},
+      { key:'speed', q:'Какой формат запуска ближе?', opts:[
+        { label:'Быстро и просто', w:{'Landing page':2, Start:1} },
+        { label:'Оптимально', w:{Start:1, Business:1} },
+        { label:'Масштабно', w:{Business:1, Pro:1} }
+      ]},
+      { key:'budget', q:'Какой бюджет на запуск?', opts:[
+        { label:'До 25 000 ₽', w:{'Landing page':2, Start:1} },
+        { label:'25 000 – 50 000 ₽', w:{Start:1, Business:1} },
+        { label:'50 000 ₽ и выше', w:{Business:1, Pro:1} }
+      ]},
+      { key:'success', q:'Что для вас успех через 3 месяца?', opts:[
+        { label:'Больше заявок', advice:'Сфокусируемся на конверсии: оффер, форма, быстрый контакт.' },
+        { label:'Узнаваемость', advice:'Добавим визуальные акценты, анимации и вовлекающие блоки.' },
+        { label:'Автоматизация', advice:'Подключим статусы, оплату и личный кабинет.' }
       ]}
     ];
 
+    var priority = ['Games','Pro','Business','Start','Landing page'];
+    var tariffs = {
+      'Landing page': { price:'от 15 000 ₽', text:'Один экран или лендинг с базовыми анимациями.' },
+      'Start': { price:'от 25 000 ₽', text:'Несколько экранов, каталог или услуги, формы и заявки.' },
+      'Business': { price:'от 40 000 ₽', text:'Личный кабинет, оплата по счёту, интеграции.' },
+      'Pro': { price:'от 60 000 ₽', text:'Кастомная разработка, сложные анимации, поддержка.' },
+      'Games': { price:'от 30 000 ₽', text:'Геймификация, ежедневные механики, рейтинги.' }
+    };
+
     var state = { step: 0, answers: [] };
+
+    function calcTariff(){
+      var scores = {};
+      priority.forEach(function(t){ scores[t] = 0; });
+      Q.forEach(function(q, qi){
+        var idx = state.answers[qi];
+        if (idx == null) return;
+        var opt = q.opts[idx];
+        if (!opt || !opt.w) return;
+        Object.keys(opt.w).forEach(function(t){
+          if (scores[t] != null) scores[t] += opt.w[t];
+        });
+      });
+      var best = priority[0], bs = -1;
+      priority.forEach(function(t){ if (scores[t] > bs) { bs = scores[t]; best = t; } });
+      return best;
+    }
 
     function render(){
       if (state.step >= Q.length) return renderResult();
@@ -3891,24 +4394,39 @@ img{max-width:100%;display:block}
     }
 
     function renderResult(){
-      var type = Q[0].opts[state.answers[0]].type;
-      var aud = Q[1].opts[state.answers[1]].aud;
-      var val = Q[2].opts[state.answers[2]].val;
+      var typeOpt = Q[0].opts[state.answers[0]];
+      var audOpt = Q[1].opts[state.answers[1]];
+      var valOpt = Q[2].opts[state.answers[2]];
+      var type = typeOpt.type;
+      var aud = audOpt.aud;
+      var val = valOpt.val;
       var title = type.charAt(0).toUpperCase() + type.slice(1);
-      var advice = 'Рекомендуем Mini App с ключевыми блоками под ваш профиль: описание, форма заявки, контакты. ' +
-        'Дальше — личный кабинет, онлайн-оплата и интеграции по мере роста.';
+      var tariff = calcTariff();
+      var info = tariffs[tariff] || { price:'', text:'' };
 
-      if (state.answers[0] === 0) advice = 'Mini App с онлайн-записью, каталогом услуг и личным кабинетом. Акцент — на ' + val + '.';
-      else if (state.answers[0] === 1) advice = 'Mini App-каталог с карточками товаров, корзиной и оплатой. Акцент — на ' + val + '.';
-      else if (state.answers[0] === 2) advice = 'Mini App с уроками, прогрессом и тестами. Акцент — на ' + val + '.';
-      else if (state.answers[0] === 3) advice = 'Mini App-лендинг с таймером, программой и формой бронирования. Акцент — на ' + val + '.';
+      var base = '';
+      if (type === 'сервисный предприниматель') base = 'Mini App с онлайн-записью, каталогом услуг и личным кабинетом.';
+      else if (type === 'продавец товаров') base = 'Mini App-каталог с карточками товаров, корзиной и оплатой.';
+      else if (type === 'автор контента') base = 'Mini App с уроками, прогрессом и тестами.';
+      else base = 'Mini App-лендинг с таймером, программой и формой бронирования.';
+
+      var adviceItems = [];
+      [3,4,5,6,9].forEach(function(qi){
+        var opt = Q[qi].opts[state.answers[qi]];
+        if (opt && opt.advice) adviceItems.push(opt.advice);
+      });
+      var insightsHtml = adviceItems.map(function(a){
+        return '<div class="small" style="margin-top:4px">• ' + escHtml(a) + '</div>';
+      }).join('');
 
       demoHost.innerHTML =
         '<div class="demo-quiz-result">' +
           '<div class="demo-quiz-result-badge">Ваш профиль</div>' +
           '<div class="demo-quiz-result-title">' + escHtml(title) + '</div>' +
           '<div class="demo-quiz-result-price">' + escHtml(aud) + ' · ' + escHtml(val) + '</div>' +
-          '<div class="demo-quiz-result-text">' + escHtml(advice) + '</div>' +
+          '<div class="demo-quiz-result-text">' + escHtml(base) + ' Акцент — на ' + escHtml(val) + '.</div>' +
+          '<div class="demo-quiz-result-text" style="margin-bottom:6px"><b>Рекомендации:</b>' + insightsHtml + '</div>' +
+          '<div class="demo-quiz-result-text" style="margin-bottom:12px"><b>Рекомендуемый тариф:</b> ' + escHtml(tariff) + ' — ' + escHtml(info.price) + '</div>' +
           '<div class="demo-quiz-result-actions">' +
             '<button type="button" class="btn btn-primary" id="sol-unpack-go">К заказу →</button>' +
             '<button type="button" class="btn btn-ghost" id="sol-unpack-again">Заново</button>' +
@@ -3966,15 +4484,16 @@ img{max-width:100%;display:block}
   safeRun('cabinet', renderCabinet);
   applyRoute();
   
-  resolveTelegramUser(function(tgUser) {
+    resolveTelegramUser(function(tgUser) {
     if (applyTelegramUser(tgUser)) {
       renderHome();
       renderCabinet();
+      renderSolutions();
       fillOrderPrefill();
     }
     waitInitDataAndSync();
   });
-})();
+  })();
 </script>
 </body>
 </html>
