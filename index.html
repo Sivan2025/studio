@@ -1581,10 +1581,10 @@ img{max-width:100%;display:block}
       { n:'06', title:'Запуск', text:'Передаём доступы и запускаем.' }
     ],
         solutions: [
-      { name:'Комплексное решение', text:'Каталог, запись и личный кабинет в одном.', grad:'linear-gradient(135deg,#0B0F1A,#1B3A5C,#007AFF)', img:'img/solution-complex.jpg', span:2 },
-      { name:'Каталог и услуги', text:'Витрина с фильтрами и карточками.', grad:'linear-gradient(135deg,#141A22,#2F3B4A,#5AC8FA)', img:'img/solution-catalog.jpg', tall:true },
-      { name:'Заявки и запись', text:'Формы, календарь, статусы.', grad:'linear-gradient(135deg,#1B1B1F,#3A3A45,#8FA3B8)', img:'img/solution-orders.jpg' },
-      { name:'Курсы и обучение', text:'Уроки, прогресс, тесты.', grad:'linear-gradient(135deg,#1E2A24,#3E6B57,#A8D5BA)', img:'img/solution-courses.jpg' }
+      { name:'Комплексное решение', text:'Каталог, запись и личный кабинет в одном.', grad:'linear-gradient(135deg,#0B0F1A,#1B3A5C,#007AFF)', img:'31.jpg', span:2 },
+      { name:'Каталог и услуги', text:'Витрина с фильтрами и карточками.', grad:'linear-gradient(135deg,#141A22,#2F3B4A,#5AC8FA)', img:'32.jpg', tall:true },
+      { name:'Заявки и запись', text:'Формы, календарь, статусы.', grad:'linear-gradient(135deg,#1B1B1F,#3A3A45,#8FA3B8)', img:'33.jpg' },
+      { name:'Курсы и обучение', text:'Уроки, прогресс, тесты.', grad:'linear-gradient(135deg,#1E2A24,#3E6B57,#A8D5BA)', img:'34.jpg' }
     ],
     why: [
       { n:'01', title:'Telegram-first', text:'Пользователю не нужно ставить отдельное приложение.' },
@@ -1718,16 +1718,16 @@ img{max-width:100%;display:block}
       '<a href="#/portfolio" class="badge">Все кейсы →</a></div><div class="projects-grid">';
     DATA.projects.forEach(function(p, i){
       var img = PROJECT_IMGS[i] || '';
-      projHtml += '<div class="proj-card">' +
+            projHtml += '<div class="proj-card">' +
         '<div class="proj-cover" style="background:' + p.grad + '"></div>' +
         (img ? '<img class="proj-img" src="' + escHtml(img) + '" alt="' + escHtml(p.name) + '">' : '') +
-        '<div class="proj-mock">' +
+        (img ? '' : '<div class="proj-mock">' +
           '<div class="proj-mock-line" style="width:70%"></div>' +
           '<div class="proj-mock-block"></div>' +
           '<div class="proj-mock-block"></div>' +
           '<div class="proj-mock-line"></div>' +
           '<div class="proj-mock-line" style="width:54%"></div>' +
-        '</div>' +
+        '</div>') +
         '<div class="proj-name">' + escHtml(p.name) + '</div>' +
       '</div>';
     });
@@ -1860,21 +1860,21 @@ img{max-width:100%;display:block}
   }
 
   /* ====== ПОРТФОЛИО ====== */
-  function slideHtml(c, img, i){
+    function slideHtml(c, img, i){
     return '<div class="car-slide" data-slide="' + i + '">' +
       '<div class="car-cover" style="background:' + c.grad + '"></div>' +
       (img ? '<img class="car-img" src="' + escHtml(img) + '" alt="">' : '') +
-      '<div class="car-mock">' +
+      (img ? '' : '<div class="car-mock">' +
         '<div class="car-mock-line" style="width:66%"></div>' +
         '<div class="car-mock-block"></div>' +
         '<div class="car-mock-block"></div>' +
         '<div class="car-mock-line"></div>' +
         '<div class="car-mock-line" style="width:50%"></div>' +
-      '</div>' +
+      '</div>') +
       '<div class="car-cap">' + escHtml(c.name) + ' · экран ' + (i + 1) + '</div>' +
     '</div>';
   }
-
+  
   function buildCarouselHtml(opts){
     var c = { name: opts.name, grad: opts.grad };
     var imgs = opts.imgs || [];
