@@ -1112,6 +1112,28 @@ img{max-width:100%;display:block}
 
 /* Якоря групп: не даём схлопнуться margin и добавляем отступ при скролле */
 .sol-group-anchor{display:flow-root;scroll-margin-top:12px} 
+
+/* ===== Кабинет: карточки проектов ===== */
+.cab-proj{padding:14px;border-radius:16px;background:rgba(255,255,255,.72);border:1px solid var(--stroke);box-shadow:0 6px 18px rgba(11,15,26,.05);margin-bottom:10px}
+.cab-proj:last-child{margin-bottom:0}
+.cab-proj-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.cab-proj-title{font-family:var(--font-head);font-size:15px;font-weight:800;line-height:1.2}
+.cab-proj-id{font-family:var(--font-mono);font-size:9.5px;color:var(--muted);letter-spacing:.04em;margin-top:2px}
+.cab-proj-status{font-family:var(--font-mono);font-size:9.5px;font-weight:700;padding:5px 9px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.cab-proj-status.new{background:rgba(0,122,255,.12);color:var(--blue)}
+.cab-proj-status.negotiation{background:rgba(255,159,10,.15);color:#B26500}
+.cab-proj-status.in_progress{background:rgba(0,122,255,.15);color:var(--blue)}
+.cab-proj-status.review{background:rgba(90,200,250,.18);color:#2A7BAE}
+.cab-proj-status.done{background:rgba(52,199,89,.12);color:#1B7F3A}
+.cab-proj-status.paused{background:rgba(11,15,26,.08);color:var(--muted)}
+.cab-proj-rows{margin-bottom:10px}
+.cab-proj-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:12px;border-bottom:1px solid rgba(11,15,26,.05)}
+.cab-proj-row:last-child{border-bottom:none}
+.cab-proj-row .kv-label{color:var(--muted)}
+.cab-proj-row .kv-val{font-family:var(--font-mono);font-weight:700}
+.cab-proj-progress{height:6px;border-radius:99px;background:rgba(11,15,26,.08);overflow:hidden;margin-bottom:8px}
+.cab-proj-progress-bar{height:100%;background:var(--grad);border-radius:99px;transition:width .5s cubic-bezier(.22,.8,.25,1)}
+.cab-proj-comment{font-size:11.5px;line-height:1.45;color:var(--muted);padding:10px 12px;border-radius:10px;background:rgba(11,15,26,.04);border:1px solid rgba(11,15,26,.06)} 
   
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -2884,6 +2906,107 @@ img{max-width:100%;display:block}
     fillOrderPrefill();
   }
 
+  /* ====== КАБИНЕТ: проекты ====== */
+  var PROJECT_STATUS = {
+    new: { label: 'Заявка получена' },
+    negotiation: { label: 'Согласование' },
+    in_progress: { label: 'В работе' },
+    review: { label: 'На проверке' },
+    done: { label: 'Готово' },
+    paused: { label: 'На паузе' }
+  };
+
+  function formatMoney(n){
+    return ((n || 0)).toLocaleString('ru-RU') + ' ₽';
+  }
+
+  function cabinetEmptyProjectsHtml(){
+    return '<div class="section-title">Мои проекты</div>' +
+      '<div class="small" style="margin-top:6px">Пока нет активных проектов. Оставьте заявку — и здесь появится статус и готовность.</div>' +
+      '<a href="#/order" class="btn btn-ghost mt-10">Оставить заявку</a>';
+  }
+
+  function cabinetEmptyPaymentHtml(){
+    return '<div class="section-title">Оплата услуг</div>' +
+      '<div class="kv-row"><span class="kv-label">Стоимость активных</span><span class="kv-val">—</span></div>' +
+      '<div class="kv-row"><span class="kv-label">Оплачено</span><span class="kv-val">—</span></div>' +
+      '<div class="kv-row"><span class="kv-label">Осталось оплатить</span><span class="kv-val">—</span></div>' +
+      '<div class="small" style="margin-top:8px">Оплата производится по счёту. Свяжитесь с менеджером для реквизитов.</div>';
+  }
+
+  function renderCabinetProjects(projects){
+    var host = document.getElementById('cabinet-projects');
+    if (!host) return;
+    if (!projects || !projects.length) {
+      host.innerHTML = cabinetEmptyProjectsHtml();
+      return;
+    }
+    var itemsHtml = projects.map(function(p){
+      var st = PROJECT_STATUS[p.status] || { label: p.status || '—' };
+      var cost = p.cost || 0;
+      var paid = p.paid || 0;
+      var left = Math.max(0, cost - paid);
+      var progress = p.progress != null ? p.progress : 0;
+
+      var rows = '';
+      rows += '<div class="cab-proj-row"><span class="kv-label">Тариф</span><span class="kv-val">' + escHtml(p.tariff || '—') + '</span></div>';
+      if (cost) rows += '<div class="cab-proj-row"><span class="kv-label">Стоимость</span><span class="kv-val">' + formatMoney(cost) + '</span></div>';
+      if (paid) rows += '<div class="cab-proj-row"><span class="kv-label">Оплачено</span><span class="kv-val">' + formatMoney(paid) + '</span></div>';
+      if (cost && left > 0) rows += '<div class="cab-proj-row"><span class="kv-label">Осталось</span><span class="kv-val" style="color:#B26500">' + formatMoney(left) + '</span></div>';
+      if (p.deadline) rows += '<div class="cab-proj-row"><span class="kv-label">Дедлайн</span><span class="kv-val">' + escHtml(p.deadline) + '</span></div>';
+      if (p.manager) rows += '<div class="cab-proj-row"><span class="kv-label">Менеджер</span><span class="kv-val">' + escHtml(p.manager) + '</span></div>';
+
+      return '<div class="cab-proj">' +
+        '<div class="cab-proj-head">' +
+          '<div><div class="cab-proj-title">' + escHtml(p.title || 'Проект') + '</div>' +
+          '<div class="cab-proj-id">#' + (p.id || '—') + '</div></div>' +
+          '<span class="cab-proj-status ' + escHtml(p.status || 'new') + '">' + escHtml(st.label) + '</span>' +
+        '</div>' +
+        '<div class="cab-proj-rows">' + rows + '</div>' +
+        '<div class="cab-proj-progress"><div class="cab-proj-progress-bar" style="width:' + Math.max(0, Math.min(100, progress)) + '%"></div></div>' +
+        (p.comment ? '<div class="cab-proj-comment">' + escHtml(p.comment) + '</div>' : '') +
+      '</div>';
+    }).join('');
+    host.innerHTML = '<div class="section-title">Мои проекты</div>' + itemsHtml;
+  }
+
+  function renderCabinetPayment(projects){
+    var host = document.getElementById('cabinet-payment');
+    if (!host) return;
+    var active = (projects || []).filter(function(p){ return p.status !== 'done' && p.status !== 'paused'; });
+    var totalCost = 0, totalPaid = 0;
+    active.forEach(function(p){ totalCost += (p.cost || 0); totalPaid += (p.paid || 0); });
+    var left = Math.max(0, totalCost - totalPaid);
+
+    host.innerHTML = '<div class="section-title">Оплата услуг</div>' +
+      '<div class="kv-row"><span class="kv-label">Стоимость активных</span><span class="kv-val">' + (totalCost ? formatMoney(totalCost) : '—') + '</span></div>' +
+      '<div class="kv-row"><span class="kv-label">Оплачено</span><span class="kv-val">' + (totalPaid ? formatMoney(totalPaid) : '—') + '</span></div>' +
+      '<div class="kv-row"><span class="kv-label">Осталось оплатить</span><span class="kv-val">' + (left ? formatMoney(left) : '—') + '</span></div>' +
+      '<div class="small" style="margin-top:8px">Оплата производится по счёту. Свяжитесь с менеджером для реквизитов.</div>';
+  }
+
+  function loadCabinetProjects(){
+    var host = document.getElementById('cabinet-projects');
+    if (!host) return;
+
+    if (!API_URL || !getInitData()) {
+      if (host) host.innerHTML = cabinetEmptyProjectsHtml();
+      var pay0 = document.getElementById('cabinet-payment');
+      if (pay0) pay0.innerHTML = cabinetEmptyPaymentHtml();
+      return;
+    }
+
+    apiPost('/api/projects', {}, function(data){
+      if (data && data.ok) {
+        renderCabinetProjects(data.projects || []);
+        renderCabinetPayment(data.projects || []);
+      } else {
+        renderCabinetProjects([]);
+        renderCabinetPayment([]);
+      }
+    });
+  }  
+  
   /* ====== КАБИНЕТ ====== */
   function renderCabinet(){
     document.getElementById('cabinet-head').innerHTML =
@@ -2897,18 +3020,14 @@ img{max-width:100%;display:block}
       '<div class="user-sub">' + escHtml(user.username || 'Telegram-аккаунт') + '</div></div>' +
       '<span class="badge" style="margin-left:auto">Клиент</span></div>';
 
-    html += '<div class="section glass pad">' +
+        html += '<div class="section glass pad" id="cabinet-projects">' +
       '<div class="section-title">Мои проекты</div>' +
-      '<div class="small" style="margin-top:6px">Пока нет активных проектов. Оставьте заявку — и здесь появится статус и готовность.</div>' +
-      '<a href="#/order" class="btn btn-ghost mt-10">Оставить заявку</a></div>';
+      '<div class="small" style="margin-top:6px">Загружаем проекты...</div></div>';
 
-    html += '<div class="section glass pad">' +
+    html += '<div class="section glass pad" id="cabinet-payment">' +
       '<div class="section-title">Оплата услуг</div>' +
-      '<div class="kv-row"><span class="kv-label">Стоимость проекта</span><span class="kv-val">—</span></div>' +
-      '<div class="kv-row"><span class="kv-label">Оплачено</span><span class="kv-val">—</span></div>' +
-      '<div class="kv-row"><span class="kv-label">Осталось оплатить</span><span class="kv-val">—</span></div>' +
-      '<div class="small" style="margin-top:8px">Оплата производится по счёту. Свяжитесь с менеджером для реквизитов.</div></div>';
-
+      '<div class="small" style="margin-top:6px">Загружаем...</div></div>';
+    
     html += '<div class="section glass pad">' +
       '<div class="section-title">Поддержка</div>' +
       '<div class="small" style="margin:6px 0 12px">Возникли вопросы по проекту или оплате? Напишите напрямую.</div>' +
@@ -2951,7 +3070,7 @@ img{max-width:100%;display:block}
 
         supportBtn.disabled = true;
         supportBtn.textContent = 'Отправка...';
-        apiPost('/api/support', { options: opts, description: desc }, function(d){
+                apiPost('/api/support', { options: opts, description: desc }, function(d){
           supportBtn.disabled = false;
           supportBtn.textContent = 'Отправить заявку';
           if (d && d.ok) {
@@ -2964,8 +3083,10 @@ img{max-width:100%;display:block}
         });
       });
     }
-  }
 
+    loadCabinetProjects();
+  }
+  
   /* ====== РЕШЕНИЯ: группа 03 (Сервис и данные) ====== */
     function renderSolutionsGroup3(g){
     var faqHtml = DATA.faq.slice(0,3).map(function(f){
@@ -4547,7 +4668,7 @@ img{max-width:100%;display:block}
     '#/cabinet': 'cabinet'
   };
   function currentRoute(){ return routes[location.hash || '#/'] || 'home'; }
-  function applyRoute(){
+    function applyRoute(){
     var r = currentRoute();
     document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
     var el = document.getElementById('page-' + r);
@@ -4556,6 +4677,7 @@ img{max-width:100%;display:block}
       n.classList.toggle('active', n.getAttribute('data-route') === r);
     });
     window.scrollTo(0,0);
+    if (r === 'cabinet') loadCabinetProjects();
   }
   window.addEventListener('hashchange', applyRoute);
 
