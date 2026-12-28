@@ -1057,6 +1057,61 @@ img{max-width:100%;display:block}
 .anim-3d-face h4{margin:0;font-family:var(--font-head);font-size:15px;font-weight:800;line-height:1.15}
 .anim-3d-face p{margin:4px 0 0;font-family:var(--font-mono);font-size:9px;font-weight:700;color:rgba(255,255,255,.8);letter-spacing:.06em;text-transform:uppercase}
 .anim-3d-hint{margin-top:8px;font-size:10.5px;color:rgba(255,255,255,.78);line-height:1.35}
+
+/* ===== Навигация по группам «Решений» ===== */
+.sol-nav{margin-top:14px;margin-bottom:2px}
+.sol-nav-track{
+  display:flex;gap:10px;overflow-x:auto;
+  padding:4px 2px 12px;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.sol-nav-track::-webkit-scrollbar{display:none}
+.sol-nav-item{
+  flex:0 0 116px;scroll-snap-align:start;
+  min-height:118px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+  padding:12px;
+  border-radius:18px;
+  text-align:left;
+  cursor:pointer;
+  position:relative;overflow:hidden;
+  background:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  backdrop-filter:blur(18px) saturate(140%);
+  border:1px solid var(--stroke);
+  box-shadow:0 8px 20px rgba(11,15,26,.06);
+  transition:transform .15s, box-shadow .15s, border-color .15s;
+  color:var(--ink);
+  font-family:inherit;
+}
+.sol-nav-item:active{transform:scale(.97)}
+.sol-nav-item::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120px 80px at 88% -4%, rgba(0,122,255,.14), transparent 70%);
+}
+.sol-nav-top{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  width:100%;position:relative;z-index:1;
+}
+.sol-nav-ico{
+  width:38px;height:38px;border-radius:12px;flex-shrink:0;
+  display:grid;place-items:center;font-size:19px;
+  background:var(--grad);color:#fff;
+  box-shadow:0 6px 16px rgba(0,122,255,.32);
+}
+.sol-nav-num{
+  font-family:var(--font-mono);font-size:10px;font-weight:700;
+  color:var(--muted);letter-spacing:.08em;
+}
+.sol-nav-title{
+  font-family:var(--font-head);font-size:13px;font-weight:800;
+  line-height:1.15;position:relative;z-index:1;
+}
+
+/* Якоря групп: не даём схлопнуться margin и добавляем отступ при скролле */
+.sol-group-anchor{display:flow-root;scroll-margin-top:12px} 
   
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -2289,16 +2344,68 @@ img{max-width:100%;display:block}
       '<div><div class="page-title">Решения</div>' +
       '<div class="page-sub">Готовые функциональные блоки: можно нажимать, смотреть анимации и заполнять формы.</div></div></div>';
 
-                var html = '';
+    var navItems = [
+      { n:'01', title:'Вовлечение', ico:'🎯' },
+      { n:'02', title:'Карусели',   ico:'🎠' },
+      { n:'03', title:'Сервис',     ico:'⚙️' },
+      { n:'04', title:'Анимации',   ico:'✨' },
+      { n:'05', title:'Лендинги',   ico:'📄' },
+      { n:'06', title:'Игры',       ico:'🎮' }
+    ];
+    var navHtml = '<div class="sol-nav"><div class="sol-nav-track">' +
+      navItems.map(function(it, i){
+        return '<button type="button" class="sol-nav-item" data-sol-target="' + i + '">' +
+          '<div class="sol-nav-top">' +
+            '<span class="sol-nav-ico">' + it.ico + '</span>' +
+            '<span class="sol-nav-num">' + it.n + '</span>' +
+          '</div>' +
+          '<span class="sol-nav-title">' + it.title + '</span>' +
+        '</button>';
+      }).join('') +
+    '</div></div>';
+
+        var navItems = [
+      { n:'01', title:'Вовлечение', ico:'🎯' },
+      { n:'02', title:'Карусели',   ico:'🎠' },
+      { n:'03', title:'Сервис',     ico:'⚙️' },
+      { n:'04', title:'Анимации',   ico:'✨' },
+      { n:'05', title:'Лендинги',   ico:'📄' },
+      { n:'06', title:'Игры',       ico:'🎮' }
+    ];
+    var navHtml = '<div class="sol-nav"><div class="sol-nav-track">' +
+      navItems.map(function(it, i){
+        return '<button type="button" class="sol-nav-item" data-sol-target="' + i + '">' +
+          '<div class="sol-nav-top">' +
+            '<span class="sol-nav-ico">' + it.ico + '</span>' +
+            '<span class="sol-nav-num">' + it.n + '</span>' +
+          '</div>' +
+          '<span class="sol-nav-title">' + it.title + '</span>' +
+        '</button>';
+      }).join('') +
+    '</div></div>';
+
+    var html = '';
     DATA.solutionGroups.forEach(function(g, gi){
-      if (gi === 0) html += renderSolutionsGroup1(g);
-      else if (gi === 1) html += renderSolutionsGroup2(g);
-      else if (gi === 2) html += renderSolutionsGroup3(g);
-      else if (gi === 3) html += renderSolutionsGroup4(g);
-      else if (gi === 4) html += renderSolutionsGroup5(g);
-      else html += renderSolutionsGeneric(g);
+      var gh;
+      if (gi === 0) gh = renderSolutionsGroup1(g);
+      else if (gi === 1) gh = renderSolutionsGroup2(g);
+      else if (gi === 2) gh = renderSolutionsGroup3(g);
+      else if (gi === 3) gh = renderSolutionsGroup4(g);
+      else if (gi === 4) gh = renderSolutionsGroup5(g);
+      else gh = renderSolutionsGeneric(g);
+      html += '<div class="sol-group-anchor" id="sol-group-' + gi + '">' + gh + '</div>';
     });
-    document.getElementById('solutions-groups').innerHTML = html;
+    document.getElementById('solutions-groups').innerHTML = navHtml + html;
+
+    document.querySelectorAll('#solutions-groups .sol-nav-item').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var i = btn.getAttribute('data-sol-target');
+        var target = document.getElementById('sol-group-' + i);
+        if (!target) return;
+        var top = target.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - 12;
+        window.scrollTo({ top: top, behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+    });
 
     initSolutionsWheel();
     initSolutionsQuiz();
