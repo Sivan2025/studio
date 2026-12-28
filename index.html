@@ -1134,6 +1134,66 @@ img{max-width:100%;display:block}
 .cab-proj-progress{height:6px;border-radius:99px;background:rgba(11,15,26,.08);overflow:hidden;margin-bottom:8px}
 .cab-proj-progress-bar{height:100%;background:var(--grad);border-radius:99px;transition:width .5s cubic-bezier(.22,.8,.25,1)}
 .cab-proj-comment{font-size:11.5px;line-height:1.45;color:var(--muted);padding:10px 12px;border-radius:10px;background:rgba(11,15,26,.04);border:1px solid rgba(11,15,26,.06)} 
+
+/* ===== Админ-панель ===== */
+.admin-panel{position:fixed;inset:0;z-index:170;display:none;background:#0B0F1A;color:#F5F7FB;overflow-y:auto;-webkit-overflow-scrolling:touch;animation:lbFade .25s ease}
+.admin-panel.open{display:block}
+.admin-topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:rgba(11,15,26,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
+.admin-brand{font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:#8FB6E8;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.admin-brand-dot{width:10px;height:10px;border-radius:50%;background:#FF9F0A;box-shadow:0 0 12px rgba(255,159,10,.7);flex-shrink:0}
+.admin-close{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:16px;font-weight:700;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
+.admin-body{max-width:480px;margin:0 auto;padding:0 16px 48px}
+.admin-filters{display:flex;gap:6px;overflow-x:auto;padding:12px 0 6px;scrollbar-width:none}
+.admin-filters::-webkit-scrollbar{display:none}
+.admin-filter{flex:0 0 auto;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#C9C2B6;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.admin-filter.active{background:var(--grad);border-color:transparent;color:#fff}
+.admin-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.admin-item{padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);cursor:pointer;transition:background .15s}
+.admin-item:active{transform:scale(.99);background:rgba(255,255,255,.08)}
+.admin-item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+.admin-item-title{font-family:var(--font-head);font-size:14px;font-weight:800;line-height:1.15}
+.admin-item-id{font-family:var(--font-mono);font-size:9.5px;color:#8FB6E8;letter-spacing:.04em;margin-top:2px}
+.admin-item-client{font-size:11.5px;color:#C9C2B6;line-height:1.4}
+.admin-item-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-family:var(--font-mono);font-size:10px;color:#9FB0C8}
+.admin-item-meta b{color:#fff}
+.admin-status{font-family:var(--font-mono);font-size:9px;font-weight:700;padding:4px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.admin-status.new{background:rgba(0,122,255,.15);color:#8FB6E8}
+.admin-status.negotiation{background:rgba(255,159,10,.15);color:#F0B27A}
+.admin-status.in_progress{background:rgba(0,122,255,.2);color:#5AC8FA}
+.admin-status.review{background:rgba(90,200,250,.2);color:#8FB6E8}
+.admin-status.done{background:rgba(52,199,89,.15);color:#6EE787}
+.admin-status.paused{background:rgba(255,255,255,.08);color:#9FB0C8}
+.admin-empty{padding:24px 16px;text-align:center;font-size:12.5px;color:#9FB0C8;line-height:1.5}
+.admin-loading{padding:24px 16px;text-align:center;font-size:12.5px;color:#9FB0C8}
+.admin-editor-head{padding:14px 16px;border-radius:16px;margin:12px 0 14px;background:linear-gradient(135deg,rgba(0,122,255,.18),rgba(90,200,250,.08));border:1px solid rgba(0,122,255,.3)}
+.admin-editor-title{font-family:var(--font-head);font-size:18px;font-weight:800;line-height:1.15;margin-bottom:4px}
+.admin-editor-title span{font-family:var(--font-mono);font-size:11px;color:#8FB6E8;font-weight:700}
+.admin-editor-client{font-size:12px;color:#C9D4E5;line-height:1.45;margin-bottom:8px}
+.admin-editor-client a{color:#5AC8FA;text-decoration:underline;text-underline-offset:2px}
+.admin-editor-desc{font-size:11.5px;color:#9FB0C8;line-height:1.45;max-height:140px;overflow-y:auto;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.06)}
+.admin-section{margin-bottom:14px}
+.admin-section-title{font-family:var(--font-mono);font-size:10px;font-weight:700;color:#8FB6E8;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.admin-statuses{display:flex;flex-wrap:wrap;gap:6px}
+.admin-status-btn{padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#C9C2B6;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.admin-status-btn.active{background:var(--grad);border-color:transparent;color:#fff}
+.admin-quick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.admin-quick-btn{padding:8px 12px;border-radius:10px;background:rgba(0,122,255,.15);border:1px solid rgba(0,122,255,.3);color:#8FB6E8;font-size:11px;font-weight:700;cursor:pointer}
+.admin-quick-btn.warn{background:rgba(255,159,10,.15);border-color:rgba(255,159,10,.3);color:#F0B27A}
+.admin-quick-btn.ok{background:rgba(52,199,89,.15);border-color:rgba(52,199,89,.3);color:#6EE787}
+.admin-field{margin-bottom:12px}
+.admin-field-label{display:block;font-family:var(--font-mono);font-size:9.5px;font-weight:700;color:#8FB6E8;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.admin-input,.admin-textarea{width:100%;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.06);padding:11px 12px;font-size:14px;font-family:var(--font-text);color:#fff;outline:none}
+.admin-input:focus,.admin-textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,122,255,.18)}
+.admin-textarea{min-height:80px;resize:vertical}
+.admin-range{width:100%;accent-color:var(--blue)}
+.admin-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.admin-progress-val{font-family:var(--font-mono);font-size:12px;font-weight:700;color:#8FB6E8;text-align:right;margin-top:4px}
+.admin-total{font-family:var(--font-mono);font-size:11px;color:#9FB0C8;text-align:right;margin-top:4px}
+.admin-total b{color:#5AC8FA}
+.admin-actions{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.admin-btn-save{padding:14px;border-radius:14px;border:none;cursor:pointer;background:var(--grad);color:#fff;font-weight:700;font-size:14px;box-shadow:0 8px 20px rgba(0,122,255,.4)}
+.admin-btn-save:disabled{opacity:.5}
+.admin-btn-back{padding:12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#C9C2B6;font-weight:700;font-size:13px;cursor:pointer}
   
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -1224,6 +1284,14 @@ img{max-width:100%;display:block}
 </div>
 
 <div id="demo-landing" class="demo-landing" aria-hidden="true"></div>  
+
+<div id="admin-panel" class="admin-panel" aria-hidden="true">
+  <div class="admin-topbar">
+    <div class="admin-brand"><span class="admin-brand-dot"></span>Админ-панель</div>
+    <button type="button" class="admin-close" id="admin-close-btn" aria-label="Закрыть">✕</button>
+  </div>
+  <div class="admin-body" id="admin-body"></div>
+</div>
   
 <div id="toast" class="toast"></div>
 
@@ -1449,12 +1517,17 @@ img{max-width:100%;display:block}
     apiPost('/api/sync', {}, function(data){
       if (!data || !data.ok) return;
       serverSynced = true;
-            if (data.user && (!user || !user.id)) {
+                  if (data.user && (!user || !user.id)) {
         applyTelegramUser(data.user);
         renderHome();
         renderCabinet();
         renderSolutions();
         fillOrderPrefill();
+      }
+      if (typeof data.isAdmin === 'boolean') {
+        userIsAdmin = data.isAdmin;
+        var cabEl = document.getElementById('cabinet-content');
+        if (cabEl && cabEl.innerHTML) renderCabinet();
       }
       if (data.consentVersion === CONSENT_VERSION) {
         if (consentTimer) { clearTimeout(consentTimer); consentTimer = null; }
@@ -2906,6 +2979,297 @@ img{max-width:100%;display:block}
     fillOrderPrefill();
   }
 
+  /* ====== АДМИН-ПАНЕЛЬ ====== */
+  var userIsAdmin = false;
+  var ADMIN_STATUSES = [
+    { key:'new', label:'Заявка получена' },
+    { key:'negotiation', label:'Согласование' },
+    { key:'in_progress', label:'В работе' },
+    { key:'review', label:'На проверке' },
+    { key:'done', label:'Готово' },
+    { key:'paused', label:'На паузе' }
+  ];
+  var adminState = { projects: [], filter: 'all', current: null };
+
+  function adminStatusLabel(s){
+    for (var i = 0; i < ADMIN_STATUSES.length; i++) {
+      if (ADMIN_STATUSES[i].key === s) return ADMIN_STATUSES[i].label;
+    }
+    return s || '—';
+  }
+
+  function adminFormatDate(iso){
+    if (!iso) return '';
+    try {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      var dd = (d.getDate() < 10 ? '0' : '') + d.getDate();
+      var mm = (d.getMonth() + 1 < 10 ? '0' : '') + (d.getMonth() + 1);
+      return dd + '.' + mm + '.' + d.getFullYear();
+    } catch(e){ return iso; }
+  }
+
+  function adminFilterProjects(){
+    if (adminState.filter === 'all') return adminState.projects;
+    return adminState.projects.filter(function(p){ return p.status === adminState.filter; });
+  }
+
+  function adminRenderList(){
+    var host = document.getElementById('admin-body');
+    if (!host) return;
+    var list = adminFilterProjects();
+    var itemsHtml;
+    if (!list.length) {
+      itemsHtml = '<div class="admin-empty">Проектов пока нет. Заявки появляются здесь автоматически.</div>';
+    } else {
+      itemsHtml = '<div class="admin-list">' + list.map(function(p){
+        var client = p.o_name || p.o_username || ('user #' + p.user_id);
+        var nick = p.o_tg_nick || (p.o_username ? '@' + p.o_username : '');
+        var cost = p.cost || 0;
+        var paid = p.paid || 0;
+        return '<div class="admin-item" data-admin-open="' + p.id + '">' +
+          '<div class="admin-item-top">' +
+            '<div><div class="admin-item-title">' + escHtml(p.title || p.tariff || 'Проект') + '</div>' +
+            '<div class="admin-item-id">#' + p.id + (p.created_at ? ' · ' + adminFormatDate(p.created_at) : '') + '</div></div>' +
+            '<span class="admin-status ' + escHtml(p.status || 'new') + '">' + escHtml(adminStatusLabel(p.status)) + '</span>' +
+          '</div>' +
+          '<div class="admin-item-client">' + escHtml(client) + (nick ? ' · ' + escHtml(nick) : '') + '</div>' +
+          (cost ? '<div class="admin-item-meta"><span>Стоимость <b>' + cost.toLocaleString('ru-RU') + ' ₽</b></span><span>Оплачено <b>' + paid.toLocaleString('ru-RU') + ' ₽</b></span></div>' : '') +
+        '</div>';
+      }).join('') + '</div>';
+    }
+    var filtersHtml = '<div class="admin-filters">' +
+      '<button type="button" class="admin-filter' + (adminState.filter === 'all' ? ' active' : '') + '" data-admin-filter="all">Все (' + adminState.projects.length + ')</button>' +
+      ADMIN_STATUSES.map(function(s){
+        var count = adminState.projects.filter(function(p){ return p.status === s.key; }).length;
+        return '<button type="button" class="admin-filter' + (adminState.filter === s.key ? ' active' : '') + '" data-admin-filter="' + s.key + '">' + s.label + ' (' + count + ')</button>';
+      }).join('') +
+    '</div>';
+    host.innerHTML = filtersHtml + itemsHtml;
+
+    host.querySelectorAll('[data-admin-filter]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        adminState.filter = btn.getAttribute('data-admin-filter');
+        adminRenderList();
+      });
+    });
+    host.querySelectorAll('[data-admin-open]').forEach(function(el){
+      el.addEventListener('click', function(){
+        var id = parseInt(el.getAttribute('data-admin-open'), 10);
+        adminOpenEditor(id);
+      });
+    });
+  }
+
+  function adminLoadProjects(){
+    var host = document.getElementById('admin-body');
+    if (!host) return;
+    host.innerHTML = '<div class="admin-loading">Загружаем...</div>';
+    apiPost('/api/admin/projects', {}, function(data){
+      if (data && data.ok) {
+        adminState.projects = data.projects || [];
+        adminRenderList();
+      } else {
+        host.innerHTML = '<div class="admin-empty">Не удалось загрузить. ' + escHtml((data && data.error) || '') + '</div>';
+      }
+    });
+  }
+
+  function adminOpenEditor(id){
+    var p = null;
+    for (var i = 0; i < adminState.projects.length; i++) {
+      if (adminState.projects[i].id === id) { p = adminState.projects[i]; break; }
+    }
+    if (!p) { toast('Проект не найден'); return; }
+    adminState.current = Object.assign({}, p);
+    adminRenderEditor();
+  }
+
+  function adminRenderEditor(){
+    var host = document.getElementById('admin-body');
+    var p = adminState.current;
+    if (!host || !p) return;
+
+    var client = p.o_name || p.o_username || ('user #' + p.user_id);
+    var nickHtml = '';
+    if (p.o_username) {
+      nickHtml = '<a href="https://t.me/' + escHtml(p.o_username) + '" target="_blank" rel="noopener">@' + escHtml(p.o_username) + ' ↗</a>';
+    } else if (p.o_tg_nick) {
+      nickHtml = escHtml(p.o_tg_nick);
+    }
+    var cost = p.cost || 0;
+    var paid = p.paid || 0;
+    var progress = p.progress || 0;
+    var deadline = p.deadline || '';
+    var comment = p.comment || '';
+    var status = p.status || 'new';
+
+    var statusBtns = ADMIN_STATUSES.map(function(s){
+      return '<button type="button" class="admin-status-btn' + (s.key === status ? ' active' : '') + '" data-admin-status="' + s.key + '">' + s.label + '</button>';
+    }).join('');
+
+    host.innerHTML =
+      '<button type="button" class="admin-btn-back" id="admin-back" style="width:100%;margin:12px 0 0">← К списку</button>' +
+      '<div class="admin-editor-head">' +
+        '<div class="admin-editor-title">' + escHtml(p.title || p.tariff || 'Проект') + ' <span>#' + p.id + '</span></div>' +
+        '<div class="admin-editor-client">' + escHtml(client) + (nickHtml ? ' · ' + nickHtml : '') + (p.o_niche ? ' · ' + escHtml(p.o_niche) : '') + '</div>' +
+        (p.o_description ? '<div class="admin-editor-desc">' + escHtml(p.o_description) + '</div>' : '') +
+      '</div>' +
+
+      '<div class="admin-section">' +
+        '<div class="admin-section-title">Быстрые действия</div>' +
+        '<div class="admin-quick">' +
+          '<button type="button" class="admin-quick-btn" data-admin-quick="in_progress">В работу</button>' +
+          '<button type="button" class="admin-quick-btn" data-admin-quick="review">На проверку</button>' +
+          '<button type="button" class="admin-quick-btn ok" data-admin-quick="done">Готово</button>' +
+          '<button type="button" class="admin-quick-btn warn" data-admin-quick="paused">Пауза</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="admin-section">' +
+        '<div class="admin-section-title">Статус</div>' +
+        '<div class="admin-statuses" id="admin-statuses">' + statusBtns + '</div>' +
+      '</div>' +
+
+      '<div class="admin-section">' +
+        '<div class="admin-section-title">Финансы</div>' +
+        '<div class="admin-row">' +
+          '<div class="admin-field"><label class="admin-field-label">Стоимость, ₽</label>' +
+            '<input class="admin-input" id="admin-cost" type="number" min="0" inputmode="numeric" value="' + cost + '"></div>' +
+          '<div class="admin-field"><label class="admin-field-label">Оплачено, ₽</label>' +
+            '<input class="admin-input" id="admin-paid" type="number" min="0" inputmode="numeric" value="' + paid + '"></div>' +
+        '</div>' +
+        '<div class="admin-total">Осталось: <b id="admin-left">' + Math.max(0, cost - paid).toLocaleString('ru-RU') + ' ₽</b></div>' +
+      '</div>' +
+
+      '<div class="admin-section">' +
+        '<div class="admin-section-title">Прогресс</div>' +
+        '<input class="admin-range" id="admin-progress" type="range" min="0" max="100" step="5" value="' + progress + '">' +
+        '<div class="admin-progress-val" id="admin-progress-val">' + progress + '%</div>' +
+      '</div>' +
+
+      '<div class="admin-section">' +
+        '<div class="admin-section-title">Дедлайн</div>' +
+        '<input class="admin-input" id="admin-deadline" type="date" value="' + escHtml(deadline) + '">' +
+      '</div>' +
+
+      '<div class="admin-section">' +
+        '<div class="admin-section-title">Комментарий для клиента</div>' +
+        '<textarea class="admin-textarea" id="admin-comment" placeholder="Например: готовы первые экраны, ждём обратной связи">' + escHtml(comment) + '</textarea>' +
+      '</div>' +
+
+      '<div class="admin-actions">' +
+        '<button type="button" class="admin-btn-save" id="admin-save">Сохранить изменения</button>' +
+      '</div>';
+
+    host.querySelector('#admin-back').addEventListener('click', function(){
+      adminState.current = null;
+      adminRenderList();
+    });
+
+    host.querySelectorAll('[data-admin-status]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var key = btn.getAttribute('data-admin-status');
+        host.querySelectorAll('[data-admin-status]').forEach(function(x){ x.classList.toggle('active', x === btn); });
+        adminState.current.status = key;
+      });
+    });
+
+    host.querySelectorAll('[data-admin-quick]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var key = btn.getAttribute('data-admin-quick');
+        adminState.current.status = key;
+        host.querySelectorAll('[data-admin-status]').forEach(function(x){
+          x.classList.toggle('active', x.getAttribute('data-admin-status') === key);
+        });
+        adminSaveCurrent(true);
+      });
+    });
+
+    var costInput = host.querySelector('#admin-cost');
+    var paidInput = host.querySelector('#admin-paid');
+    var leftEl = host.querySelector('#admin-left');
+    function updateLeft(){
+      var c = parseInt(costInput.value, 10) || 0;
+      var pd = parseInt(paidInput.value, 10) || 0;
+      leftEl.textContent = Math.max(0, c - pd).toLocaleString('ru-RU') + ' ₽';
+    }
+    costInput.addEventListener('input', updateLeft);
+    paidInput.addEventListener('input', updateLeft);
+
+    var progressInput = host.querySelector('#admin-progress');
+    var progressVal = host.querySelector('#admin-progress-val');
+    progressInput.addEventListener('input', function(){
+      progressVal.textContent = progressInput.value + '%';
+    });
+
+    host.querySelector('#admin-save').addEventListener('click', function(){
+      adminSaveCurrent(false);
+    });
+  }
+
+  function adminSaveCurrent(isQuick){
+    var p = adminState.current;
+    if (!p) return;
+    var host = document.getElementById('admin-body');
+    var costEl = host.querySelector('#admin-cost');
+    var paidEl = host.querySelector('#admin-paid');
+    var progressEl = host.querySelector('#admin-progress');
+    var deadlineEl = host.querySelector('#admin-deadline');
+    var commentEl = host.querySelector('#admin-comment');
+
+    var payload = {
+      id: p.id,
+      status: p.status || 'new',
+      cost: costEl ? parseInt(costEl.value, 10) || 0 : (p.cost || 0),
+      paid: paidEl ? parseInt(paidEl.value, 10) || 0 : (p.paid || 0),
+      progress: progressEl ? parseInt(progressEl.value, 10) || 0 : (p.progress || 0),
+      deadline: deadlineEl ? deadlineEl.value : (p.deadline || ''),
+      comment: commentEl ? commentEl.value : (p.comment || '')
+    };
+
+    var saveBtn = host.querySelector('#admin-save');
+    if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Сохраняем...'; }
+
+    apiPost('/api/admin/project', payload, function(data){
+      if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Сохранить изменения'; }
+      if (data && data.ok) {
+        for (var i = 0; i < adminState.projects.length; i++) {
+          if (adminState.projects[i].id === payload.id) {
+            adminState.projects[i] = Object.assign({}, adminState.projects[i], payload);
+            break;
+          }
+        }
+        adminState.current = Object.assign({}, adminState.current, payload);
+        toast(isQuick ? 'Статус: ' + adminStatusLabel(payload.status) : 'Сохранено');
+      } else {
+        toast((data && data.error) || 'Не удалось сохранить');
+      }
+    });
+  }
+
+  window.__openAdmin = function(){
+    var host = document.getElementById('admin-panel');
+    if (!host) return;
+    host.classList.add('open');
+    host.setAttribute('aria-hidden','false');
+    document.body.classList.add('no-scroll');
+    adminState.current = null;
+    adminState.filter = 'all';
+    adminLoadProjects();
+  };
+  window.__closeAdmin = function(){
+    var host = document.getElementById('admin-panel');
+    if (!host) return;
+    host.classList.remove('open');
+    host.setAttribute('aria-hidden','true');
+    document.body.classList.remove('no-scroll');
+  };
+  (function(){
+    var btn = document.getElementById('admin-close-btn');
+    if (btn) btn.addEventListener('click', window.__closeAdmin);
+  })();
+  
   /* ====== КАБИНЕТ: проекты ====== */
   var PROJECT_STATUS = {
     new: { label: 'Заявка получена' },
@@ -3020,6 +3384,15 @@ img{max-width:100%;display:block}
       '<div class="user-sub">' + escHtml(user.username || 'Telegram-аккаунт') + '</div></div>' +
       '<span class="badge" style="margin-left:auto">Клиент</span></div>';
 
+    if (userIsAdmin) {
+      html += '<div class="section glass pad" style="background:linear-gradient(135deg,rgba(255,159,10,.1),rgba(0,122,255,.08));border-color:rgba(255,159,10,.3)">' +
+        '<div class="eyebrow" style="color:#B26500">Только для админа</div>' +
+        '<div class="section-title" style="margin-top:6px">Админ-панель</div>' +
+        '<div class="small" style="margin:6px 0 12px">Управление проектами, статусами, оплатой и комментариями — прямо из Telegram.</div>' +
+        '<button type="button" class="btn btn-primary btn-full" onclick="window.__openAdmin()">Открыть админку</button>' +
+        '</div>';
+    }
+    
         html += '<div class="section glass pad" id="cabinet-projects">' +
       '<div class="section-title">Мои проекты</div>' +
       '<div class="small" style="margin-top:6px">Загружаем проекты...</div></div>';
