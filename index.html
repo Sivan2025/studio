@@ -319,7 +319,8 @@ img{max-width:100%;display:block}
 .sol-card.span-2{grid-column:span 2}
 .sol-card.tall{grid-row:span 2;min-height:290px}
 .sol-cover{position:absolute;inset:0;z-index:0}
-.sol-card > *{position:relative;z-index:1}
+.sol-card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(6,10,18,.78) 0%,rgba(6,10,18,.18) 45%,transparent 70%)}
+.sol-card > *{position:relative;z-index:2}
 .sol-name{font-family:var(--font-head);font-size:17px;font-weight:800;line-height:1.1}
 .sol-text{font-size:11px;color:rgba(255,255,255,.82);margin-top:3px;line-height:1.35}
 
@@ -1303,21 +1304,21 @@ img{max-width:100%;display:block}
   var CONSENT_VERSION = '2025-12-26';
 
   /* ====== ССЫЛКИ НА ИЗОБРАЖЕНИЯ ====== */
-  var BANNERS = { advantages: 'img/banner-advantages.jpg', why: 'img/banner-why.jpg' };
+  var BANNERS = { advantages: 'Banner1.png', why: 'Banner2.png' };
   var PROJECT_IMGS = [
-  'img/project-catalog.jpg',
-  'img/project-beauty.jpg',
-  'img/project-construction.jpg',
-  'img/project-restaurant.jpg',
-  'img/project-travel.jpg'
+  '11.png',
+  '1.png',
+  '16.png',
+  '23.png',
+  '1.png'
 ];
   var CASE_IMGS = {
-  travel: ['img/travel-1.jpg','img/travel-2.jpg','img/travel-3.jpg','img/travel-4.jpg','img/travel-5.jpg'],
+  travel: ['11.png','12.png','13.png','14.png','15.png'],
   auto: ['6.png','7.png','8.png','9.png','10.png'],
-  beauty: ['', '', '', '', ''],
-  restaurant: ['', '', '', '', ''],
-  construction: ['', '', '', '', ''],
-  psychologist: ['', '', '', '', '']
+  beauty: ['1.png', '2.png', '3.png', '4.png', '5.png'],
+  restaurant: ['21.png', '22.png', '23.png', '24.png', '25.png'],
+  construction: ['16.png', '17.png', '18.png', '19.png', '20.png'],
+  psychologist: ['26.png', '27.png', '28.png', '29.png', '30.png']
 };
   
   /* ====== ЭКРАНИРОВАНИЕ ====== */
@@ -1579,11 +1580,11 @@ img{max-width:100%;display:block}
       { n:'05', title:'Тест', text:'Проверяем на устройствах и в Telegram.' },
       { n:'06', title:'Запуск', text:'Передаём доступы и запускаем.' }
     ],
-    solutions: [
-      { name:'Комплексное решение', text:'Каталог, запись и личный кабинет в одном.', grad:'linear-gradient(135deg,#0B0F1A,#1B3A5C,#007AFF)', span:2 },
-      { name:'Каталог и услуги', text:'Витрина с фильтрами и карточками.', grad:'linear-gradient(135deg,#141A22,#2F3B4A,#5AC8FA)', tall:true },
-      { name:'Заявки и запись', text:'Формы, календарь, статусы.', grad:'linear-gradient(135deg,#1B1B1F,#3A3A45,#8FA3B8)' },
-      { name:'Курсы и обучение', text:'Уроки, прогресс, тесты.', grad:'linear-gradient(135deg,#1E2A24,#3E6B57,#A8D5BA)' }
+        solutions: [
+      { name:'Комплексное решение', text:'Каталог, запись и личный кабинет в одном.', grad:'linear-gradient(135deg,#0B0F1A,#1B3A5C,#007AFF)', img:'img/solution-complex.jpg', span:2 },
+      { name:'Каталог и услуги', text:'Витрина с фильтрами и карточками.', grad:'linear-gradient(135deg,#141A22,#2F3B4A,#5AC8FA)', img:'img/solution-catalog.jpg', tall:true },
+      { name:'Заявки и запись', text:'Формы, календарь, статусы.', grad:'linear-gradient(135deg,#1B1B1F,#3A3A45,#8FA3B8)', img:'img/solution-orders.jpg' },
+      { name:'Курсы и обучение', text:'Уроки, прогресс, тесты.', grad:'linear-gradient(135deg,#1E2A24,#3E6B57,#A8D5BA)', img:'img/solution-courses.jpg' }
     ],
     why: [
       { n:'01', title:'Telegram-first', text:'Пользователю не нужно ставить отдельное приложение.' },
@@ -1686,7 +1687,7 @@ img{max-width:100%;display:block}
             '<div><div class="hero-hello">Привет, ' + escHtml(user.first_name) + '! 👋</div>' +
             '<div class="hero-hello-sub">Соберём Mini App под ваши задачи</div></div>' +
           '</div>' +
-          '<div class="hero-logo"><img class="hero-logo-img" src="img/logo.png" alt="Mini App Studio">Mini App Studio</div>' +
+          '<div class="hero-logo"><img class="hero-logo-img" src="Logo10.png" alt="Mini App Studio">Mini App Studio</div>' +
       '</div>' +
         '<h1 class="hero-title">Mini App, который работает на ваш бизнес</h1>' +
         '<p class="hero-text">Создаём Telegram Mini Apps под задачи бизнеса: от идеи и дизайна до готового запуска.</p>' +
@@ -1766,17 +1767,19 @@ img{max-width:100%;display:block}
     }
     document.getElementById('home-marquee').innerHTML = marqueeRow(phrases1,false) + marqueeRow(phrases2,true);
 
-    var solHtml = '<div class="section-head"><div><div class="section-title">Готовые решения</div>' +
+        var solHtml = '<div class="section-head"><div><div class="section-title">Готовые решения</div>' +
       '<div class="section-desc">Выберите основу и адаптируйте под свой бизнес.</div></div></div><div class="sol-grid">';
     DATA.solutions.forEach(function(s){
       solHtml += '<div class="sol-card ' + (s.span === 2 ? 'span-2' : '') + ' ' + (s.tall ? 'tall' : '') + '">' +
-        '<div class="sol-cover" style="background:' + s.grad + '"></div>' +
+        '<div class="sol-cover" style="background:' + s.grad + '">' +
+          (s.img ? '<img src="' + escHtml(s.img) + '" alt="' + escHtml(s.name) + '" style="width:100%;height:100%;object-fit:cover;display:block">' : '') +
+        '</div>' +
         '<div class="sol-name">' + escHtml(s.name) + '</div>' +
         '<div class="sol-text">' + escHtml(s.text) + '</div></div>';
     });
     solHtml += '</div>';
     document.getElementById('home-solutions').innerHTML = solHtml;
-
+    
     var whyHtml = '<div class="section-head"><div><div class="section-title">Почему Mini App</div>' +
       '<div class="section-desc">Всё необходимое для бизнеса прямо внутри Telegram.</div></div></div><div class="bento">';
     DATA.why.forEach(function(w){
