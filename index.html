@@ -2603,7 +2603,7 @@ img{max-width:100%;display:block}
         '<div class="glass quiz">' +
           '<div class="eyebrow">Подбор</div>' +
           '<div class="section-title" style="margin-top:6px">Поможем выбрать формат</div>' +
-          '<div class="small" style="margin:4px 0 0">Ответьте на 4 вопроса — покажем подходящий тариф и структуру.</div>' +
+          '<div class="small" style="margin:4px 0 0">Ответьте на 10 вопросов — покажем подходящий тариф и структуру.</div>' +
           '<div class="quiz-progress"><div class="quiz-progress-bar" style="width:' + progress + '%"></div></div>' +
           '<div class="quiz-step-num">Шаг ' + (state.step + 1) + ' из ' + total + '</div>' +
           '<div class="quiz-step-title">' + escHtml(step.title) + '</div>' +
@@ -3475,17 +3475,6 @@ img{max-width:100%;display:block}
     start();
   }
 
-  function initAnimSvgLine(){
-    var svg = document.getElementById('anim-svg-line');
-    var btn = document.getElementById('anim-svg-draw');
-    if (!svg || !btn) return;
-    btn.addEventListener('click', function(){
-      svg.classList.remove('play');
-      void svg.getBoundingClientRect();
-      svg.classList.add('play');
-    });
-  }
-
     function initAnimSvgLine(){
     var svg = document.getElementById('anim-svg-line');
     var btn = document.getElementById('anim-svg-draw');
@@ -3517,7 +3506,7 @@ img{max-width:100%;display:block}
     if (btn) btn.addEventListener('click', play);
 
     var card = svg.closest('.anim-card');
-    if (card && 'IntersectionObserver' in window) {
+        if (card && 'IntersectionObserver' in window) {
       var io = new IntersectionObserver(function(entries){
         entries.forEach(function(e){
           if (e.isIntersecting) {
@@ -3531,7 +3520,24 @@ img{max-width:100%;display:block}
       play();
     }
   }
-  
+
+  function initAnimTimeline(){
+    var root = document.getElementById('anim-timeline');
+    if (!root) return;
+    var steps = root.querySelectorAll('.anim-timeline-step');
+    if (!steps.length) return;
+
+    var idx = 0;
+    var interval = null;
+    var manual = false;
+
+    function update(){
+      steps.forEach(function(s, i){
+        s.classList.toggle('active', i === idx);
+        s.classList.toggle('done', i < idx);
+      });
+    }
+
     function start(){
       if (interval) clearInterval(interval);
       interval = setInterval(function(){
@@ -3553,7 +3559,7 @@ img{max-width:100%;display:block}
     update();
     start();
   }
-
+  
   function initAnimBeforeAfter(){
     var range = document.getElementById('anim-ba-range');
     var after = document.getElementById('anim-ba-after');
@@ -3695,34 +3701,10 @@ img{max-width:100%;display:block}
       } catch(e){}
     }
 
-    inner.addEventListener('click', function(){
+        inner.addEventListener('click', function(){
       inner.classList.toggle('flipped');
       haptic();
     });
-  }
-  
-    function onMove(e){
-      var rect = box.getBoundingClientRect();
-      var cx, cy;
-      if (e.touches && e.touches[0]) {
-        cx = e.touches[0].clientX; cy = e.touches[0].clientY;
-      } else {
-        cx = e.clientX; cy = e.clientY;
-      }
-      var x = ((cx - rect.left) / rect.width - 0.5) * 2;
-      var y = ((cy - rect.top) / rect.height - 0.5) * 2;
-      x = Math.max(-1, Math.min(1, x));
-      y = Math.max(-1, Math.min(1, y));
-      setTilt(x, y);
-    }
-
-    function reset(){ card.style.transform = ''; }
-
-    box.addEventListener('touchmove', function(e){ onMove(e); }, { passive: true });
-    box.addEventListener('touchend', reset, { passive: true });
-    box.addEventListener('touchcancel', reset, { passive: true });
-    box.addEventListener('mousemove', onMove);
-    box.addEventListener('mouseleave', reset);
   }  
   
   /* ====== ДЕМО-ЛЕНДИНГ ====== */
